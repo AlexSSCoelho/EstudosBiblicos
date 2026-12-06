@@ -4,6 +4,9 @@ sermao_id: a-oracao-do-pai-nosso
 revisao: R1
 tipo: pregacao
 titulo: A Oração do Pai Nosso
+passagem: Mateus 6.9-13
+tema: Oração do Pai Nosso
+resumo: Anotações sobre a oração do Pai Nosso a partir da comunhão entre o filho e seu Pai, passando pela filiação em Cristo, a santificação do nome de Deus, a vinda do Reino, a provisão diária, o perdão, o livramento do mal e a glória eterna do Senhor.
 ---
 
 ## Pai nosso, que estás nos céus
