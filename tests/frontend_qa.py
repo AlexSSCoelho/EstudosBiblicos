@@ -303,18 +303,24 @@ def main() -> int:
                         )
                     assert_no_horizontal_overflow(page, path, width)
                     hrefs = assert_toc_targets_exist(page, path)
+                    is_single_sermon = (
+                        page.locator("body.sermon-document .study-shell--single").count() == 1
+                        and page.locator(".toc").count() == 0
+                    )
                     if not hrefs:
-                        raise AssertionError(f"TOC vazio em {path}")
-                    if page.locator(".toc a.active").count() != 1:
-                        raise AssertionError(
-                            f"scroll spy não ativou exatamente um item em {path} @ {width}px"
-                        )
+                        if not is_single_sermon:
+                            raise AssertionError(f"TOC vazio em {path}")
+                    else:
+                        if page.locator(".toc a.active").count() != 1:
+                            raise AssertionError(
+                                f"scroll spy não ativou exatamente um item em {path} @ {width}px"
+                            )
                     if width <= 860 and page.evaluate("window.scrollY") != 0:
                         raise AssertionError(
                             f"página iniciou deslocada em {path} @ {width}px"
                         )
 
-                    if width == 390:
+                    if width == 390 and hrefs:
                         numeric_indices = [
                             index
                             for index, href in enumerate(hrefs)
