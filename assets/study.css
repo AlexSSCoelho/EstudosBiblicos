@@ -189,14 +189,27 @@ button { font: inherit; }
   border-color: rgba(48, 73, 58, .28);
   color: var(--forest-2);
 }
-.brand {
+.topbar-breadcrumb {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
+  overflow: hidden;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 0;
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
+}
+.brand-home-icon {
+  display: none;
+  color: var(--forest-2);
+  flex-shrink: 0;
 }
 .brand strong {
   overflow: hidden;
@@ -206,7 +219,46 @@ button { font: inherit; }
   letter-spacing: .12em;
   text-transform: uppercase;
 }
+.brand:hover strong,
+.brand:focus-visible strong {
+  color: var(--rust);
+}
 .brand span { color: var(--muted); font-size: .8rem; }
+.topbar-sep {
+  color: var(--line);
+  font-size: .86rem;
+  flex-shrink: 0;
+  user-select: none;
+}
+.topbar-section-link {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 5px;
+  color: var(--forest);
+  font-size: .84rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background .16s ease, color .16s ease;
+}
+.topbar-section-link:hover,
+.topbar-section-link:focus-visible {
+  background: rgba(48, 73, 58, .09);
+  color: var(--forest-2);
+  outline: none;
+}
+.topbar-passage {
+  color: var(--muted);
+  font-size: .8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .topbar-actions {
   display: flex;
   align-items: center;
@@ -1187,7 +1239,8 @@ figcaption strong {
     padding-right: 18px;
   }
   .toc-toggle-btn { display: none; }
-  .brand span { display: none; }
+  .brand span,
+  .topbar-passage { display: none; }
   .hero {
     grid-template-columns: 1fr;
     padding-top: 32px;
@@ -1405,8 +1458,22 @@ figcaption strong {
 @media (max-width: 600px) {
   :root { --reading-size: 16.5px; }
   .topbar-inner { gap: 8px; }
-  .brand { min-width: 0; }
-  .brand strong { max-width: none; font-size: .82rem; letter-spacing: .1em; }
+  .topbar-breadcrumb { gap: 5px; }
+  .brand {
+    min-width: 32px;
+    width: 32px;
+    height: 32px;
+    justify-content: center;
+    border: 1px solid var(--soft-line);
+    border-radius: 6px;
+    background: var(--paper);
+  }
+  .brand-home-icon { display: block; }
+  .brand-text { display: none; }
+  .topbar-section-link {
+    padding: 5px 7px;
+    font-size: .8rem;
+  }
   .print-action { display: none; }
   .pdf-link { padding: 6px 11px; font-size: .75rem; }
   .theme-toggle-btn,
@@ -2110,6 +2177,14 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
 html[data-theme="dark"] .topbar {
   border-bottom-color: rgba(232, 229, 220, .12);
   background: rgba(17, 22, 19, .94);
+}
+html[data-theme="dark"] .topbar-section-link {
+  color: #a8c7b2;
+}
+html[data-theme="dark"] .topbar-section-link:hover,
+html[data-theme="dark"] .topbar-section-link:focus-visible {
+  background: rgba(168, 199, 178, .12);
+  color: #d6e7db;
 }
 html[data-theme="dark"] .back-to-top-btn {
   background: rgba(24, 31, 27, .94);

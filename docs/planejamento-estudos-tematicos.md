@@ -148,7 +148,7 @@ Regras do contrato:
 
 ## 4. Detalhamento da ETAPA 2: Frontend, Template Editorial e UI/UX
 
-A experiência visual e pedagógica seguirá a rota já definida no repositório: `learning-experience-ux` lidera a experiência de estudo; `imagens-estudos` orienta a apresentação bíblica; `product-experience-quality` revisa clareza, estados e acessibilidade; `estudos-teologicos` governa método e evidência; `revisao-textual` governa a redação. A identidade *Paper & Forest* será expandida, não redesenhada.
+A experiência visual e pedagógica seguirá a rota já definida no repositório: `learning-experience-ux` lidera a experiência de estudo; `imagens-estudos` orienta a apresentação bíblica; `product-experience-quality` revisa clareza, estados e acessibilidade; `estudos-teologicos` governa método e evidência; `humanizer-ptbr` governa a redação. A identidade *Paper & Forest* será expandida, não redesenhada.
 
 ### 4.1. Seções Estruturais de um Estudo Temático no Markdown
 
