@@ -39,6 +39,7 @@ Repositório pessoal para elaboração, leitura e arquivamento de estudos bíbli
 - Arquivos de imagem locais (mapas, diagramas) devem ficar na pasta do respectivo estudo e ser referenciados por caminho relativo `./nome-imagem.png`.
 - Templates reutilizáveis ficam em `templates/` (`base.html.j2`, `devotional.html.j2`, `exegetical.html.j2`, `thematic.html.j2`, `sermon.html.j2` e componentes). Não edite HTML dentro de `dist/` para alterar um estudo.
 - Gere a biblioteca com `py -X utf8 build.py` ou apenas um estudo com `py -X utf8 build.py <id>`. O `server.py` serve exclusivamente `dist/` e usa o manifesto gerado.
+- **Publicação obrigatória no GitHub:** sempre ao criar ou atualizar um estudo, devocional, pregação ou revisão, além de gerar `dist/` com `build.py`, sincronize com `origin/main`, faça commit e execute `git push` para publicar automaticamente no site (salvo se o usuário pedir explicitamente para manter apenas local).
 
 ## Regras e Restrições Locais (Do-Not Rules)
 
