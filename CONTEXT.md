@@ -91,7 +91,7 @@ O repositório oferece quatro perfis editoriais, mas nenhum deles impõe uma qua
   - Subtítulos `###` entram no índice lateral e devem ser reservados exclusivamente para subseções que sustentem múltiplos parágrafos de desenvolvimento e para cada versículo ou unidade da exegese central. Panoramas do argumento do livro, discussões de datação/autoria e desdobramentos pastorais devem ser redigidos em prosa contínua e articulada (recorrendo a listas ou tabelas apenas quando a comparação pontual for indispensável).
 * **Gavetas Lexicais Padronizadas (`<details class="lex-drawer">`):**
   - Cada versículo ou unidade exegética possui sua gaveta lexical com `<summary>` limpo e conciso (ex.: `Referência lexical e morfológica · μεριμνάω, προσευχή, γνωρίζω`), sem siglas de léxicos no título, apresentando no interior quadro ou tabela estruturada com lema, morfologia/sintaxe, campo semântico, sentido contextual e fontes acadêmicas consultadas (BDAG, Louw-Nida, HALOT, DCH, etc.).
-* **Registro de escrita:** preservar a densidade que a perícope requer, com argumentos desenvolvidos e terminologia técnica quando ela esclarecer o texto. Escrever com sobriedade e precisão: preferir afirmações proporcionais à evidência, verbos concretos e relações lógicas explícitas. Não usar ornamento, metáforas acrescentadas, intensificadores ou contraposições retóricas quando eles não esclarecem a exegese. Rigor não depende de solenidade artificial nem de frases infladas.
+* **Registro de escrita:** preserve a densidade que a perícope exige com rigor histórico-gramatical e clareza viva — siga a modulação de voz definida abaixo (mais sóbrio nas bases históricas/textuais, mais envolvente na exposição do argumento e mais próximo no horizonte pastoral). Afirmações devem permanecer proporcionais à evidência, deixando a revisão de naturalidade e corte de vícios mecânicos a cargo de `humanizer-ptbr`.
 * **Homilética:** proposição, movimentos, ilustrações, perguntas para grupo e apelo são entregáveis opcionais, ativados pelo pedido ou por `homiletica: true`.
 
 ### Perfil 3: Estudo Temático
@@ -108,7 +108,7 @@ O repositório oferece quatro perfis editoriais, mas nenhum deles impõe uma qua
 * **Gavetas Lexicais Densas:** Cada âncora principal possui sua própria gaveta lexical (`<details class="lex-drawer">`) posicionada após a exposição, focada no termo ou raiz nevrálgica da passagem com dados morfológicos, semânticos e fontes acadêmicas (HALOT/DCH para hebraico; BDAG/Louw-Nida para grego).
 * **Integração Pastoral Orgânica:**
   - Proibição absoluta de fórmulas prontas, listas de autoajuda, tópicos clichês ("o que fazer", "como entender hoje") ou quebras artificiais de ritmo. A aplicação existencial (descanso da alma, oração perseverante, fidelidade na aflição) deve fluir naturalmente do texto sagrado.
-  - **Registro de escrita:** manter a voz adulta, teológica e acessível, sem simplificar distinções necessárias. Preferir linguagem direta, conexões argumentativas verificáveis e vocabulário preciso. Evitar imagens decorativas, generalizações enfáticas, antagonistas retóricos inventados, sinônimos usados apenas para elevar o tom e conclusões de impacto sem nova informação. A linguagem figurada das próprias Escrituras e metáforas que expliquem o texto permanecem bem-vindas.
+  - **Registro de escrita:** mantenha uma voz ensaística adulta, teológica e viva, sem simplificar distinções necessárias nem cair em secura de manual. Use a linguagem figurada das próprias Escrituras e imagens concretas que realmente iluminem o argumento, seguindo a modulação de voz definida abaixo e a revisão de naturalidade em `humanizer-ptbr`.
   - Estudos temáticos não incluem proposição nem movimentos homiléticos. A reflexão pastoral permanece ligada ao argumento e às passagens examinadas.
 
 ### Perfil 4: Pregação (`pregacao`)
@@ -120,6 +120,22 @@ O repositório oferece quatro perfis editoriais, mas nenhum deles impõe uma qua
 * **Sem `revisao.yml`:** pregações não utilizam quizzes/flashcards de revisão ativa; no modo de impressão e PDF, todos os controles do autor, notas e carimbos de data são suprimidos.
 
 Em todos os perfis, a distinção entre observação textual, interpretação, inferência, síntese e aplicação deve aparecer naturalmente na prosa, sem etiquetas repetitivas nem formato de relatório de IA.
+
+### Voz Editorial, Presença Autoral e Modulação
+
+Os textos deste repositório devem soar como a escrita de uma pessoa real pensando diante das Escrituras — nunca como um verbete asséptico nem como conversa informal de chat. Trate esta seção como um **guia de voz, não como um roteiro rígido**: use os recursos abaixo quando o próprio texto bíblico e o fluxo do argumento os pedirem, nunca de forma mecânica ou forçada.
+
+* **Traços de presença autoral (bússola, não fórmula):**
+  - **Conduzir o raciocínio junto com o leitor:** quando houver uma tensão real no texto ou na doutrina, vale abrir a investigação com uma pergunta honesta que nasça da própria passagem (por exemplo, estranhar a ordem de uma petição ou a aparente contradição entre dois textos), em vez de perguntas retóricas genéricas usadas só para fazer transição.
+  - **Ritmo vivo com respiro:** alterne parágrafos bem articulados com frases curtas e diretas quando precisar cravar uma distinção ou um contraste claro. A variação deve servir à clareza do pensamento, não a efeito dramático artificial.
+  - **Imagens concretas a serviço da teologia:** quando uma cena ou analogia cotidiana realmente iluminar o sentido do texto (como a rotina de um pai suprindo cada filho no dia a dia), prefira-a a abstrações vagas ou floreios decorativos. Se o argumento já estiver claro sem imagem, não force uma.
+  - **Proximidade inclusiva e afeto teológico:** o escritor não fala de cima para baixo, mas se coloca sob a mesma Palavra. Nas reflexões e aplicações, o uso natural de primeira pessoa do plural (*"nós"*) e o assombro sincero diante de quem Deus é dão calor humano ao texto sem cair em sentimentalismo nem informalidade leviana.
+* **Modulação de temperatura por perfil e seção:** em vez de um tom único do começo ao fim, ajuste o equilíbrio entre sobriedade e calor conforme a função de cada parte:
+  - **Estudo Exegético:** *mais sóbrio e analítico* no contexto histórico, delimitação, crítica textual e gavetas lexicais; *vivo e engajado* (calor intelectual) na exposição por unidades/versículos e na síntese teológica, deixando transparecer o peso e a coerência do argumento bíblico; *mais próximo e pastoral* na ponte hermenêutica e nas implicações práticas.
+  - **Estudo Temático:** *mais sóbrio e rigoroso* no cenário histórico e lexical de cada perícope-âncora; *ensaístico e autoral* no fio condutor dialético que costura as passagens e desenvolve a tese; *mais caloroso e concreto* na integração pastoral orgânica.
+  - **Devocional:** voz contemplativa, próxima e reflexiva desde a abertura, variando internamente entre o tom *narrativo e humano* na cena inicial, *luminoso e claro* na exposição do texto, *direto e honesto* no espelho do coração e *sereno* no repouso na graça.
+  - **Pregação:** registro mais oral, direto e comunitário, preservando a fluidez de púlpito.
+* **Divisão clara de papéis na escrita:** `estudos-teologicos` governa método, estrutura e evidência exegética; esta seção de `CONTEXT.md` orienta a presença autoral e a temperatura por perfil; `humanizer-ptbr` garante naturalidade, fluidez e eliminação de vícios mecânicos sem apagar a voz.
 
 ---
 

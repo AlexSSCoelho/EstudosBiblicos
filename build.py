@@ -1476,6 +1476,15 @@ def render_study(study: Study, templates: Environment, skip_pdf: bool) -> dict[s
             sermon_editor_payload(study, revisions), ensure_ascii=False
         ).replace("</", "<\\/")
 
+    if study_type not in TEMPLATE_BY_TYPE:
+        raise BuildError(f"Tipo de estudo sem template mapeado: {study_type!r}")
+
+    type_presentation = STUDY_TYPE_PRESENTATION[study_type]
+    section_nav = {
+        "title": type_presentation["title"],
+        "href": f"../../tipos/{type_presentation['slug']}.html",
+    }
+
     context = {
         "metadata": study.metadata,
         "body_html": study.body_html,
@@ -1483,6 +1492,7 @@ def render_study(study: Study, templates: Environment, skip_pdf: bool) -> dict[s
         "hero_image": hero_image(study),
         "credits": credits_context(study.metadata),
         "asset_prefix": "../../",
+        "section_nav": section_nav,
         "source_path": study.source_path.as_posix(),
         "review_data": study.review,
         "review_json": review_json,
@@ -1491,8 +1501,6 @@ def render_study(study: Study, templates: Environment, skip_pdf: bool) -> dict[s
         "origin_study": study.origin_study,
         "related_sermons": study.related_sermons,
     }
-    if study_type not in TEMPLATE_BY_TYPE:
-        raise BuildError(f"Tipo de estudo sem template mapeado: {study_type!r}")
 
     template_name = TEMPLATE_BY_TYPE[study_type]
     html_content = normalize_generated_text(

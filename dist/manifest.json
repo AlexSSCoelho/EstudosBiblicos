@@ -2,6 +2,36 @@
   "version": 1,
   "studies": [
     {
+      "id": "lucas-13-6-9",
+      "tipo": "estudo_exegetico",
+      "titulo": "Lucas 13.6–9: a figueira na vinha, a paciência intercessora e a urgência do fruto",
+      "tema": "Longanimidade divina, intercessão mediadora, responsabilidade pactual e urgência do arrependimento",
+      "passagem": "Lucas 13:6-9",
+      "traducao": "ACF",
+      "traducao_inferida": false,
+      "data": "2026-12-06",
+      "data_formatada": "06/12/2026",
+      "igreja": "",
+      "resumo": "Logo após desfazer leituras apressadas sobre tragédias súbitas e conclamar seus ouvintes ao arrependimento (Lc 13.1–5), Jesus narra a parábola da figueira plantada em uma vinha que há três anos frustra a busca do proprietário. Entre a sentença justa de corte e o pedido do vinhateiro por mais um ano de cuidado intensivo, a passagem mantém em tensão deliberada a paciência que ainda dá tempo e o prazo real que não permite adiar o fruto.",
+      "status": "revisado",
+      "tags": [
+        "Lucas",
+        "parabolas",
+        "arrependimento",
+        "paciencia-divina",
+        "juizo"
+      ],
+      "homiletica": false,
+      "revisao": "",
+      "revisao_numero": 0,
+      "sermao_id": "",
+      "revisoes_total": 0,
+      "revisoes": [],
+      "html": "estudos/lucas-13-6-9/",
+      "pdf": "estudos/lucas-13-6-9/lucas-13-6-9.pdf",
+      "fonte": "Pregações/2026-12-06 - Lucas 13.6-9 - Estudo expositivo/estudo.md"
+    },
+    {
       "id": "mateus-24-3-14",
       "tipo": "estudo_exegetico",
       "titulo": "Mateus 24.3–14: o princípio das dores, o engano messiânico e a missão do Reino",

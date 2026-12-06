@@ -820,6 +820,10 @@ Apelo final.
                 self.assertIn("Estudo base: Estudo Base", linked_sermon_html)
                 # Pregação avulsa não exibe link de estudo base
                 self.assertNotIn("sermon-origin-link", standalone_sermon_html)
+                # Links da topbar apontam para a biblioteca inicial e para a seção do tipo
+                self.assertIn('href="../../tipos/estudos-tematicos.html"', base_html)
+                self.assertIn('href="../../tipos/pregacoes.html"', standalone_sermon_html)
+                self.assertIn('class="topbar-section-link"', standalone_sermon_html)
 
                 # Vínculo quebrado para estudo inexistente deve falhar no build
                 (sermon_standalone / "estudo.md").write_text(
