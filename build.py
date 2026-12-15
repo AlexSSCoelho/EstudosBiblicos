@@ -142,6 +142,9 @@ HTML_TAG_NAME_RE = re.compile(r"^<\s*(/)?\s*([a-zA-Z0-9]+)")
 PDF_DATE_RE = re.compile(
     rb"/(CreationDate|ModDate) \(D:\d{14}[+-]\d{2}'\d{2}'\)"
 )
+PDF_ID_RE = re.compile(
+    rb"(/ID\s*\[\s*<)([0-9a-fA-F]+)(>\s*<)([0-9a-fA-F]+)(>\s*\])"
+)
 DATA_URI_RE = re.compile(r"\bdata:", re.IGNORECASE)
 DATA_IMAGE_RE = re.compile(r"\bdata:image/", re.IGNORECASE)
 ALLOWED_EXTERNAL_SCHEMES = {"http", "https"}
@@ -1353,14 +1356,20 @@ def inject_pdf_outlines(
 
     writer = PdfWriter(clone_from=reader)
     writer.page_mode = "/UseOutlines"
+    writer.add_metadata(
+        {
+            "/CreationDate": "D:20000101000000+00'00'",
+            "/ModDate": "D:20000101000000+00'00'",
+        }
+    )
 
     outline_added = False
     if toc_entries or has_glossary or has_bibliography:
         sumario_dest = lookup_dest("pdf-sumario")
         if sumario_dest is not None:
-            writer.add_outline_item("Sumário", sumario_dest[0], fit=sumario_dest[1])
+            writer.add_outline_item(title="Sumário", page_number=sumario_dest[0], fit=sumario_dest[1])
         else:
-            writer.add_outline_item("Sumário", 0, fit=Fit.fit())
+            writer.add_outline_item(title="Sumário", page_number=0, fit=Fit.fit())
         outline_added = True
 
     current_h2_bookmark = None
@@ -1376,21 +1385,34 @@ def inject_pdf_outlines(
         else:
             title = label
         if entry.get("level", 2) <= 2 or not entry.get("is_subitem"):
-            current_h2_bookmark = writer.add_outline_item(title, page_idx, fit=fit)
+            current_h2_bookmark = writer.add_outline_item(title=title, page_number=page_idx, fit=fit)
         else:
-            writer.add_outline_item(title, page_idx, parent=current_h2_bookmark, fit=fit)
+            writer.add_outline_item(
+                title=title,
+                page_number=page_idx,
+                parent=current_h2_bookmark,
+                fit=fit,
+            )
         outline_added = True
 
     if has_glossary:
         target = lookup_dest("apendice-glossario") or lookup_dest("apendice-glossario-heading")
         if target is not None:
-            writer.add_outline_item("Apêndice — Glossário Lexical", target[0], fit=target[1])
+            writer.add_outline_item(
+                title="Apêndice — Glossário Lexical",
+                page_number=target[0],
+                fit=target[1],
+            )
             outline_added = True
 
     if has_bibliography:
         target = lookup_dest("apendice-referencias") or lookup_dest("apendice-referencias-heading")
         if target is not None:
-            writer.add_outline_item("Referências Bibliográficas", target[0], fit=target[1])
+            writer.add_outline_item(
+                title="Referências Bibliográficas",
+                page_number=target[0],
+                fit=target[1],
+            )
             outline_added = True
 
     if not outline_added:
@@ -1425,12 +1447,22 @@ def render_pdf(
 
 
 def normalize_pdf_metadata(pdf_path: Path) -> None:
-    """Remove timestamps emitted by Chromium so repeated builds are byte-stable."""
+    """Remove timestamps and random trailer IDs so repeated builds are byte-stable."""
     data = pdf_path.read_bytes()
     fixed_date = b"D:20000101000000+00'00'"
     normalized = PDF_DATE_RE.sub(
         lambda match: b"/" + match.group(1) + b" (" + fixed_date + b")",
         data,
+    )
+    normalized = PDF_ID_RE.sub(
+        lambda m: (
+            m.group(1)
+            + (b"0" * len(m.group(2)))
+            + m.group(3)
+            + (b"0" * len(m.group(4)))
+            + m.group(5)
+        ),
+        normalized,
     )
     if normalized != data:
         for attempt in range(5):
