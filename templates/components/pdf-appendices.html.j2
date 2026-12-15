@@ -1,0 +1,98 @@
+{% if pdf_glossary or pdf_bibliography.has_any %}
+<div class="print-only pdf-appendices">
+  {% if pdf_glossary %}
+  <section class="pdf-appendix pdf-glossary" id="apendice-glossario" aria-labelledby="apendice-glossario-heading">
+    <div class="pdf-appendix-header">
+      <span class="pdf-appendix-eyebrow">Apêndice</span>
+      <h2 id="apendice-glossario-heading">Glossário Lexical</h2>
+      <p class="pdf-appendix-intro">Termos bíblicos originais e notas contextuais referenciados ao longo do estudo. Cada termo destacado no texto principal direciona diretamente ao seu verbete abaixo.</p>
+    </div>
+    <dl class="pdf-glossary-list">
+      {% for item in pdf_glossary %}
+      <div class="pdf-glossary-entry" id="{{ item.id }}">
+        <dt class="pdf-glossary-term">{{ item.term }}</dt>
+        <dd class="pdf-glossary-def">{{ item.definition }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
+  {% if pdf_bibliography.has_any %}
+  <section class="pdf-appendix pdf-bibliography" id="apendice-referencias" aria-labelledby="apendice-referencias-heading">
+    <div class="pdf-appendix-header">
+      <span class="pdf-appendix-eyebrow">Fontes e consultas</span>
+      <h2 id="apendice-referencias-heading">Referências Bibliográficas</h2>
+    </div>
+
+    {% if pdf_bibliography.textual %}
+    <div class="pdf-bib-group">
+      <h3>Fontes Textuais e Edições Bíblicas</h3>
+      <ul class="pdf-bib-list">
+        {% for ref in pdf_bibliography.textual %}
+        <li>
+          {% if ref.url %}
+          <a href="{{ ref.url }}" class="pdf-bib-link">{{ ref.label }}</a>
+          <span class="pdf-bib-url">{{ ref.url }}</span>
+          {% else %}
+          <span>{{ ref.label }}</span>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if pdf_bibliography.lexicons %}
+    <div class="pdf-bib-group">
+      <h3>Léxicos, Dicionários e Gramáticas</h3>
+      <ul class="pdf-bib-list">
+        {% for ref in pdf_bibliography.lexicons %}
+        <li>
+          {% if ref.url %}
+          <a href="{{ ref.url }}" class="pdf-bib-link">{{ ref.label }}</a>
+          <span class="pdf-bib-url">{{ ref.url }}</span>
+          {% else %}
+          <span>{{ ref.label }}</span>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if pdf_bibliography.cited_links %}
+    <div class="pdf-bib-group">
+      <h3>Ferramentas e Recursos Digitais Citados</h3>
+      <ul class="pdf-bib-list">
+        {% for ref in pdf_bibliography.cited_links %}
+        <li>
+          <a href="{{ ref.url }}" class="pdf-bib-link">{{ ref.label }}</a>
+          <span class="pdf-bib-url">{{ ref.url }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if pdf_bibliography.images %}
+    <div class="pdf-bib-group">
+      <h3>Acervos Iconográficos e Imagens</h3>
+      <ul class="pdf-bib-list">
+        {% for ref in pdf_bibliography.images %}
+        <li>
+          {% if ref.url %}
+          <a href="{{ ref.url }}" class="pdf-bib-link">{{ ref.label }}</a>
+          <span class="pdf-bib-url">{{ ref.url }}</span>
+          {% else %}
+          <span>{{ ref.label }}</span>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </section>
+  {% endif %}
+</div>
+{% endif %}

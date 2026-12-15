@@ -1,0 +1,34 @@
+{% if toc or pdf_glossary or pdf_bibliography.has_any %}
+<nav class="print-only pdf-toc" id="pdf-sumario" aria-label="Sumário do documento">
+  <div class="pdf-toc-header">
+    <span class="pdf-toc-eyebrow">Navegação do estudo</span>
+    <h2 class="pdf-toc-title">Sumário</h2>
+  </div>
+  <ol class="pdf-toc-list">
+    {% for entry in toc %}
+    <li class="pdf-toc-item{% if entry.is_subitem %} pdf-toc-item--sub{% else %} pdf-toc-item--section{% endif %}">
+      <a href="#{{ entry.id }}" class="pdf-toc-link">
+        <span class="pdf-toc-badge{% if entry.badge_type == 'verse' %} pdf-toc-badge--verse{% elif entry.is_subitem %} pdf-toc-badge--sub{% else %} pdf-toc-badge--num{% endif %}">{{ entry.badge }}</span>
+        <span class="pdf-toc-text">{{ entry.name }}</span>
+      </a>
+    </li>
+    {% endfor %}
+    {% if pdf_glossary %}
+    <li class="pdf-toc-item pdf-toc-item--section pdf-toc-item--appendix">
+      <a href="#apendice-glossario" class="pdf-toc-link">
+        <span class="pdf-toc-badge pdf-toc-badge--appendix">AP</span>
+        <span class="pdf-toc-text">Apêndice — Glossário Lexical ({{ pdf_glossary|length }} termos)</span>
+      </a>
+    </li>
+    {% endif %}
+    {% if pdf_bibliography.has_any %}
+    <li class="pdf-toc-item pdf-toc-item--section pdf-toc-item--appendix">
+      <a href="#apendice-referencias" class="pdf-toc-link">
+        <span class="pdf-toc-badge pdf-toc-badge--appendix">RF</span>
+        <span class="pdf-toc-text">Referências Bibliográficas</span>
+      </a>
+    </li>
+    {% endif %}
+  </ol>
+</nav>
+{% endif %}

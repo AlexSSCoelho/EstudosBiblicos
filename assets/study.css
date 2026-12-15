@@ -3846,6 +3846,15 @@ html[data-theme="dark"] .sermon-modal-backdrop {
   .study-card:active, .category-card:active, .toc a:active { transform: none; }
 }
 
+.print-only {
+  display: none;
+}
+.lex-term-link {
+  color: inherit;
+  text-decoration: none;
+  pointer-events: none;
+}
+
 @media print {
   @page {
     size: A4 portrait;
@@ -3881,10 +3890,19 @@ html[data-theme="dark"] .sermon-modal-backdrop {
   .sermon-origin-link, .related-sermons-bar {
     display: none !important;
   }
+  .print-only {
+    display: block !important;
+  }
   .lex-term {
     color: inherit !important;
     background-color: transparent !important;
     text-decoration: none !important;
+  }
+  .lex-term-link {
+    pointer-events: auto !important;
+    color: #20372a !important;
+    text-decoration: underline dotted #7a8d82 !important;
+    text-underline-offset: 2pt;
   }
   /* Ocultar carimbos temporais de data/hora no topo e no rodapé */
   .hero-meta-date, .footer-meta-date {
@@ -4242,6 +4260,232 @@ html[data-theme="dark"] .sermon-modal-backdrop {
   html[data-theme="dark"] .lex-drawer-body p,
   html[data-theme="dark"] .lex-drawer-body li {
     color: #16201c !important;
+  }
+
+  /* Sumário Estilizado no PDF */
+  .pdf-toc {
+    margin: 12pt 0 18pt;
+    padding: 12pt 16pt 13pt;
+    background: #f9f8f3 !important;
+    border: 0.6pt solid #c9c8bd !important;
+    border-top: 2.5pt solid #30493a !important;
+    border-radius: 3pt;
+    break-inside: auto;
+  }
+  .pdf-toc-header {
+    margin-bottom: 8pt;
+    padding-bottom: 6pt;
+    border-bottom: 0.5pt solid #deddd4;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .pdf-toc-eyebrow {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8c3b20 !important;
+  }
+  .pdf-toc-title {
+    margin: 2pt 0 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-family: var(--font-serif);
+    font-size: 13.5pt !important;
+    line-height: 1.2;
+    color: #20372a !important;
+  }
+  .pdf-toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .pdf-toc-item {
+    margin: 0;
+    padding: 0;
+    break-inside: avoid;
+  }
+  .pdf-toc-item--section {
+    margin-top: 4pt;
+  }
+  .pdf-toc-item--section:first-child {
+    margin-top: 0;
+  }
+  .pdf-toc-item--sub {
+    padding-left: 16pt;
+  }
+  .pdf-toc-item--appendix {
+    margin-top: 6pt;
+    padding-top: 5pt;
+    border-top: 0.5pt dashed #d4d2c7;
+  }
+  .pdf-toc-item--appendix + .pdf-toc-item--appendix {
+    margin-top: 2pt;
+    padding-top: 2pt;
+    border-top: 0;
+  }
+  .pdf-toc-link {
+    display: flex;
+    align-items: baseline;
+    gap: 7pt;
+    padding: 2pt 0;
+    text-decoration: none !important;
+    color: #16201c !important;
+    font-family: var(--font-sans);
+    font-size: 8.8pt;
+    line-height: 1.35;
+  }
+  .pdf-toc-item--section > .pdf-toc-link {
+    font-weight: 700;
+    color: #20372a !important;
+  }
+  .pdf-toc-item--sub > .pdf-toc-link {
+    font-weight: 400;
+    font-size: 8.3pt;
+    color: #36453d !important;
+  }
+  .pdf-toc-badge {
+    flex-shrink: 0;
+    font-size: 7.2pt;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    min-width: 18pt;
+    color: #8c3b20 !important;
+  }
+  .pdf-toc-badge--verse {
+    color: #30493a !important;
+  }
+  .pdf-toc-badge--sub {
+    min-width: 10pt;
+    color: #7c8b83 !important;
+  }
+  .pdf-toc-badge--appendix {
+    color: #30493a !important;
+    letter-spacing: 0.04em;
+  }
+  .pdf-toc-text {
+    flex: 1 1 auto;
+  }
+
+  /* Apêndices no PDF: Glossário Lexical e Referências Bibliográficas */
+  .pdf-appendices {
+    margin-top: 18pt;
+  }
+  .pdf-appendix {
+    break-before: page;
+    page-break-before: always;
+  }
+  .pdf-appendix-header {
+    margin-bottom: 10pt;
+    padding-bottom: 6pt;
+    border-bottom: 1pt solid #30493a;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .pdf-appendix-eyebrow {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8c3b20 !important;
+  }
+  .pdf-appendix-header h2 {
+    margin: 2pt 0 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-family: var(--font-serif);
+    font-size: 14.5pt !important;
+    line-height: 1.2;
+    color: #20372a !important;
+  }
+  .pdf-appendix-intro {
+    margin: 4pt 0 0 !important;
+    font-family: var(--font-sans);
+    font-size: 8.3pt !important;
+    line-height: 1.4;
+    color: #47544d !important;
+  }
+  .pdf-glossary-list {
+    margin: 0;
+    padding: 0;
+  }
+  .pdf-glossary-entry {
+    display: grid;
+    grid-template-columns: 140pt 1fr;
+    gap: 10pt;
+    align-items: baseline;
+    padding: 5pt 0;
+    border-bottom: 0.5pt solid #deddd4;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .pdf-glossary-entry:last-child {
+    border-bottom: 0;
+  }
+  .pdf-glossary-term {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 9.2pt;
+    font-weight: 700;
+    color: #20372a !important;
+    overflow-wrap: anywhere;
+  }
+  .pdf-glossary-def {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 8.4pt;
+    line-height: 1.42;
+    color: #16201c !important;
+  }
+  .pdf-bib-group {
+    margin-bottom: 12pt;
+    break-inside: auto;
+  }
+  .pdf-bib-group h3 {
+    margin: 10pt 0 5pt !important;
+    font-family: var(--font-sans);
+    font-size: 9.2pt !important;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #30493a !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .pdf-bib-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .pdf-bib-list li {
+    padding: 4.5pt 0;
+    border-bottom: 0.5pt solid #e5e3dc;
+    font-family: var(--font-sans);
+    font-size: 8.5pt !important;
+    line-height: 1.4;
+    color: #16201c !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .pdf-bib-list li:last-child {
+    border-bottom: 0;
+  }
+  .pdf-bib-link {
+    color: #20372a !important;
+    font-weight: 600;
+    text-decoration: underline #8c9c92 !important;
+    text-underline-offset: 2pt;
+  }
+  .pdf-bib-url {
+    display: block;
+    margin-top: 1.5pt;
+    font-size: 7.2pt;
+    color: #55645b !important;
+    overflow-wrap: anywhere;
   }
 
   /* Rodapé Limpo e Visível no PDF */

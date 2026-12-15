@@ -67,6 +67,8 @@
         {% endif %}
       </header>
 
+      {% include "components/pdf-toc.html.j2" %}
+
       <section class="sermon-author-bar" id="sermon-author-bar" aria-label="Suas anotações e revisões" hidden>
         <div class="sermon-author-bar-inner">
           <div class="sermon-author-status">
@@ -84,6 +86,7 @@
 
       <div id="sermon-general-note-slot" class="sermon-general-note-slot" hidden></div>
       <div class="prose study-body sermon-body">{{ body_html|safe }}</div>
+      {% include "components/pdf-appendices.html.j2" %}
     </article>
   </div>
 

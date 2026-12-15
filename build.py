@@ -8,7 +8,7 @@ dist/ is a reproducible artifact.
 from __future__ import annotations
 
 import argparse
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 import json
 import os
@@ -1252,6 +1252,8 @@ def render_pdf_with_playwright(html_path: Path, pdf_path: Path) -> bool:
                 format="A4",
                 print_background=True,
                 prefer_css_page_size=True,
+                outline=True,
+                tagged=True,
                 margin={"top": "0", "right": "0", "bottom": "0", "left": "0"},
             )
             browser.close()
@@ -1316,9 +1318,108 @@ def render_pdf_with_chromium(html_path: Path, pdf_path: Path) -> None:
                     time.sleep(0.15)
 
 
-def render_pdf(html_path: Path, pdf_path: Path) -> None:
+def inject_pdf_outlines(
+    pdf_path: Path,
+    toc_entries: list[dict[str, Any]],
+    has_glossary: bool = False,
+    has_bibliography: bool = False,
+) -> None:
+    """Inject hierarchical PDF outlines (bookmarks) using Chromium's named destinations."""
+    try:
+        from pypdf import PdfReader, PdfWriter
+        from pypdf.generic import Fit
+    except ImportError:
+        return
+
+    reader = PdfReader(str(pdf_path))
+    if not reader.pages:
+        return
+
+    named = reader.named_destinations or {}
+
+    def lookup_dest(anchor_id: str) -> tuple[int, Any] | None:
+        dest = named.get(f"/{anchor_id}") or named.get(anchor_id)
+        if dest is None:
+            return None
+        try:
+            page_idx = reader.get_destination_page_number(dest)
+        except Exception:
+            return None
+        if page_idx is None or page_idx < 0 or page_idx >= len(reader.pages):
+            return None
+        top = getattr(dest, "top", None)
+        fit = Fit.xyz(top=top) if top is not None else Fit.fit()
+        return page_idx, fit
+
+    writer = PdfWriter(clone_from=reader)
+    writer.page_mode = "/UseOutlines"
+
+    outline_added = False
+    if toc_entries or has_glossary or has_bibliography:
+        sumario_dest = lookup_dest("pdf-sumario")
+        if sumario_dest is not None:
+            writer.add_outline_item("Sumário", sumario_dest[0], fit=sumario_dest[1])
+        else:
+            writer.add_outline_item("Sumário", 0, fit=Fit.fit())
+        outline_added = True
+
+    current_h2_bookmark = None
+    for entry in toc_entries:
+        target = lookup_dest(entry["id"])
+        if target is None:
+            continue
+        page_idx, fit = target
+        label = strip_html_tags(entry["name"])
+        badge = strip_html_tags(entry.get("badge", ""))
+        if entry.get("badge_type") == "verse" and badge:
+            title = f"{badge} — {label}"
+        else:
+            title = label
+        if entry.get("level", 2) <= 2 or not entry.get("is_subitem"):
+            current_h2_bookmark = writer.add_outline_item(title, page_idx, fit=fit)
+        else:
+            writer.add_outline_item(title, page_idx, parent=current_h2_bookmark, fit=fit)
+        outline_added = True
+
+    if has_glossary:
+        target = lookup_dest("apendice-glossario") or lookup_dest("apendice-glossario-heading")
+        if target is not None:
+            writer.add_outline_item("Apêndice — Glossário Lexical", target[0], fit=target[1])
+            outline_added = True
+
+    if has_bibliography:
+        target = lookup_dest("apendice-referencias") or lookup_dest("apendice-referencias-heading")
+        if target is not None:
+            writer.add_outline_item("Referências Bibliográficas", target[0], fit=target[1])
+            outline_added = True
+
+    if not outline_added:
+        return
+
+    tmp_path = pdf_path.with_suffix(".outline.tmp.pdf")
+    try:
+        with tmp_path.open("wb") as handle:
+            writer.write(handle)
+        tmp_path.replace(pdf_path)
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
+def render_pdf(
+    html_path: Path,
+    pdf_path: Path,
+    toc_entries: list[dict[str, Any]] | None = None,
+    has_glossary: bool = False,
+    has_bibliography: bool = False,
+) -> None:
     if not render_pdf_with_playwright(html_path, pdf_path):
         render_pdf_with_chromium(html_path, pdf_path)
+    inject_pdf_outlines(
+        pdf_path,
+        toc_entries=toc_entries or [],
+        has_glossary=has_glossary,
+        has_bibliography=has_bibliography,
+    )
     normalize_pdf_metadata(pdf_path)
     verify_pdf(pdf_path)
 
@@ -1350,6 +1451,146 @@ def environment() -> Environment:
     )
     env.filters["date_br"] = format_date_br
     return env
+
+
+LEX_TERM_SPAN_RE = re.compile(
+    r"<span\b([^>]*\bclass=[\"'][^\"']*\blex-term\b[^\"']*[\"'][^>]*)>(.*?)</span>",
+    re.IGNORECASE | re.DOTALL,
+)
+DATA_TOOLTIP_ATTR_RE = re.compile(
+    r'\bdata-tooltip=(?:"([^"]*)"|\'([^\']*)\')',
+    re.IGNORECASE | re.DOTALL,
+)
+EXTERNAL_LINK_RE = re.compile(
+    r'<a\b[^>]*\bhref=["\'](https?://[^"\']+)["\'][^>]*>(.*?)</a>',
+    re.IGNORECASE | re.DOTALL,
+)
+URL_IN_TEXT_RE = re.compile(r"https?://[^\s<>)\"']+", re.IGNORECASE)
+
+KNOWN_REFERENCE_URLS: list[tuple[tuple[str, ...], str]] = [
+    (("almeida corrigida", "(acf)", " acf"), "https://www.bibliaonline.com.br/acf"),
+    (("nova versão internacional", "(nvi)", " nvi"), "https://www.bibliaonline.com.br/nvi"),
+    (("almeida revista e atualizada", "(ara)"), "https://www.bibliaonline.com.br/ara"),
+    (("na28", "nestle-aland", "novum testamentum graece"), "https://www.academic-bible.com/en/online-bibles/novum-testamentum-graece-na-28/read-the-bible-text/"),
+    (("textus receptus", "stephanus", "scrivener"), "https://www.blueletterbible.org/"),
+    (("biblia hebraica stuttgartensia", "(bhs)", "westminster leningrad", "(wlc)"), "https://www.academic-bible.com/en/online-bibles/biblia-hebraica-stuttgartensia-bhs/read-the-bible-text/"),
+    (("septuaginta", "(lxx)", "4 reinos", "teodocião"), "https://www.academic-bible.com/en/online-bibles/septuaginta-lxx/read-the-bible-text/"),
+    (("bdag", "bauer, danker"), "https://press.uchicago.edu/ucp/books/book/chicago/G/bo3637300.html"),
+    (("louw-nida", "semantic domains"), "https://www.unitedbiblesocieties.org/"),
+    (("logeion", "liddell-scott", "lsj"), "https://logeion.uchicago.edu/"),
+    (("halot", "koehler, baumgartner"), "https://referenceworks.brill.com/display/db/halo"),
+    (("dictionary of classical hebrew", "dch"), "https://www.sheffieldphoenix.com/book/the-dictionary-of-classical-hebrew/"),
+    (("brown-driver-briggs", "bdb"), "https://www.blueletterbible.org/"),
+    (("comprehensive aramaic lexicon", "(cal)"), "https://cal.huc.edu/"),
+    (("gesenius", "gkc"), "https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar"),
+    (("joüon-muraoka", "jouon-muraoka"), "https://www.biblico.it/"),
+    (("thayer",), "https://www.blueletterbible.org/"),
+]
+
+
+def strip_html_tags(value: str) -> str:
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", value))).strip()
+
+
+def extract_glossary_and_link_terms(body_html: str) -> tuple[str, list[dict[str, str]]]:
+    """Extract unique .lex-term entries for the PDF glossary and link each inline occurrence."""
+    glossary: list[dict[str, str]] = []
+    index_by_key: dict[tuple[str, str], str] = {}
+
+    def replace_span(match: re.Match[str]) -> str:
+        attrs = match.group(1)
+        inner = match.group(2)
+        tooltip_match = DATA_TOOLTIP_ATTR_RE.search(attrs)
+        if not tooltip_match:
+            return match.group(0)
+        raw_tooltip = tooltip_match.group(1) if tooltip_match.group(1) is not None else tooltip_match.group(2)
+        definition = re.sub(r"\s+", " ", unescape(raw_tooltip or "")).strip()
+        term_text = strip_html_tags(inner)
+        if not term_text or not definition:
+            return match.group(0)
+
+        key = (term_text, definition)
+        entry_id = index_by_key.get(key)
+        if entry_id is None:
+            entry_id = f"glossario-termo-{len(glossary) + 1}"
+            index_by_key[key] = entry_id
+            glossary.append(
+                {
+                    "id": entry_id,
+                    "term": term_text,
+                    "definition": definition,
+                }
+            )
+
+        if "<a " in inner.lower() or "<a>" in inner.lower():
+            return match.group(0)
+        return f'<span{attrs}><a class="lex-term-link" href="#{entry_id}">{inner}</a></span>'
+
+    linked_html = LEX_TERM_SPAN_RE.sub(replace_span, body_html)
+    return linked_html, glossary
+
+
+def resolve_reference_url(label: str) -> str:
+    embedded = URL_IN_TEXT_RE.search(label)
+    if embedded:
+        return embedded.group(0).rstrip(".,;)")
+    normalized = f" {label.lower()} "
+    for patterns, url in KNOWN_REFERENCE_URLS:
+        if any(pat in normalized for pat in patterns):
+            return url
+    return ""
+
+
+def canonical_image_reference_url(src: str) -> str:
+    if not src or not src.startswith(("http://", "https://")):
+        return ""
+    if "commons.wikimedia.org/wiki/Special:FilePath/" in src:
+        file_part = src.split("Special:FilePath/", 1)[1].split("?", 1)[0]
+        return f"https://commons.wikimedia.org/wiki/File:{file_part}"
+    return src
+
+
+def build_pdf_bibliography(metadata: dict[str, Any], body_html: str) -> dict[str, Any]:
+    textual = [
+        {"label": str(item).strip(), "url": resolve_reference_url(str(item))}
+        for item in metadata.get("fontes_textuais", [])
+        if str(item).strip()
+    ]
+    lexicons = [
+        {"label": str(item).strip(), "url": resolve_reference_url(str(item))}
+        for item in metadata.get("lexicos", [])
+        if str(item).strip()
+    ]
+
+    cited_links: list[dict[str, str]] = []
+    seen_urls: set[str] = set()
+    for match in EXTERNAL_LINK_RE.finditer(body_html):
+        url = unescape(match.group(1)).strip()
+        label = strip_html_tags(match.group(2)) or url
+        if url in seen_urls:
+            continue
+        seen_urls.add(url)
+        cited_links.append({"label": label, "url": url})
+
+    images: list[dict[str, str]] = []
+    for raw_img in metadata.get("imagens", []):
+        img = image_dict(raw_img)
+        label = str(img.get("credito") or img.get("credit") or img.get("legenda") or img.get("src") or "").strip()
+        if not label:
+            continue
+        url = canonical_image_reference_url(str(img.get("src") or ""))
+        if not url:
+            url = resolve_reference_url(label)
+        images.append({"label": label, "url": url})
+
+    has_any = bool(textual or lexicons or cited_links or images)
+    return {
+        "textual": textual,
+        "lexicons": lexicons,
+        "cited_links": cited_links,
+        "images": images,
+        "has_any": has_any,
+    }
 
 
 def credits_context(metadata: dict[str, Any]) -> dict[str, list[Any]]:
@@ -1487,10 +1728,15 @@ def render_study(study: Study, templates: Environment, skip_pdf: bool) -> dict[s
         "href": f"../../tipos/{type_presentation['slug']}.html",
     }
 
+    linked_body_html, pdf_glossary = extract_glossary_and_link_terms(study.body_html)
+    pdf_bibliography = build_pdf_bibliography(study.metadata, linked_body_html)
+
     context = {
         "metadata": study.metadata,
-        "body_html": study.body_html,
+        "body_html": linked_body_html,
         "toc": entries,
+        "pdf_glossary": pdf_glossary,
+        "pdf_bibliography": pdf_bibliography,
         "hero_image": hero_image(study),
         "credits": credits_context(study.metadata),
         "asset_prefix": "../../",
@@ -1516,7 +1762,13 @@ def render_study(study: Study, templates: Environment, skip_pdf: bool) -> dict[s
 
     pdf_path = study.output_dir / f"{study.study_id}.pdf"
     if not skip_pdf:
-        render_pdf(html_path, pdf_path)
+        render_pdf(
+            html_path,
+            pdf_path,
+            toc_entries=entries,
+            has_glossary=bool(pdf_glossary),
+            has_bibliography=bool(pdf_bibliography.get("has_any")),
+        )
 
     return card_for(study)
 

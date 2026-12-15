@@ -40,11 +40,14 @@
     {% endif %}
   </header>
 
+  {% include "components/pdf-toc.html.j2" %}
+
   <div class="study-shell">
     {% include "components/toc.html.j2" %}
 
     <article class="study-content">
       <div class="prose study-body">{{ body_html|safe }}</div>
+      {% include "components/pdf-appendices.html.j2" %}
     </article>
   </div>
 
