@@ -1,0 +1,298 @@
+version: 1
+
+leitura_ativa:
+  - target_id: do-palacio-de-samaria-a-porta-de-eliseu-arquitetura-e-delimitacao-de-2-reis-514
+    perguntas:
+      - "Como a reação dos dois reis em 2 Reis 5.5–7 e o papel dos personagens 'pequenos' preparam o conflito que se resolve no versículo 14?"
+  - target_id: a-descida-ao-jordao-por-que-este-rio-e-nao-abana-ou-farpar
+    perguntas:
+      - "Por que a escolha do rio Jordão, em vez de Abana e Farpar, era decisiva para desarmar tanto o orgulho nacional quanto a religiosidade espetacular de Naamã?"
+  - target_id: as-sete-imersoes-purificacao-completa-e-obediencia-perseverante
+    perguntas:
+      - "O que distingue o uso bíblico do número sete em Levítico 14 e na prova de obediência de Naamã de leituras alegóricas que inventam sentidos ocultos para cada mergulho?"
+  - target_id: a-clausula-central-conforme-a-palavra-do-homem-de-deus
+    perguntas:
+      - "Qual é a função teológica da cláusula 'conforme a palavra do homem de Deus' no centro de 2 Reis 5.14, e como ela responde ao 'eu dizia comigo' de Naamã no versículo 11?"
+  - target_id: a-carne-restaurada-como-a-de-um-menino-pequeno
+    perguntas:
+      - "Como a expressão naʿar qāṭōn ('menino pequeno') no versículo 14 comprova a radicalidade da cura e dialoga literariamente com a naʿărâ qəṭannâ do versículo 2?"
+  - target_id: o-veredito-final-e-ficou-purificado
+    perguntas:
+      - "Por que o emprego do verbo ṭāhēr ('ficou purificado') vai além de um diagnóstico médico e prepara diretamente a confissão de Naamã no versículo 15?"
+  - target_id: sintese-teologica-horizonte-canonico-e-implicacoes-pastorais
+    perguntas:
+      - "Por que transformar os sete mergulhos de Naamã em técnica ritual contemporânea viola a distinção entre texto descritivo e prescritivo?"
+
+revisao_secoes:
+  - section_id: siria-e-israel-no-ciclo-de-eliseu-cenario-historico-e-tensao-narrativa
+    itens:
+      - id: 2rs5-s1-f1
+        tipo: flashcard
+        dificuldade: facil
+        frente: "Qual termo hebraico designa a doença de pele de Naamã em 2 Reis 5.1 e por que não coincide exatamente com a hanseníase moderna?"
+        resposta_principal: "ṣāraʿaṯ (צָרַעַת), que abrangia diversas afecções dermatológicas visíveis, crônicas e ritualmente impuras em Levítico 13–14"
+        aceitas:
+          - "saraat"
+          - "tsaraat"
+          - "zaraat"
+          - "saraat doenca de pele escamosa mais ampla que a hanseniase"
+        parciais:
+          - "doenca de pele"
+          - "impureza dermatologica"
+        nota_explicativa: "O termo hebraico ṣāraʿaṯ não se limita ao mal de Hansen; englobava doenças cutâneas persistentes e desfigurantes associadas à impureza ritual na Torá."
+
+      - id: 2rs5-s1-q1
+        tipo: quiz
+        dificuldade: intermediario
+        enunciado: "Que nota teológica já aparece em 2 Reis 5.1 antes mesmo de Naamã ouvir falar do profeta em Samaria?"
+        alternativas:
+          - texto: "Que o rei de Israel mantinha um tratado militar secreto com Damasco para proteger as fronteiras do norte."
+            correta: false
+          - texto: "Que fora o próprio Senhor quem dera livramento à Síria por meio de Naamã, mostrando seu governo soberano além de Israel."
+            correta: true
+          - texto: "Que Naamã já adorava secretamente ao Deus de Israel desde a captura da menina israelita em sua casa."
+            correta: false
+          - texto: "Que a doença de Naamã fora enviada como castigo imediato por ele ter saqueado o templo de Samaria."
+            correta: false
+        justificativa: "O narrador declara explicitamente em 5.1 que pelo braço de Naamã o Senhor dera livramento à Síria, antecipando que o Deus de Israel governa também a história das nações."
+
+      - id: 2rs5-s1-a1
+        tipo: aberta
+        dificuldade: dificil
+        enunciado: "Explique como o contraste entre personagens 'grandes' e 'pequenos' em 2 Reis 5.1–13 prepara o clímax do versículo 14."
+        resposta_modelo: "Os grandes da narrativa — Naamã com seu prestígio e tesouro, o rei da Síria com sua carta diplomática e o rei de Israel em pânico — revelam-se impotentes diante da lepra. Em contrapartida, são pessoas pequenas e sem poder político (a menina pequena cativa, o mensageiro anônimo de Eliseu e os servos de Naamã) que conduzem o general à palavra eficaz de Deus, desmontando sua altivez antes da descida ao Jordão."
+        trecho_ancora: "Seção 1 — Do palácio de Samaria à porta de Eliseu: arquitetura e delimitação de 2 Reis 5.14"
+        rubrica:
+          nucleos:
+            - rotulo: "Impotência dos grandes (Naamã e os dois reis)"
+              termos: ["reis", "impotentes", "tesouro", "panico", "poder", "prestigio", "naama"]
+              expressoes: ["rei de israel", "rei da siria"]
+            - rotulo: "Papel decisivo dos pequenos (menina cativa, mensageiro, servos)"
+              termos: ["menina", "cativa", "servos", "mensageiro", "pequenos", "humildade", "palavra"]
+              expressoes: ["menina pequena", "desmonta o orgulho"]
+
+      - id: 2rs5-s1-q2
+        tipo: quiz
+        dificuldade: facil
+        enunciado: "Qual reação do rei de Israel em 2 Reis 5.7 enuncia, ainda que em tom de incredulidade, o eixo teológico de todo o capítulo?"
+        alternativas:
+          - texto: "Ele rasga as vestes e pergunta: 'Sou eu Deus, para matar e para vivificar?', expondo que só Deus pode curar a lepra."
+            correta: true
+          - texto: "Ele convoca os sacerdotes do santuário para aplicar imediatamente o ritual de purificação de Levítico 14."
+            correta: false
+          - texto: "Ele recusa os presentes de prata e ouro declarando que Israel não mantém comércio com a Síria."
+            correta: false
+          - texto: "Ele ordena que Eliseu vá até Damasco para evitar que tropas arameias entrem em território israelita."
+            correta: false
+        justificativa: "O desespero do rei ao perguntar 'Sou eu Deus, para matar e para vivificar?' deixa claro que a cura da ṣāraʿaṯ escapa ao poder humano e pertence exclusivamente a Deus."
+
+      - id: 2rs5-s1-f2
+        tipo: flashcard
+        dificuldade: intermediario
+        frente: "Qual argumento os servos de Naamã usam em 2 Reis 5.13 para vencer a indignação do general?"
+        resposta_principal: "Se o profeta tivesse pedido alguma grande coisa, ele não a faria; quanto mais diante da ordem simples 'lava-te e ficarás purificado'"
+        aceitas:
+          - "se o profeta pedisse alguma grande coisa ele faria"
+          - "se pedisse algo dificil ele faria quanto mais lavar-se"
+          - "alguma grande coisa"
+        parciais:
+          - "apelaram ao bom senso"
+          - "chamaram de meu pai"
+        nota_explicativa: "Chamando-o afetuosamente de 'meu pai', os servos expõem a ironia do orgulho de Naamã: ele estaria disposto a um feito heroico, mas resistia a uma instrução simples."
+
+      - id: 2rs5-s1-a2
+        tipo: aberta
+        dificuldade: intermediario
+        enunciado: "Por que Naamã se indignou diante da instrução enviada pelo mensageiro de Eliseu em 2 Reis 5.10–12?"
+        resposta_modelo: "Naamã se ofendeu em dois níveis: primeiro, Eliseu não saiu pessoalmente para fazer um ritual espetacular diante de sua comitiva, frustrando o roteiro que ele imaginara ('eu dizia comigo'); segundo, mandar um comandante de Damasco banhar-se no modesto rio Jordão pareceu um insulto diante dos rios superiores de sua própria terra, Abana e Farpar."
+        trecho_ancora: "Seção 1 — Do palácio de Samaria à porta de Eliseu"
+        rubrica:
+          nucleos:
+            - rotulo: "Frustração do roteiro religioso espetacular esperado de Eliseu"
+              termos: ["roteiro", "mensageiro", "espetaculo", "pessoalmente", "mao", "orgulho", "dizia"]
+              expressoes: ["eu dizia comigo", "nao saiu"]
+            - rotulo: "Ofensa nacional diante da preferência pelo Jordão sobre Abana e Farpar"
+              termos: ["jordao", "abana", "farpar", "damasco", "nacional", "rios", "insulto"]
+              expressoes: ["abana e farpar", "rios de damasco"]
+
+  - section_id: exegese-de-2-reis-514
+    itens:
+      - id: 2rs5-s2-q1
+        tipo: quiz
+        dificuldade: dificil
+        enunciado: "Qual correspondência literária no texto hebraico conecta 2 Reis 5.2 ao desfecho da cura de Naamã em 2 Reis 5.14?"
+        alternativas:
+          - texto: "O mesmo verbo hebraico usado para o saque arameu no v. 2 reaparece no v. 14 para descrever a retirada da lepra."
+            correta: false
+          - texto: "A expressão naʿar qāṭōn ('menino pequeno') no v. 14 espelha diretamente no masculino a naʿărâ qəṭannâ ('menina pequena') do v. 2."
+            correta: true
+          - texto: "O nome do rio Abana no v. 12 possui a mesma raiz consonantal que o nome do profeta Eliseu no v. 14."
+            correta: false
+          - texto: "O título 'grande homem' do v. 1 é repetido literalmente no final do v. 14 após a purificação no Jordão."
+            correta: false
+        justificativa: "O par feminino/masculino naʿărâ qəṭannâ (5.2) e naʿar qāṭōn (5.14) cria uma inclusão literária deliberada: o 'homem grande' só é restaurado quando desce à pequenez apontada pela menina cativa."
+
+      - id: 2rs5-s2-f1
+        tipo: flashcard
+        dificuldade: facil
+        frente: "Qual verbo grego a Septuaginta emprega em 4 Reinos 5.14 para traduzir o hebraico wayyiṭbōl ('e mergulhou')?"
+        resposta_principal: "ἐβαπτίσατο (ebaptísato, aoristo médio de βαπτίζω — 'imergiu-se')"
+        aceitas:
+          - "ebaptisato"
+          - "baptizo"
+          - "baptizō"
+          - "ebaptísato"
+        parciais:
+          - "mergulhou-se"
+          - "imergiu-se"
+        nota_explicativa: "Enquanto Eliseu usara rāḥaṣ ('lavar-se') no v. 10, o narrador usa ṭāḇal ('mergulhar, imergir') no v. 14, vertido pela LXX na voz média como ebaptísato."
+
+      - id: 2rs5-s2-a1
+        tipo: aberta
+        dificuldade: intermediario
+        enunciado: "Por que o narrador fez questão de registrar a cláusula 'conforme a palavra do homem de Deus' (kiḏḇar ʾîš hāʾĕlōhîm) exatamente no centro de 2 Reis 5.14?"
+        resposta_modelo: "A cláusula esclarece que a causa eficiente da cura não foi a água do Jordão nem a mecânica das sete imersões, mas a palavra eficaz de Deus proferida pelo profeta. Ela também liga o episódio ao padrão promessa–cumprimento que estrutura 1–2 Reis e marca a rendição da vontade de Naamã, que abandona o 'eu dizia comigo' do v. 11 para submeter-se à autoridade divina."
+        trecho_ancora: "Seção 2 — A cláusula central: 'conforme a palavra do homem de Deus'"
+        rubrica:
+          nucleos:
+            - rotulo: "Palavra divina como causa real da cura, excluindo magia na água ou no número"
+              termos: ["causa", "agua", "magia", "supersticao", "palavra", "eficaz", "deus"]
+              expressoes: ["causa eficiente", "nao foi a agua"]
+            - rotulo: "Padrão teológico de Reis e rendição do roteiro próprio de Naamã"
+              termos: ["reis", "cumprimento", "autoridade", "submissao", "roteiro", "vontade", "dizia"]
+              expressoes: ["eu dizia comigo", "promessa e cumprimento"]
+
+      - id: 2rs5-s2-q2
+        tipo: quiz
+        dificuldade: intermediario
+        enunciado: "Por que o texto afirma que a carne de Naamã se tornou como a de um 'menino pequeno' e não como a de um homem maduro ou velho?"
+        alternativas:
+          - texto: "Para indicar que Naamã rejuvenescera cronologicamente e perdera o direito legal de comandar o exército da Síria."
+            correta: false
+          - texto: "Porque a pele de um adulto veterano já possui marcas, rugas e cicatrizes; a pele de criança comprova restauração radical, sem sequelas, além de ecoar a 'menina pequena' de 5.2."
+            correta: true
+          - texto: "Porque apenas crianças menores de doze anos podiam ser declaradas puras da lepra segundo a lei de Levítico 14."
+            correta: false
+          - texto: "Porque os rios de Israel eram conhecidos na antiguidade por suavizar a pele de viajantes estrangeiros."
+            correta: false
+        justificativa: "A comparação com um naʿar qāṭōn elimina qualquer dúvida de remissão parcial sob marcas da idade e completa o arco literário iniciado com a naʿărâ qəṭannâ de 5.2."
+
+      - id: 2rs5-s2-f2
+        tipo: flashcard
+        dificuldade: dificil
+        frente: "Qual diferença há entre o Texto Massorético e a Septuaginta na cláusula central de 2 Reis 5.14 ('conforme a palavra do homem de Deus')?"
+        resposta_principal: "O Texto Massorético lê 'do homem de Deus' (ʾîš hāʾĕlōhîm), enquanto a Septuaginta lê 'de Eliseu' (Ἐλεισαῖε)"
+        aceitas:
+          - "o hebraico traz homem de deus e a lxx traz eliseu"
+          - "texto massoretico diz homem de deus e septuaginta diz eliseu"
+          - "ish haelohim vs eleisaie"
+        parciais:
+          - "lxx usa eliseu"
+          - "homem de deus"
+        nota_explicativa: "O texto hebraico preserva o título funcional ʾîš hāʾĕlōhîm, deslocando o foco da pessoa individual de Eliseu para o Deus cuja autoridade ele representa."
+
+      - id: 2rs5-s2-a2
+        tipo: aberta
+        dificuldade: facil
+        enunciado: "Explique as razões exegéticas para a exigência do rio Jordão e das sete imersões em 2 Reis 5.14."
+        resposta_modelo: "O Jordão era modesto e turvo em comparação aos rios límpidos de Damasco (Abana e Farpar), o que fechava a porta para atribuir a cura à água ou ao orgulho nacional sírio e situava o milagre no território da memória redentiva do Senhor (Js 3–4; 2Rs 2). Já as sete imersões ecoam o número de purificação completa em Levítico 14 e testam a obediência perseverante de Naamã até o limite exato ordenado por Deus, sem cura parcial nem magia."
+        trecho_ancora: "Seção 2 — A descida ao Jordão e As sete imersões"
+        rubrica:
+          nucleos:
+            - rotulo: "Escolha do Jordão (contraste com Abana/Farpar, orgulho e memória redentiva)"
+              termos: ["jordao", "abana", "farpar", "turvo", "orgulho", "nacional", "josue", "elias"]
+              expressoes: ["abana e farpar", "orgulho nacional"]
+            - rotulo: "Sentido das sete vezes (Levítico 14, plenitude e obediência perseverante)"
+              termos: ["sete", "levitico", "purificacao", "plenitude", "perseverante", "obediencia", "parcial"]
+              expressoes: ["levitico 14", "obediencia perseverante"]
+
+  - section_id: sintese-teologica-horizonte-canonico-e-implicacoes-pastorais
+    itens:
+      - id: 2rs5-s3-f1
+        tipo: flashcard
+        dificuldade: facil
+        frente: "Em qual passagem do Novo Testamento Jesus cita explicitamente a purificação de Naamã e com qual propósito?"
+        resposta_principal: "Em Lucas 4.27, na sinagoga de Nazaré, para confrontar a presunção religiosa de seus conterrâneos e mostrar a soberania livre da graça divina que alcança gentios"
+        aceitas:
+          - "lucas 4.27"
+          - "lc 4.27"
+          - "lucas 4:27 na sinagoga de nazare"
+        parciais:
+          - "lucas 4"
+          - "sinagoga de nazare"
+        nota_explicativa: "Jesus lembra que havia muitos leprosos em Israel nos dias de Eliseu, mas apenas Naamã, o siro, foi purificado — destacando a liberdade soberana da misericórdia de Deus."
+
+      - id: 2rs5-s3-q1
+        tipo: quiz
+        dificuldade: intermediario
+        enunciado: "Por que a narrativa de 2 Reis 5.14 não autoriza a criação de campanhas rituais de 'sete mergulhos' ou 'sete atos proféticos' como técnica para obter bênçãos?"
+        alternativas:
+          - texto: "Porque o número sete deixou de ter qualquer significado simbólico após a destruição do primeiro templo."
+            correta: false
+          - texto: "Porque confunde um relato histórico descritivo com prescrição ritual e recai na superstição mágica que a cláusula 'conforme a palavra do homem de Deus' desmantela."
+            correta: true
+          - texto: "Porque a ordem de Eliseu aplicava-se exclusivamente a militares estrangeiros que visitassem Samaria."
+            correta: false
+          - texto: "Porque apenas imersões realizadas no próprio rio Jordão conservariam validade litúrgica no Novo Testamento."
+            correta: false
+        justificativa: "Na hermenêutica de narrativas históricas, o que é prescritivo em 2Rs 5.14 não é a técnica dos sete mergulhos, mas a submissão confiante e perseverante à palavra de Deus como ela é dada."
+
+      - id: 2rs5-s3-a1
+        tipo: aberta
+        dificuldade: dificil
+        enunciado: "Como o contraste entre Naamã (2Rs 5.14–19) e Geazi (2Rs 5.20–27) aprofunda a teologia da graça presente no versículo 14?"
+        resposta_modelo: "Naamã, estrangeiro que inicialmente tentou comprar a cura com prata e ouro, humilha-se diante da palavra de Eliseu, sai purificado (ṭāhēr) e confessa que só o Deus de Israel é Deus. Geazi, servo israelita próximo ao profeta, corre atrás dos bens recusados para lucrar com a graça gratuita e termina herdando a lepra de Naamã. O contraste mostra que a pureza diante de Deus não decorre de privilégio étnico ou proximidade institucional, mas de humildade submissa à palavra."
+        trecho_ancora: "Seções 2 e 3 — O veredito final e Síntese teológica"
+        rubrica:
+          nucleos:
+            - rotulo: "Naamã humilhado, purificado gratuitamente e convertido ao Deus de Israel"
+              termos: ["naama", "estrangeiro", "humilha", "purificado", "gratuitamente", "confessa", "graca"]
+              expressoes: ["nao ha deus", "graca gratuita"]
+            - rotulo: "Geazi ganancioso que tenta lucrar com a graça e herda a lepra"
+              termos: ["geazi", "ganancia", "lucrar", "prata", "lepra", "impuro", "privilegio"]
+              expressoes: ["herda a lepra", "servo israelita"]
+
+      - id: 2rs5-s3-q2
+        tipo: quiz
+        dificuldade: facil
+        enunciado: "Qual sentido o verbo hebraico ṭāhēr ('ficou purificado') acrescenta ao final de 2 Reis 5.14 além de uma melhora clínica?"
+        alternativas:
+          - texto: "Indica a remoção definitiva da impureza cultual nos moldes de Levítico 13–14, restaurando o acesso à comunhão diante de Deus."
+            correta: true
+          - texto: "Registra que Naamã passou a ser legalmente reconhecido como cidadão da tribo de Efraim."
+            correta: false
+          - texto: "Refere-se apenas à limpeza externa da poeira acumulada na viagem desde Damasco até Samaria."
+            correta: false
+          - texto: "Sinaliza que Eliseu aprovou o pagamento de dez talentos de prata como oferta de gratidão."
+            correta: false
+        justificativa: "No vocabulário sacerdotal da Torá, ṭāhēr declara a pessoa limpa diante de Deus, preparando a volta humilde de Naamã ao profeta e sua confissão monoteísta no versículo 15."
+
+      - id: 2rs5-s3-f2
+        tipo: flashcard
+        dificuldade: intermediario
+        frente: "Qual expressão de Naamã em 2 Reis 5.11 retrata a resistência humana de preferir um roteiro próprio aos meios ordinários da graça de Deus?"
+        resposta_principal: "'Eis que eu dizia comigo...' (no hebraico, ʾāmartî — 'eu disse para mim mesmo')"
+        aceitas:
+          - "eis que eu dizia comigo"
+          - "eu dizia comigo"
+          - "amarti"
+          - "eu disse para mim mesmo"
+        parciais:
+          - "dizia comigo"
+          - "roteiro proprio"
+        nota_explicativa: "O choque central da narrativa ocorre entre o que Naamã 'dizia consigo mesmo' (5.11) e a palavra efetiva do homem de Deus (5.14)."
+
+      - id: 2rs5-s3-a2
+        tipo: aberta
+        dificuldade: intermediario
+        enunciado: "Como a aplicação pastoral de 2 Reis 5.14 confronta a busca contemporânea por 'grandes coisas' e espetáculos religiosos?"
+        resposta_modelo: "Assim como Naamã desejava gestos teatrais e rios mais vistosos do que o Jordão, tendemos a desprezar os meios ordinários da graça — ouvir a Escritura, orar em secreto, confessar o pecado e obedecer no cotidiano — em favor de fórmulas chamativas. O texto chama a igreja a abandonar o roteiro do orgulho e obedecer à palavra simples de Deus com perseverança."
+        trecho_ancora: "Seção 3 — Síntese teológica, horizonte canônico e implicações pastorais"
+        rubrica:
+          nucleos:
+            - rotulo: "Contraste entre espetáculo/fórmulas chamativas e meios ordinários da graça"
+              termos: ["espetaculo", "ordinarios", "escritura", "orar", "confessar", "cotidiano", "modestos"]
+              expressoes: ["meios ordinarios", "abana e farpar"]
+            - rotulo: "Chamado a abandonar o próprio roteiro e obedecer à palavra de Deus"
+              termos: ["roteiro", "orgulho", "obedecer", "palavra", "perseveranca", "descer"]
+              expressoes: ["palavra de deus", "obediencia simples"]

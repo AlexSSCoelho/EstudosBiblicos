@@ -2,6 +2,38 @@
   "version": 1,
   "studies": [
     {
+      "id": "2-reis-5-14",
+      "tipo": "estudo_exegetico",
+      "titulo": "2 Reis 5.14: a descida ao Jordão, a palavra do profeta e a restauração completa de Naamã",
+      "tema": "Soberania divina sobre as nações, humildade diante da palavra profética, purificação graciosa e restauração integral",
+      "passagem": "2 Reis 5:14",
+      "traducao": "ACF",
+      "traducao_inferida": false,
+      "data": "2026-12-15",
+      "data_formatada": "15/12/2026",
+      "igreja": "",
+      "resumo": "No clímax narrativo de 2 Reis 5, o comandante arameu Naamã abandona a indignação, desce ao Jordão e mergulha sete vezes conforme a palavra de Eliseu, recebendo uma restauração tão completa que sua pele se torna como a de um menino pequeno. A exegese do versículo examina o sentido da descida, da escolha do Jordão, do número sete, da submissão à palavra do homem de Deus e da purificação integral.",
+      "status": "revisado",
+      "tags": [
+        "2-Reis",
+        "Eliseu",
+        "Naama",
+        "Jordao",
+        "obediencia",
+        "graca",
+        "purificacao"
+      ],
+      "homiletica": false,
+      "revisao": "",
+      "revisao_numero": 0,
+      "sermao_id": "",
+      "revisoes_total": 0,
+      "revisoes": [],
+      "html": "estudos/2-reis-5-14/",
+      "pdf": "estudos/2-reis-5-14/2-reis-5-14.pdf",
+      "fonte": "Pregações/2026-12-15 - 2 Reis 5.14 - Estudo expositivo/estudo.md"
+    },
+    {
       "id": "lucas-13-6-9",
       "tipo": "estudo_exegetico",
       "titulo": "Lucas 13.6–9: a figueira na vinha, a paciência intercessora e a urgência do fruto",
