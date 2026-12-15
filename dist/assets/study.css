@@ -1346,18 +1346,31 @@ figcaption strong {
     backdrop-filter: blur(2px);
     animation: sermonFadeIn .16s ease both;
   }
+  .toc.is-mobile-open {
+    position: fixed;
+    top: var(--topbar);
+    left: 0;
+    right: 0;
+    margin: 0;
+    z-index: 46;
+  }
+  html.mobile-toc-open {
+    overflow: hidden;
+  }
   .toc-list {
     display: none;
     position: absolute;
     left: 0;
     right: 0;
     top: 100%;
-    max-height: min(62dvh, 460px);
+    max-height: calc(100dvh - var(--topbar) - 56px);
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
+    touch-action: pan-y;
     flex-direction: column;
     gap: 2px;
-    padding: 8px 12px 12px;
+    padding: 8px 12px calc(18px + env(safe-area-inset-bottom, 0px));
     background: var(--paper);
     border-bottom: 1px solid var(--line);
     box-shadow: 0 18px 34px rgba(22, 32, 28, .16);
@@ -2220,8 +2233,18 @@ html[data-theme="dark"] .hero-meta span,
 html[data-theme="dark"] .hero-meta strong,
 html[data-theme="dark"] .hero-summary,
 html[data-theme="dark"] .prose li,
+html[data-theme="dark"] figcaption,
+html[data-theme="dark"] .hero-figure figcaption,
+html[data-theme="dark"] .sermon-figure figcaption,
+html[data-theme="dark"] .study-figure figcaption,
 html[data-theme="dark"] .prose figcaption {
   color: #cdd5cf;
+}
+html[data-theme="dark"] figcaption strong,
+html[data-theme="dark"] .hero-figure figcaption strong,
+html[data-theme="dark"] .study-figure figcaption strong,
+html[data-theme="dark"] .prose figcaption strong {
+  color: #e8e5dc;
 }
 html[data-theme="dark"] .hero-meta span {
   background: var(--paper-2);
@@ -3929,39 +3952,53 @@ html[data-theme="dark"] .sermon-modal-backdrop {
   }
   .thematic-question-label { font-size: 7pt; }
   .thematic-question p { font-size: 11pt; }
-  .hero-meta {
+  .hero-meta,
+  html[data-theme="dark"] .hero-meta {
     display: flex;
     flex-wrap: wrap;
     gap: 4pt 8pt;
     font-size: 8pt;
     margin-top: 6pt;
+    background: transparent !important;
   }
-  .hero-meta span {
-    border: 0.5pt solid #c9c8bd;
+  .hero-meta span,
+  .hero-meta strong,
+  html[data-theme="dark"] .hero-meta span,
+  html[data-theme="dark"] .hero-meta strong {
+    border: 0.5pt solid #c9c8bd !important;
     background: #faf9f5 !important;
     padding: 2pt 6pt;
     border-radius: 3pt;
-    color: #30493a;
+    color: #20372a !important;
     font-weight: 600;
   }
   .hero-figure {
-    max-width: 55%;
-    margin: 10pt 0 0;
+    max-width: 64%;
+    margin: 10pt auto 0 !important;
     box-shadow: none;
     break-inside: avoid;
   }
   .hero-figure img {
     max-height: 200pt;
+    margin: 0 auto;
   }
   .hero-figure figcaption,
   .study-figure figcaption,
   .prose figure figcaption,
-  figcaption {
+  figcaption,
+  html[data-theme="dark"] .hero-figure figcaption,
+  html[data-theme="dark"] .study-figure figcaption,
+  html[data-theme="dark"] .prose figure figcaption,
+  html[data-theme="dark"] figcaption {
     font-family: var(--font-sans);
     font-size: 8.5pt;
     line-height: 1.35;
-    color: #24342a;
+    color: #24342a !important;
     margin-top: 4pt;
+  }
+  figcaption strong,
+  html[data-theme="dark"] figcaption strong {
+    color: #16201c !important;
   }
   .hero--thematic .thematic-question { max-width: none; }
   .hero--thematic .hero-figure {
@@ -4140,22 +4177,53 @@ html[data-theme="dark"] .sermon-modal-backdrop {
     orphans: 2;
     widows: 2;
   }
-  .lex-drawer-body table {
+  .lex-drawer-body table,
+  html[data-theme="dark"] .lex-drawer-body table,
+  html[data-theme="dark"] .prose table {
     margin: 4pt 0;
     width: 100%;
     font-size: 7.5pt;
     line-height: 1.35;
     border-collapse: collapse;
+    background: #ffffff !important;
+    border-color: #c9c8bd !important;
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  .lex-drawer-body th, .lex-drawer-body td {
+  .lex-drawer-body th, .lex-drawer-body td,
+  html[data-theme="dark"] .lex-drawer-body th,
+  html[data-theme="dark"] .lex-drawer-body td,
+  html[data-theme="dark"] .prose th,
+  html[data-theme="dark"] .prose td {
     padding: 3pt 6pt;
-    border: 0.5pt solid #deddd4;
+    border: 0.5pt solid #deddd4 !important;
+    color: #16201c !important;
+    background: #ffffff !important;
   }
-  .lex-drawer-body th {
+  .lex-drawer-body th,
+  html[data-theme="dark"] .lex-drawer-body th,
+  html[data-theme="dark"] .prose th {
     background: #ece9df !important;
+    color: #20372a !important;
     font-weight: 700;
+  }
+  .lex-drawer-body tr:nth-child(even) td,
+  html[data-theme="dark"] .lex-drawer-body tr:nth-child(even) td,
+  html[data-theme="dark"] .prose tr:nth-child(even) td {
+    background: #f7f6f1 !important;
+    color: #16201c !important;
+  }
+  .lex-drawer-body strong,
+  html[data-theme="dark"] .lex-drawer-body strong {
+    background: transparent !important;
+    color: #16201c !important;
+    border: 0 !important;
+  }
+  .lex-drawer-body p,
+  .lex-drawer-body li,
+  html[data-theme="dark"] .lex-drawer-body p,
+  html[data-theme="dark"] .lex-drawer-body li {
+    color: #16201c !important;
   }
 
   /* Rodapé Limpo e Visível no PDF */

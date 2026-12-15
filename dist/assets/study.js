@@ -38,6 +38,7 @@
     if (!tocNav || !mobileTrigger) return;
     const shouldOpen = Boolean(open) && mobileMq.matches;
     tocNav.classList.toggle("is-mobile-open", shouldOpen);
+    document.documentElement.classList.toggle("mobile-toc-open", shouldOpen);
     mobileTrigger.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
     const backdrop = ensureMobileBackdrop();
     backdrop.hidden = !shouldOpen;

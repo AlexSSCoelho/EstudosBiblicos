@@ -1236,11 +1236,12 @@ def render_pdf_with_playwright(html_path: Path, pdf_path: Path) -> bool:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True)
             page = browser.new_page()
-            page.emulate_media(media="print")
+            page.emulate_media(media="print", color_scheme="light")
             page.goto(html_path.as_uri(), wait_until="load", timeout=60_000)
             page.wait_for_timeout(500)
             page.evaluate(
                 """() => {
+                    document.documentElement.setAttribute("data-theme", "light");
                     document.querySelectorAll("details.lex-drawer").forEach((drawer) => {
                         drawer.open = true;
                     });
@@ -1271,9 +1272,10 @@ def render_pdf_with_chromium(html_path: Path, pdf_path: Path) -> None:
 
     print_html_path: Path | None = None
     try:
-        print_html = html_path.read_text(encoding="utf-8").replace(
-            '<details class="lex-drawer">',
-            '<details class="lex-drawer" open>',
+        print_html = (
+            html_path.read_text(encoding="utf-8")
+            .replace('<details class="lex-drawer">', '<details class="lex-drawer" open>')
+            .replace("</head>", '<script>document.documentElement.setAttribute("data-theme","light");</script></head>', 1)
         )
         with tempfile.NamedTemporaryFile(
             mode="w",
