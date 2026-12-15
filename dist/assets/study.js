@@ -87,22 +87,76 @@
     }
   });
 
+  const baseTitle = document.title;
+  const topbarBreadcrumb = document.querySelector(".topbar-breadcrumb");
+  let topbarTopicEl = null;
+  if (topbarBreadcrumb) {
+    topbarTopicEl = document.createElement("span");
+    topbarTopicEl.className = "topbar-current-topic";
+    topbarTopicEl.id = "topbar-current-topic";
+    topbarTopicEl.setAttribute("aria-live", "polite");
+    topbarBreadcrumb.appendChild(topbarTopicEl);
+  }
+
+  let hasScrolledIntoSections = false;
+
+  function syncTopicContext(activeLink, sectionId, isInitialActivation) {
+    const firstSectionTop = sections.length ? sections[0].getBoundingClientRect().top : 0;
+    const line = mobileMq.matches ? 128 : 170;
+    const beforeFirstSection = window.scrollY < 140 && firstSectionTop > line;
+
+    if (beforeFirstSection) {
+      if (document.title !== baseTitle) document.title = baseTitle;
+      if (topbarTopicEl) {
+        topbarTopicEl.classList.remove("is-visible");
+        topbarTopicEl.textContent = "";
+      }
+      if (hasScrolledIntoSections && window.location.hash && window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+      return;
+    }
+
+    hasScrolledIntoSections = true;
+    const textEl = activeLink ? activeLink.querySelector(".toc-text") : null;
+    const topicLabel = textEl ? textEl.textContent.trim() : "";
+
+    if (topicLabel) {
+      const nextTitle = `${topicLabel} · ${baseTitle}`;
+      if (document.title !== nextTitle) document.title = nextTitle;
+      if (topbarTopicEl) {
+        topbarTopicEl.textContent = `· ${topicLabel}`;
+        topbarTopicEl.title = topicLabel;
+        topbarTopicEl.classList.add("is-visible");
+      }
+    }
+
+    if (!isInitialActivation && sectionId && window.history && window.history.replaceState) {
+      const targetHash = "#" + sectionId;
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(null, "", targetHash);
+      }
+    }
+  }
+
   function setActive(sectionId) {
-    if (activeId === sectionId) return;
     const isInitialActivation = activeId === "";
+    const changed = activeId !== sectionId;
     activeId = sectionId;
     let activeLink = null;
     let activeIndex = -1;
     tocLinks.forEach((link, index) => {
       const active = link.getAttribute("href") === "#" + sectionId;
-      link.classList.toggle("active", active);
-      if (active) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
+      if (changed) {
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
       if (active) {
         activeLink = link;
         activeIndex = index;
       }
-      if (active && !isInitialActivation && !mobileMq.matches) {
+      if (changed && active && !isInitialActivation && !mobileMq.matches) {
         if (tocNav) {
           const linkRect = link.getBoundingClientRect();
           const tocRect = tocNav.getBoundingClientRect();
@@ -114,7 +168,8 @@
       }
     });
     if (activeLink) {
-      updateMobileTrigger(activeLink, activeIndex);
+      if (changed) updateMobileTrigger(activeLink, activeIndex);
+      syncTopicContext(activeLink, sectionId, isInitialActivation);
     }
   }
 

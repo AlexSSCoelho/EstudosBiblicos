@@ -256,8 +256,25 @@ button { font: inherit; }
   color: var(--muted);
   font-size: .8rem;
   white-space: nowrap;
+  flex-shrink: 0;
+}
+.topbar-current-topic {
+  color: var(--forest);
+  font-size: .8rem;
+  font-weight: 600;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+.topbar-current-topic.is-visible {
+  opacity: 1;
+}
+html[data-theme="dark"] .topbar-current-topic {
+  color: var(--forest-2);
 }
 .topbar-actions {
   display: flex;
@@ -1240,7 +1257,8 @@ figcaption strong {
   }
   .toc-toggle-btn { display: none; }
   .brand span,
-  .topbar-passage { display: none; }
+  .topbar-passage,
+  .topbar-current-topic { display: none; }
   .hero {
     grid-template-columns: 1fr;
     padding-top: 32px;
