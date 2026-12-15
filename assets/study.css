@@ -4262,15 +4262,24 @@ html[data-theme="dark"] .sermon-modal-backdrop {
     color: #16201c !important;
   }
 
-  /* Sumário Estilizado no PDF */
+  /* Sumário Estilizado em Página Própria no PDF */
   .pdf-toc {
-    margin: 12pt 0 18pt;
-    padding: 12pt 16pt 13pt;
+    margin: 0;
+    padding: 16pt 20pt 18pt;
     background: #f9f8f3 !important;
     border: 0.6pt solid #c9c8bd !important;
     border-top: 2.5pt solid #30493a !important;
     border-radius: 3pt;
-    break-inside: auto;
+    break-before: page;
+    page-break-before: always;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .pdf-toc-title-anchor {
+    color: inherit !important;
+    text-decoration: none !important;
   }
   .pdf-toc-header {
     margin-bottom: 8pt;
