@@ -1499,91 +1499,274 @@ EXTERNAL_LINK_RE = re.compile(
 )
 URL_IN_TEXT_RE = re.compile(r"https?://[^\s<>)\"']+", re.IGNORECASE)
 
-KNOWN_ABNT_REFERENCES: list[tuple[tuple[str, ...], str, str]] = [
+BIBLE_BOOKS: list[tuple[tuple[str, ...], str, str, str, str]] = [
+    # (aliases_normalized, testament, bibliaonline, blueletterbible, stepbible)
+    (("genesis", "gn"), "AT", "gn", "gen", "Gen"),
+    (("exodo", "ex"), "AT", "ex", "exo", "Exo"),
+    (("levitico", "lv"), "AT", "lv", "lev", "Lev"),
+    (("numeros", "nm"), "AT", "nm", "num", "Num"),
+    (("deuteronomio", "dt"), "AT", "dt", "deu", "Deu"),
+    (("josue", "js"), "AT", "js", "jos", "Jos"),
+    (("juizes", "jz"), "AT", "jz", "jdg", "Jdg"),
+    (("rute", "rt"), "AT", "rt", "rth", "Rut"),
+    (("1 samuel", "i samuel", "1sm"), "AT", "1sm", "1sa", "1Sa"),
+    (("2 samuel", "ii samuel", "2sm"), "AT", "2sm", "2sa", "2Sa"),
+    (("1 reis", "i reis", "1rs"), "AT", "1rs", "1ki", "1Ki"),
+    (("2 reis", "ii reis", "2rs"), "AT", "2rs", "2ki", "2Ki"),
+    (("1 cronicas", "i cronicas", "1cr"), "AT", "1cr", "1ch", "1Ch"),
+    (("2 cronicas", "ii cronicas", "2cr"), "AT", "2cr", "2ch", "2Ch"),
+    (("esdras", "ed"), "AT", "ed", "ezr", "Ezr"),
+    (("neemias", "ne"), "AT", "ne", "neh", "Neh"),
+    (("ester", "et"), "AT", "et", "est", "Est"),
+    (("jo",), "AT", "jo", "job", "Job"),
+    (("salmos", "salmo", "sl"), "AT", "sl", "psa", "Psa"),
+    (("proverbios", "pv"), "AT", "pv", "pro", "Pro"),
+    (("eclesiastes", "ec"), "AT", "ec", "ecc", "Ecc"),
+    (("cantares", "cantico dos canticos", "ct"), "AT", "ct", "sng", "Sng"),
+    (("isaias", "is"), "AT", "is", "isa", "Isa"),
+    (("jeremias", "jr"), "AT", "jr", "jer", "Jer"),
+    (("lamentacoes", "lm"), "AT", "lm", "lam", "Lam"),
+    (("ezequiel", "ez"), "AT", "ez", "eze", "Ezk"),
+    (("daniel", "dn"), "AT", "dn", "dan", "Dan"),
+    (("oseias", "os"), "AT", "os", "hos", "Hos"),
+    (("joel", "jl"), "AT", "jl", "joe", "Jol"),
+    (("amos", "am"), "AT", "am", "amo", "Amo"),
+    (("obadias", "ob"), "AT", "ob", "oba", "Oba"),
+    (("jonas", "jn"), "AT", "jn", "jon", "Jon"),
+    (("miqueias", "mq"), "AT", "mq", "mic", "Mic"),
+    (("naum", "na"), "AT", "na", "nah", "Nam"),
+    (("habacuque", "hc"), "AT", "hc", "hab", "Hab"),
+    (("sofonias", "sf"), "AT", "sf", "zep", "Zep"),
+    (("ageu", "ag"), "AT", "ag", "hag", "Hag"),
+    (("zacarias", "zc"), "AT", "zc", "zec", "Zec"),
+    (("malaquias", "ml"), "AT", "ml", "mal", "Mal"),
+    (("mateus", "mt"), "NT", "mt", "mat", "Mat"),
+    (("marcos", "mc"), "NT", "mc", "mar", "Mrk"),
+    (("lucas", "lc"), "NT", "lc", "luk", "Luk"),
+    (("joao",), "NT", "jo", "jhn", "Jhn"),
+    (("atos", "at"), "NT", "at", "act", "Act"),
+    (("romanos", "rm"), "NT", "rm", "rom", "Rom"),
+    (("1 corintios", "i corintios", "1co"), "NT", "1co", "1co", "1Co"),
+    (("2 corintios", "ii corintios", "2co"), "NT", "2co", "2co", "2Co"),
+    (("galatas", "gl"), "NT", "gl", "gal", "Gal"),
+    (("efesios", "ef"), "NT", "ef", "eph", "Eph"),
+    (("filipenses", "fp"), "NT", "fp", "phl", "Php"),
+    (("colossenses", "cl"), "NT", "cl", "col", "Col"),
+    (("1 tessalonicenses", "i tessalonicenses", "1ts"), "NT", "1ts", "1th", "1Th"),
+    (("2 tessalonicenses", "ii tessalonicenses", "2ts"), "NT", "2ts", "2th", "2Th"),
+    (("1 timoteo", "i timoteo", "1tm"), "NT", "1tm", "1ti", "1Ti"),
+    (("2 timoteo", "ii timoteo", "2tm"), "NT", "2tm", "2ti", "2Ti"),
+    (("tito", "tt"), "NT", "tt", "tit", "Tit"),
+    (("filemom", "filemon", "fm"), "NT", "fm", "phm", "Phm"),
+    (("hebreus", "hb"), "NT", "hb", "heb", "Heb"),
+    (("tiago", "tg"), "NT", "tg", "jas", "Jas"),
+    (("1 pedro", "i pedro", "1pe"), "NT", "1pe", "1pe", "1Pe"),
+    (("2 pedro", "ii pedro", "2pe"), "NT", "2pe", "2pe", "2Pe"),
+    (("1 joao", "i joao", "1jo"), "NT", "1jo", "1jo", "1Jn"),
+    (("2 joao", "ii joao", "2jo"), "NT", "2jo", "2jo", "2Jn"),
+    (("3 joao", "iii joao", "3jo"), "NT", "3jo", "3jo", "3Jn"),
+    (("judas", "jd"), "NT", "jd", "jde", "Jud"),
+    (("apocalipse", "ap"), "NT", "ap", "rev", "Rev"),
+]
+
+PASSAGE_REF_RE = re.compile(
+    r"^\s*([1-3I]{0,3}\s*[A-Za-zÀ-ÿ]+(?:\s+dos\s+[A-Za-zÀ-ÿ]+)?)\s+(\d+)(?:[:.](\d+)(?:[–-](\d+))?)?",
+    re.IGNORECASE,
+)
+
+
+def _norm_book_key(raw: str) -> str:
+    clean = unicodedata.normalize("NFKD", raw).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"\s+", " ", clean).strip().lower()
+
+
+def parse_bible_passage(ref_text: str) -> dict[str, str] | None:
+    raw = str(ref_text or "").strip()
+    if not raw:
+        return None
+    m = PASSAGE_REF_RE.match(raw)
+    if not m:
+        return None
+    book_raw = m.group(1)
+    chapter = m.group(2)
+    v_start = m.group(3) or ""
+    v_end = m.group(4) or ""
+    book_key = _norm_book_key(book_raw)
+    # Disambiguate "Jó" vs "João" when normalized to ASCII
+    raw_lower = book_raw.strip().lower()
+    for aliases, testament, bol, blb, step in BIBLE_BOOKS:
+        if book_key in aliases:
+            if book_key == "jo" and "ã" in raw_lower:
+                continue
+            return {
+                "label": raw,
+                "testament": testament,
+                "bol": bol,
+                "blb": blb,
+                "step": step,
+                "chapter": chapter,
+                "v_start": v_start,
+                "v_end": v_end,
+            }
+    return None
+
+
+def extract_study_passages(metadata: dict[str, Any]) -> list[dict[str, str]]:
+    """Collect all primary Bible passages from passagens_chave or passagem."""
+    raw_refs: list[str] = []
+    passagens_chave = metadata.get("passagens_chave")
+    if isinstance(passagens_chave, dict):
+        for group_key in ("antigo_testamento", "novo_testamento"):
+            items = passagens_chave.get(group_key) or []
+            for item in items:
+                if isinstance(item, dict) and item.get("ref"):
+                    raw_refs.append(str(item["ref"]))
+                elif isinstance(item, str):
+                    raw_refs.append(item)
+    if not raw_refs and metadata.get("passagem"):
+        for part in re.split(r"[;]", str(metadata["passagem"])):
+            part = part.strip()
+            if part:
+                raw_refs.append(part)
+
+    parsed: list[dict[str, str]] = []
+    seen: set[tuple[str, str, str, str]] = set()
+    for ref in raw_refs:
+        info = parse_bible_passage(ref)
+        if info is None:
+            continue
+        key = (info["bol"], info["chapter"], info["v_start"], info["v_end"])
+        if key in seen:
+            continue
+        seen.add(key)
+        parsed.append(info)
+    return parsed
+
+
+def passage_url_for_edition(edition_code: str, p: dict[str, str]) -> str:
+    cap = p["chapter"]
+    v1 = p["v_start"]
+    v2 = p["v_end"]
+    verse_range = f"{v1}-{v2}" if (v1 and v2) else v1
+    if edition_code in ("acf", "nvi", "ara"):
+        return f"https://www.bibliaonline.com.br/{edition_code}/{p['bol']}/{cap}" + (
+            f"/{verse_range}" if verse_range else ""
+        )
+    if edition_code == "bhs":
+        return f"https://www.blueletterbible.org/wlc/{p['blb']}/{cap}/" + (f"{v1}/" if v1 else "1/")
+    if edition_code == "lxx":
+        return f"https://www.blueletterbible.org/lxx/{p['blb']}/{cap}/" + (f"{v1}/" if v1 else "1/")
+    if edition_code == "tr":
+        return f"https://www.blueletterbible.org/tr/{p['blb']}/{cap}/" + (f"{v1}/" if v1 else "1/")
+    if edition_code == "na28":
+        ref_str = f"{p['step']}.{cap}" + (f".{verse_range}" if verse_range else "")
+        return f"https://www.stepbible.org/?q=version=NA28|reference={ref_str}"
+    return ""
+
+
+KNOWN_ABNT_REFERENCES: list[tuple[tuple[str, ...], str, str, str]] = [
+    # (patterns, citation_html, fallback_url, edition_code_or_empty)
     (
         ("almeida corrigida", "(acf)", " acf"),
         "BÍBLIA. Português. <strong>Bíblia Sagrada</strong>: Almeida Corrigida Fiel (ACF). São Paulo: Sociedade Bíblica Trinitariana do Brasil, 2011.",
         "https://www.bibliaonline.com.br/acf",
+        "acf",
     ),
     (
         ("nova versão internacional", "(nvi)", " nvi"),
         "BÍBLIA. Português. <strong>Bíblia Sagrada</strong>: Nova Versão Internacional (NVI). São Paulo: Editora Vida, 2001.",
         "https://www.bibliaonline.com.br/nvi",
+        "nvi",
     ),
     (
         ("almeida revista e atualizada", "(ara)"),
         "BÍBLIA. Português. <strong>Bíblia Sagrada</strong>: Almeida Revista e Atualizada (ARA). 2. ed. Barueri: Sociedade Bíblica do Brasil, 1993.",
         "https://www.bibliaonline.com.br/ara",
+        "ara",
     ),
     (
         ("na28", "nestle-aland", "novum testamentum graece"),
         "ALAND, Barbara et al. (ed.). <strong>Novum Testamentum Graece</strong> (NA28). 28. ed. rev. Stuttgart: Deutsche Bibelgesellschaft, 2012.",
         "https://www.academic-bible.com/en/online-bibles/novum-testamentum-graece-na-28/read-the-bible-text/",
+        "na28",
     ),
     (
         ("textus receptus", "stephanus", "scrivener"),
         "SCRIVENER, Frederick Henry Ambrose (ed.). <strong>The New Testament in the Original Greek</strong>: Textus Receptus (Stephanus 1550 / Scrivener 1894). Cambridge: Cambridge University Press, 1894.",
         "https://www.blueletterbible.org/",
+        "tr",
     ),
     (
         ("biblia hebraica stuttgartensia", "(bhs)", "westminster leningrad", "(wlc)"),
         "ELLIGER, Karl; RUDOLPH, Wilhelm (ed.). <strong>Biblia Hebraica Stuttgartensia</strong> (BHS) / Westminster Leningrad Codex (WLC). 5. ed. rev. Stuttgart: Deutsche Bibelgesellschaft, 1997.",
         "https://www.academic-bible.com/en/online-bibles/biblia-hebraica-stuttgartensia-bhs/read-the-bible-text/",
+        "bhs",
     ),
     (
         ("septuaginta", "(lxx)", "4 reinos", "teodocião"),
         "RAHLFS, Alfred; HANHART, Robert (ed.). <strong>Septuaginta</strong>: id est Vetus Testamentum graece iuxta LXX interpretes. Ed. rev. Stuttgart: Deutsche Bibelgesellschaft, 2006.",
         "https://www.academic-bible.com/en/online-bibles/septuaginta-lxx/read-the-bible-text/",
+        "lxx",
     ),
     (
         ("bdag", "bauer, danker"),
         "DANKER, Frederick William (ed.). <strong>A Greek-English Lexicon of the New Testament and Other Early Christian Literature</strong> (BDAG). 3. ed. rev. com base em Walter Bauer. Chicago: University of Chicago Press, 2000.",
         "https://press.uchicago.edu/ucp/books/book/chicago/G/bo3637300.html",
+        "",
     ),
     (
         ("louw-nida", "semantic domains"),
         "LOUW, Johannes P.; NIDA, Eugene A. <strong>Greek-English Lexicon of the New Testament</strong>: Based on Semantic Domains. 2. ed. New York: United Bible Societies, 1989.",
         "https://www.unitedbiblesocieties.org/",
+        "",
     ),
     (
         ("logeion", "liddell-scott", "lsj"),
         "LIDDELL, Henry George; SCOTT, Robert; JONES, Henry Stuart. <strong>A Greek-English Lexicon</strong> (LSJ). 9. ed. Oxford: Clarendon Press, 1940. Versão digital via Logeion, University of Chicago.",
         "https://logeion.uchicago.edu/",
+        "",
     ),
     (
         ("halot", "koehler, baumgartner"),
         "KOEHLER, Ludwig; BAUMGARTNER, Walter; STAMM, Johann Jakob. <strong>The Hebrew and Aramaic Lexicon of the Old Testament</strong> (HALOT). Leiden: Brill, 1994–2000.",
         "https://referenceworks.brill.com/display/db/halo",
+        "",
     ),
     (
         ("dictionary of classical hebrew", "dch"),
         "CLINES, David J. A. (ed.). <strong>The Dictionary of Classical Hebrew</strong> (DCH). Sheffield: Sheffield Academic Press / Sheffield Phoenix Press, 1993–2011.",
         "https://www.sheffieldphoenix.com/book/the-dictionary-of-classical-hebrew/",
+        "",
     ),
     (
         ("brown-driver-briggs", "bdb"),
         "BROWN, Francis; DRIVER, Samuel Rolles; BRIGGS, Charles Augustus. <strong>A Hebrew and English Lexicon of the Old Testament</strong> (BDB). Oxford: Clarendon Press, 1906.",
         "https://www.blueletterbible.org/",
+        "",
     ),
     (
         ("comprehensive aramaic lexicon", "(cal)"),
         "HEBREW UNION COLLEGE. <strong>The Comprehensive Aramaic Lexicon</strong> (CAL). Cincinnati: HUC-JIR.",
         "https://cal.huc.edu/",
+        "",
     ),
     (
         ("gesenius", "gkc"),
         "GESENIUS, Wilhelm; KAUTZSCH, Emil; COWLEY, Arthur Ernest. <strong>Gesenius' Hebrew Grammar</strong> (GKC). 2. ed. inglesa. Oxford: Clarendon Press, 1910.",
         "https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar",
+        "",
     ),
     (
         ("joüon-muraoka", "jouon-muraoka"),
         "JOÜON, Paul; MURAOKA, Takamitsu. <strong>A Grammar of Biblical Hebrew</strong>. 2. ed. rev. Roma: Pontificio Istituto Biblico, 2006.",
         "https://www.biblico.it/",
+        "",
     ),
     (
         ("thayer",),
         "THAYER, Joseph Henry. <strong>A Greek-English Lexicon of the New Testament</strong>. New York: American Book Company, 1889.",
         "https://www.blueletterbible.org/",
+        "",
     ),
 ]
 
@@ -1654,16 +1837,34 @@ def extract_glossary_and_link_terms(body_html: str) -> tuple[str, list[dict[str,
     return linked_html, glossary
 
 
-def format_abnt_entries(raw_label: str) -> list[dict[str, str]]:
-    """Convert a front-matter source string into one or more ABNT NBR 6023 entries."""
+def format_abnt_entries(
+    raw_label: str,
+    passages: list[dict[str, str]] | None = None,
+) -> list[dict[str, Any]]:
+    """Convert a front-matter source string into one or more ABNT NBR 6023 entries with passage-direct links."""
     cleaned = str(raw_label).strip()
     if not cleaned:
         return []
+    passages = passages or []
     normalized = f" {cleaned.lower()} "
-    matched: list[dict[str, str]] = []
-    for patterns, citation_html, url in KNOWN_ABNT_REFERENCES:
+    matched: list[dict[str, Any]] = []
+    for patterns, citation_html, fallback_url, edition_code in KNOWN_ABNT_REFERENCES:
         if any(pat in normalized for pat in patterns):
-            matched.append({"citation_html": citation_html, "url": url})
+            links: list[dict[str, str]] = []
+            if edition_code and passages:
+                if edition_code in ("bhs", "lxx"):
+                    applicable = [p for p in passages if p["testament"] == "AT"]
+                elif edition_code in ("na28", "tr"):
+                    applicable = [p for p in passages if p["testament"] == "NT"]
+                else:
+                    applicable = list(passages)
+                for p in applicable:
+                    p_url = passage_url_for_edition(edition_code, p)
+                    if p_url:
+                        links.append({"label": p["label"], "url": p_url})
+            if not links and fallback_url:
+                links.append({"label": fallback_url, "url": fallback_url})
+            matched.append({"citation_html": citation_html, "links": links})
     if matched:
         return matched
 
@@ -1674,10 +1875,11 @@ def format_abnt_entries(raw_label: str) -> list[dict[str, str]]:
         text_only = cleaned
     if not text_only.endswith("."):
         text_only += "."
-    return [{"citation_html": escape(text_only), "url": url}]
+    links = [{"label": url, "url": url}] if url else []
+    return [{"citation_html": escape(text_only), "links": links}]
 
 
-def format_abnt_image_entry(img: dict[str, Any]) -> dict[str, str] | None:
+def format_abnt_image_entry(img: dict[str, Any]) -> dict[str, Any] | None:
     label = str(img.get("credito") or img.get("credit") or img.get("legenda") or img.get("src") or "").strip()
     if not label:
         return None
@@ -1694,17 +1896,18 @@ def format_abnt_image_entry(img: dict[str, Any]) -> dict[str, str] | None:
     else:
         clean_t = text.rstrip(".")
         citation_html = f"{escape(clean_t)}."
-    return {"citation_html": citation_html, "url": url}
+    links = [{"label": url, "url": url}] if url else []
+    return {"citation_html": citation_html, "links": links}
 
 
-def abnt_sort_key(entry: dict[str, str]) -> str:
+def abnt_sort_key(entry: dict[str, Any]) -> str:
     plain = strip_html_tags(entry.get("citation_html", ""))
     return unicodedata.normalize("NFKD", plain).encode("ascii", "ignore").decode("ascii").lower()
 
 
-def deduplicate_and_sort_abnt(entries: list[dict[str, str]]) -> list[dict[str, str]]:
+def deduplicate_and_sort_abnt(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
     seen: set[str] = set()
-    unique: list[dict[str, str]] = []
+    unique: list[dict[str, Any]] = []
     for entry in entries:
         key = strip_html_tags(entry["citation_html"]).lower()
         if key in seen:
@@ -1724,18 +1927,30 @@ def canonical_image_reference_url(src: str) -> str:
 
 
 def build_pdf_bibliography(metadata: dict[str, Any], body_html: str) -> dict[str, Any]:
-    textual_raw: list[dict[str, str]] = []
-    for item in metadata.get("fontes_textuais", []):
-        textual_raw.extend(format_abnt_entries(str(item)))
+    passages = extract_study_passages(metadata)
+    textual_sources = list(metadata.get("fontes_textuais", []))
+    if not textual_sources and passages:
+        trad = str(metadata.get("traducao") or "").strip().upper()
+        if trad in ("ACF", "NVI", "ARA"):
+            textual_sources.append(f"({trad})")
+
+    textual_raw: list[dict[str, Any]] = []
+    for item in textual_sources:
+        textual_raw.extend(format_abnt_entries(str(item), passages=passages))
     textual = deduplicate_and_sort_abnt(textual_raw)
 
-    lexicons_raw: list[dict[str, str]] = []
+    lexicons_raw: list[dict[str, Any]] = []
     for item in metadata.get("lexicos", []):
-        lexicons_raw.extend(format_abnt_entries(str(item)))
+        lexicons_raw.extend(format_abnt_entries(str(item), passages=passages))
     lexicons = deduplicate_and_sort_abnt(lexicons_raw)
 
-    known_urls = {entry["url"] for entry in textual + lexicons if entry.get("url")}
-    cited_links_raw: list[dict[str, str]] = []
+    known_urls = {
+        lnk["url"]
+        for entry in textual + lexicons
+        for lnk in entry.get("links", [])
+        if lnk.get("url")
+    }
+    cited_links_raw: list[dict[str, Any]] = []
     for match in EXTERNAL_LINK_RE.finditer(body_html):
         url = unescape(match.group(1)).strip()
         label = strip_html_tags(match.group(2)) or url
@@ -1744,11 +1959,14 @@ def build_pdf_bibliography(metadata: dict[str, Any], body_html: str) -> dict[str
         known_urls.add(url)
         clean_label = label.rstrip(".")
         cited_links_raw.append(
-            {"citation_html": f"<strong>{escape(clean_label)}</strong>.", "url": url}
+            {
+                "citation_html": f"<strong>{escape(clean_label)}</strong>.",
+                "links": [{"label": url, "url": url}],
+            }
         )
     cited_links = deduplicate_and_sort_abnt(cited_links_raw)
 
-    images_raw: list[dict[str, str]] = []
+    images_raw: list[dict[str, Any]] = []
     for raw_img in metadata.get("imagens", []):
         entry = format_abnt_image_entry(image_dict(raw_img))
         if entry is not None:

@@ -29,15 +29,27 @@
       <h2 id="apendice-referencias-heading">Referências Bibliográficas</h2>
     </div>
 
+    {% macro render_bib_entry(ref) -%}
+    <li class="pdf-bib-entry">
+      {{ ref.citation_html|safe }}
+      {%- if ref.links %}
+        {%- if ref.links|length == 1 %}
+          {%- set lnk = ref.links[0] %}
+          {%- if lnk.label != lnk.url %} Texto de referência: <a href="{{ lnk.url }}" target="_blank" rel="noopener noreferrer" class="pdf-bib-link">{{ lnk.label }} &lt;{{ lnk.url }}&gt;</a>.
+          {%- else %} Disponível em: <a href="{{ lnk.url }}" target="_blank" rel="noopener noreferrer" class="pdf-bib-link">&lt;{{ lnk.url }}&gt;</a>.
+          {%- endif %}
+        {%- else %} Textos de referência:
+          {%- for lnk in ref.links %} <a href="{{ lnk.url }}" target="_blank" rel="noopener noreferrer" class="pdf-bib-link">{{ lnk.label }}</a>{% if not loop.last %};{% else %}.{% endif %}{% endfor %}
+        {%- endif %}
+      {%- endif %}
+    </li>
+    {%- endmacro %}
+
     {% if pdf_bibliography.textual %}
     <div class="pdf-bib-group">
       <h3>Fontes textuais e edições bíblicas</h3>
       <ul class="pdf-bib-list">
-        {% for ref in pdf_bibliography.textual %}
-        <li class="pdf-bib-entry">
-          {{ ref.citation_html|safe }}{% if ref.url %} Disponível em: <a href="{{ ref.url }}" class="pdf-bib-link">&lt;{{ ref.url }}&gt;</a>.{% endif %}
-        </li>
-        {% endfor %}
+        {% for ref in pdf_bibliography.textual %}{{ render_bib_entry(ref) }}{% endfor %}
       </ul>
     </div>
     {% endif %}
@@ -46,11 +58,7 @@
     <div class="pdf-bib-group">
       <h3>Léxicos, dicionários e gramáticas</h3>
       <ul class="pdf-bib-list">
-        {% for ref in pdf_bibliography.lexicons %}
-        <li class="pdf-bib-entry">
-          {{ ref.citation_html|safe }}{% if ref.url %} Disponível em: <a href="{{ ref.url }}" class="pdf-bib-link">&lt;{{ ref.url }}&gt;</a>.{% endif %}
-        </li>
-        {% endfor %}
+        {% for ref in pdf_bibliography.lexicons %}{{ render_bib_entry(ref) }}{% endfor %}
       </ul>
     </div>
     {% endif %}
@@ -59,11 +67,7 @@
     <div class="pdf-bib-group">
       <h3>Ferramentas e recursos digitais</h3>
       <ul class="pdf-bib-list">
-        {% for ref in pdf_bibliography.cited_links %}
-        <li class="pdf-bib-entry">
-          {{ ref.citation_html|safe }}{% if ref.url %} Disponível em: <a href="{{ ref.url }}" class="pdf-bib-link">&lt;{{ ref.url }}&gt;</a>.{% endif %}
-        </li>
-        {% endfor %}
+        {% for ref in pdf_bibliography.cited_links %}{{ render_bib_entry(ref) }}{% endfor %}
       </ul>
     </div>
     {% endif %}
@@ -72,11 +76,7 @@
     <div class="pdf-bib-group">
       <h3>Acervos iconográficos e imagens</h3>
       <ul class="pdf-bib-list">
-        {% for ref in pdf_bibliography.images %}
-        <li class="pdf-bib-entry">
-          {{ ref.citation_html|safe }}{% if ref.url %} Disponível em: <a href="{{ ref.url }}" class="pdf-bib-link">&lt;{{ ref.url }}&gt;</a>.{% endif %}
-        </li>
-        {% endfor %}
+        {% for ref in pdf_bibliography.images %}{{ render_bib_entry(ref) }}{% endfor %}
       </ul>
     </div>
     {% endif %}
