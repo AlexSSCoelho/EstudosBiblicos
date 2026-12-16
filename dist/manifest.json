@@ -32,7 +32,7 @@
       ],
       "html": "estudos/pregacao-daniel-3-16-18/",
       "pdf": "estudos/pregacao-daniel-3-16-18/pregacao-daniel-3-16-18.pdf",
-      "pdf_version": "7cc5a51642",
+      "pdf_version": "dffe9c1f3c",
       "fonte": "Pregações/2026-12-16 - Daniel 3.16-18 - Pregação/estudo.md",
       "origin_study": {
         "id": "daniel-3-16-18",
@@ -71,7 +71,7 @@
       "revisoes": [],
       "html": "estudos/2-reis-5-14/",
       "pdf": "estudos/2-reis-5-14/2-reis-5-14.pdf",
-      "pdf_version": "a054601503",
+      "pdf_version": "e0ac663d0f",
       "fonte": "Pregações/2026-12-15 - 2 Reis 5.14 - Estudo expositivo/estudo.md",
       "origin_study": null,
       "related_sermons": []
@@ -104,7 +104,7 @@
       "revisoes": [],
       "html": "estudos/lucas-13-6-9/",
       "pdf": "estudos/lucas-13-6-9/lucas-13-6-9.pdf",
-      "pdf_version": "f1b2e5f1eb",
+      "pdf_version": "b96fc1a913",
       "fonte": "Pregações/2026-12-06 - Lucas 13.6-9 - Estudo expositivo/estudo.md",
       "origin_study": null,
       "related_sermons": []
@@ -137,7 +137,7 @@
       "revisoes": [],
       "html": "estudos/mateus-24-3-14/",
       "pdf": "estudos/mateus-24-3-14/mateus-24-3-14.pdf",
-      "pdf_version": "49fda98f44",
+      "pdf_version": "2bc59f5c8e",
       "fonte": "Pregações/2026-11-14 - Mateus 24.3-14 - Estudo expositivo/estudo.md",
       "origin_study": null,
       "related_sermons": []
@@ -170,7 +170,7 @@
       "revisoes": [],
       "html": "estudos/daniel-3-16-18/",
       "pdf": "estudos/daniel-3-16-18/daniel-3-16-18.pdf",
-      "pdf_version": "b9325d37c3",
+      "pdf_version": "e5afb693db",
       "fonte": "Pregações/2026-11-11 - Daniel 3.16-18 - Estudo expositivo/estudo.md",
       "origin_study": null,
       "related_sermons": [
@@ -209,7 +209,7 @@
       "revisoes": [],
       "html": "estudos/a-imutabilidade-de-deus/",
       "pdf": "estudos/a-imutabilidade-de-deus/a-imutabilidade-de-deus.pdf",
-      "pdf_version": "b5853b0c0a",
+      "pdf_version": "2383e8b63b",
       "fonte": "Pregações/2026-09-10 - A Imutabilidade de Deus - Estudo temático/estudo.md",
       "origin_study": null,
       "related_sermons": [
@@ -248,7 +248,7 @@
       "revisoes": [],
       "html": "estudos/romanos-12-2-devocional/",
       "pdf": "estudos/romanos-12-2-devocional/romanos-12-2-devocional.pdf",
-      "pdf_version": "d6876fd70a",
+      "pdf_version": "d8888e1d2f",
       "fonte": "Pregações/2026-08-23 - Romanos 12.2 - Devocional/estudo.md",
       "origin_study": null,
       "related_sermons": []
@@ -280,7 +280,7 @@
       "revisoes": [],
       "html": "estudos/filipenses-4-6-9/",
       "pdf": "estudos/filipenses-4-6-9/filipenses-4-6-9.pdf",
-      "pdf_version": "020c596e87",
+      "pdf_version": "f8a5a4b516",
       "fonte": "Pregações/2026-07-19 - Filipenses 4.6-9 - IPR Paranaíba-MS/estudo.md",
       "origin_study": null,
       "related_sermons": []
@@ -316,7 +316,7 @@
       ],
       "html": "estudos/a-oracao-do-pai-nosso/",
       "pdf": "estudos/a-oracao-do-pai-nosso/a-oracao-do-pai-nosso.pdf",
-      "pdf_version": "61e13eca7d",
+      "pdf_version": "fc40acf958",
       "fonte": "Pregações/Pregação - A Oração do Pai Nosso/estudo.md",
       "origin_study": null,
       "related_sermons": []
@@ -352,7 +352,7 @@
       ],
       "html": "estudos/o-deus-que-nunca-muda/",
       "pdf": "estudos/o-deus-que-nunca-muda/o-deus-que-nunca-muda.pdf",
-      "pdf_version": "00bda664aa",
+      "pdf_version": "11d2d58960",
       "fonte": "Pregações/Pregação - O Deus Que Nunca Muda/estudo.md",
       "origin_study": {
         "id": "a-imutabilidade-de-deus",
@@ -363,15 +363,15 @@
     }
   ],
   "pdf_versions": {
-    "2-reis-5-14": "a054601503",
-    "a-imutabilidade-de-deus": "b5853b0c0a",
-    "a-oracao-do-pai-nosso": "61e13eca7d",
-    "daniel-3-16-18": "b9325d37c3",
-    "filipenses-4-6-9": "020c596e87",
-    "lucas-13-6-9": "f1b2e5f1eb",
-    "mateus-24-3-14": "49fda98f44",
-    "o-deus-que-nunca-muda": "00bda664aa",
-    "pregacao-daniel-3-16-18": "7cc5a51642",
-    "romanos-12-2-devocional": "d6876fd70a"
+    "2-reis-5-14": "e0ac663d0f",
+    "a-imutabilidade-de-deus": "2383e8b63b",
+    "a-oracao-do-pai-nosso": "fc40acf958",
+    "daniel-3-16-18": "e5afb693db",
+    "filipenses-4-6-9": "f8a5a4b516",
+    "lucas-13-6-9": "b96fc1a913",
+    "mateus-24-3-14": "2bc59f5c8e",
+    "o-deus-que-nunca-muda": "11d2d58960",
+    "pregacao-daniel-3-16-18": "dffe9c1f3c",
+    "romanos-12-2-devocional": "d8888e1d2f"
   }
 }
