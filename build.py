@@ -2031,6 +2031,24 @@ def card_for(study: Study) -> dict[str, Any]:
         "html": f"estudos/{study.study_id}/",
         "pdf": f"estudos/{study.study_id}/{study.study_id}.pdf",
         "fonte": relative_repo_posix(study.source_path),
+        "origin_study": (
+            {
+                "id": study.origin_study["id"],
+                "titulo": study.origin_study["titulo"],
+                "html": f"estudos/{study.origin_study['id']}/",
+            }
+            if study.origin_study
+            else None
+        ),
+        "related_sermons": [
+            {
+                "id": sermon["id"],
+                "titulo": sermon["titulo"],
+                "revisao": sermon["revisao"],
+                "html": f"estudos/{sermon['id']}/",
+            }
+            for sermon in study.related_sermons
+        ],
     }
 
 

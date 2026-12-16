@@ -21,12 +21,14 @@
         <p class="sermon-lead">{{ metadata.resumo }}</p>
         {% endif %}
 
-        {% set has_meta = metadata.passagem or metadata.traducao or metadata.igreja or metadata.data_formatada or origin_study %}
+        {% set show_passagem = metadata.passagem and metadata.passagem.strip().casefold() != metadata.titulo.strip().casefold() %}
+        {% set has_print_meta = show_passagem or metadata.traducao or metadata.igreja %}
+        {% set has_meta = has_print_meta or metadata.data_formatada or origin_study %}
         {% if has_meta or revisions|length > 1 %}
-        <div class="sermon-meta-bar">
+        <div class="sermon-meta-bar{% if not has_print_meta %} sermon-meta-bar--screen-only{% endif %}">
           {% if has_meta %}
           <div class="sermon-meta-items" aria-label="Dados da pregação">
-            {% if metadata.passagem %}<span class="sermon-meta-item"><strong>Passagem:</strong> {{ metadata.passagem }}</span>{% endif %}
+            {% if show_passagem %}<span class="sermon-meta-item"><strong>Passagem:</strong> {{ metadata.passagem }}</span>{% endif %}
             {% if metadata.traducao %}<span class="sermon-meta-item">{{ metadata.traducao }}</span>{% endif %}
             {% if metadata.igreja %}<span class="sermon-meta-item">{{ metadata.igreja }}</span>{% endif %}
             {% if metadata.data_formatada %}<span class="sermon-meta-item hero-meta-date">{{ metadata.data_formatada }}</span>{% endif %}

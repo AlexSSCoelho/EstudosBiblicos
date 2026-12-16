@@ -310,6 +310,75 @@ html[data-theme="dark"] .topbar-current-topic {
 .pdf-link:hover {
   background: var(--paper);
 }
+.topbar-sermon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(122, 74, 46, .34);
+  border-left: 3px solid var(--sermon);
+  border-radius: 4px;
+  padding: 5px 11px;
+  background: var(--paper-warm);
+  color: var(--sermon);
+  cursor: pointer;
+  font-size: .78rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  list-style: none;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.topbar-sermon-link::-webkit-details-marker {
+  display: none;
+}
+.topbar-sermon-link:hover {
+  background: var(--paper);
+  border-color: var(--sermon);
+  color: var(--ink);
+}
+.topbar-sermon-menu {
+  position: relative;
+}
+.topbar-sermon-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 220px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--sermon);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 10px 26px rgba(22, 32, 28, .14);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 60;
+}
+.topbar-sermon-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 4px;
+  color: var(--ink);
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.topbar-sermon-item:hover {
+  background: var(--paper-2);
+  color: var(--sermon);
+}
+.topbar-sermon-item small {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--sermon);
+  font-size: .68rem;
+  font-weight: 800;
+}
 .theme-toggle-btn {
   width: 32px;
   height: 32px;
@@ -1230,6 +1299,16 @@ figcaption strong {
   font-weight: 700;
 }
 .card-meta a { position: relative; z-index: 2; color: var(--rust-dark); }
+.card-meta a.card-sermon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--sermon);
+  text-decoration: none;
+}
+.card-meta a.card-sermon-link:hover {
+  text-decoration: underline;
+}
 .empty-state { padding: 28px; border: 1px dashed var(--line); background: var(--paper); }
 .empty-state h3 { margin-top: 0; }
 .library-footer {
@@ -1507,6 +1586,8 @@ figcaption strong {
   }
   .print-action { display: none; }
   .pdf-link { padding: 6px 11px; font-size: .75rem; }
+  .topbar-sermon-link { padding: 5px 9px; font-size: .74rem; gap: 4px; }
+  .topbar-sermon-link svg { display: none; }
   .theme-toggle-btn,
   .sermon-auth-btn { width: 34px; height: 34px; }
   h1 { font-size: clamp(1.95rem, 8.6vw, 2.5rem); }
@@ -2240,6 +2321,26 @@ html[data-theme="dark"] .pdf-link {
 }
 html[data-theme="dark"] .pdf-link:hover {
   background: var(--paper);
+}
+html[data-theme="dark"] .topbar-sermon-link {
+  background: var(--paper-2);
+  color: var(--sermon);
+  border-color: rgba(197, 161, 132, .34);
+  border-left-color: var(--sermon);
+}
+html[data-theme="dark"] .topbar-sermon-link:hover {
+  background: var(--paper);
+  border-color: var(--sermon);
+  color: var(--ink);
+}
+html[data-theme="dark"] .topbar-sermon-popover {
+  background: var(--paper);
+  border-color: var(--line);
+  border-top-color: var(--sermon);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .42);
+}
+html[data-theme="dark"] .card-meta a.card-sermon-link {
+  color: var(--sermon);
 }
 
 html[data-theme="dark"] .hero-copy--card,
@@ -3888,7 +3989,7 @@ html[data-theme="dark"] .sermon-modal-backdrop {
   .reading-progress, .back-to-top-btn,
   .sermon-auth-btn, .sermon-author-bar, .sermon-revisions-bar, .sermon-note-anchor,
   .sermon-general-note-slot, .sermon-modal-backdrop, .sermon-modal, .sermon-notes-drawer,
-  .sermon-origin-link, .related-sermons-bar {
+  .sermon-origin-link, .related-sermons-bar, .sermon-meta-bar--screen-only {
     display: none !important;
   }
   .print-only {
@@ -4103,10 +4204,16 @@ html[data-theme="dark"] .sermon-modal-backdrop {
   .prose {
     max-width: none;
   }
-  .prose p, .prose li {
+  .prose p, .prose li,
+  html[data-theme="dark"] .prose p,
+  html[data-theme="dark"] .prose li {
     font-size: 10pt;
     line-height: 1.5;
-    color: #16201c;
+    color: #16201c !important;
+    max-width: none !important;
+  }
+  .prose ul, .prose ol {
+    max-width: none !important;
   }
   .thematic-document .prose p { font-size: 10pt; line-height: 1.5; }
   .prose h2 {
@@ -4289,6 +4396,15 @@ html[data-theme="dark"] .sermon-modal-backdrop {
     page-break-after: always;
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+  .sermon-document .pdf-toc {
+    margin: 10pt 0 16pt;
+    padding: 11pt 15pt 13pt;
+    border-top-color: #7a4a2e !important;
+    break-before: auto;
+    page-break-before: auto;
+    break-after: auto;
+    page-break-after: auto;
   }
   .pdf-toc-title-anchor {
     color: inherit !important;

@@ -32,7 +32,13 @@
       ],
       "html": "estudos/pregacao-daniel-3-16-18/",
       "pdf": "estudos/pregacao-daniel-3-16-18/pregacao-daniel-3-16-18.pdf",
-      "fonte": "Pregações/2026-12-16 - Daniel 3.16-18 - Pregação/estudo.md"
+      "fonte": "Pregações/2026-12-16 - Daniel 3.16-18 - Pregação/estudo.md",
+      "origin_study": {
+        "id": "daniel-3-16-18",
+        "titulo": "Daniel 3.16–18: fidelidade sem barganha diante da fornalha",
+        "html": "estudos/daniel-3-16-18/"
+      },
+      "related_sermons": []
     },
     {
       "id": "2-reis-5-14",
@@ -64,7 +70,9 @@
       "revisoes": [],
       "html": "estudos/2-reis-5-14/",
       "pdf": "estudos/2-reis-5-14/2-reis-5-14.pdf",
-      "fonte": "Pregações/2026-12-15 - 2 Reis 5.14 - Estudo expositivo/estudo.md"
+      "fonte": "Pregações/2026-12-15 - 2 Reis 5.14 - Estudo expositivo/estudo.md",
+      "origin_study": null,
+      "related_sermons": []
     },
     {
       "id": "lucas-13-6-9",
@@ -94,7 +102,9 @@
       "revisoes": [],
       "html": "estudos/lucas-13-6-9/",
       "pdf": "estudos/lucas-13-6-9/lucas-13-6-9.pdf",
-      "fonte": "Pregações/2026-12-06 - Lucas 13.6-9 - Estudo expositivo/estudo.md"
+      "fonte": "Pregações/2026-12-06 - Lucas 13.6-9 - Estudo expositivo/estudo.md",
+      "origin_study": null,
+      "related_sermons": []
     },
     {
       "id": "mateus-24-3-14",
@@ -124,7 +134,9 @@
       "revisoes": [],
       "html": "estudos/mateus-24-3-14/",
       "pdf": "estudos/mateus-24-3-14/mateus-24-3-14.pdf",
-      "fonte": "Pregações/2026-11-14 - Mateus 24.3-14 - Estudo expositivo/estudo.md"
+      "fonte": "Pregações/2026-11-14 - Mateus 24.3-14 - Estudo expositivo/estudo.md",
+      "origin_study": null,
+      "related_sermons": []
     },
     {
       "id": "daniel-3-16-18",
@@ -154,7 +166,16 @@
       "revisoes": [],
       "html": "estudos/daniel-3-16-18/",
       "pdf": "estudos/daniel-3-16-18/daniel-3-16-18.pdf",
-      "fonte": "Pregações/2026-11-11 - Daniel 3.16-18 - Estudo expositivo/estudo.md"
+      "fonte": "Pregações/2026-11-11 - Daniel 3.16-18 - Estudo expositivo/estudo.md",
+      "origin_study": null,
+      "related_sermons": [
+        {
+          "id": "pregacao-daniel-3-16-18",
+          "titulo": "Daniel 3:16-18",
+          "revisao": "R1",
+          "html": "estudos/pregacao-daniel-3-16-18/"
+        }
+      ]
     },
     {
       "id": "a-imutabilidade-de-deus",
@@ -183,7 +204,16 @@
       "revisoes": [],
       "html": "estudos/a-imutabilidade-de-deus/",
       "pdf": "estudos/a-imutabilidade-de-deus/a-imutabilidade-de-deus.pdf",
-      "fonte": "Pregações/2026-09-10 - A Imutabilidade de Deus - Estudo temático/estudo.md"
+      "fonte": "Pregações/2026-09-10 - A Imutabilidade de Deus - Estudo temático/estudo.md",
+      "origin_study": null,
+      "related_sermons": [
+        {
+          "id": "o-deus-que-nunca-muda",
+          "titulo": "O Deus Que Nunca Muda",
+          "revisao": "R1",
+          "html": "estudos/o-deus-que-nunca-muda/"
+        }
+      ]
     },
     {
       "id": "romanos-12-2-devocional",
@@ -212,7 +242,9 @@
       "revisoes": [],
       "html": "estudos/romanos-12-2-devocional/",
       "pdf": "estudos/romanos-12-2-devocional/romanos-12-2-devocional.pdf",
-      "fonte": "Pregações/2026-08-23 - Romanos 12.2 - Devocional/estudo.md"
+      "fonte": "Pregações/2026-08-23 - Romanos 12.2 - Devocional/estudo.md",
+      "origin_study": null,
+      "related_sermons": []
     },
     {
       "id": "filipenses-4-6-9",
@@ -241,7 +273,9 @@
       "revisoes": [],
       "html": "estudos/filipenses-4-6-9/",
       "pdf": "estudos/filipenses-4-6-9/filipenses-4-6-9.pdf",
-      "fonte": "Pregações/2026-07-19 - Filipenses 4.6-9 - IPR Paranaíba-MS/estudo.md"
+      "fonte": "Pregações/2026-07-19 - Filipenses 4.6-9 - IPR Paranaíba-MS/estudo.md",
+      "origin_study": null,
+      "related_sermons": []
     },
     {
       "id": "a-oracao-do-pai-nosso",
@@ -274,7 +308,9 @@
       ],
       "html": "estudos/a-oracao-do-pai-nosso/",
       "pdf": "estudos/a-oracao-do-pai-nosso/a-oracao-do-pai-nosso.pdf",
-      "fonte": "Pregações/Pregação - A Oração do Pai Nosso/estudo.md"
+      "fonte": "Pregações/Pregação - A Oração do Pai Nosso/estudo.md",
+      "origin_study": null,
+      "related_sermons": []
     },
     {
       "id": "o-deus-que-nunca-muda",
@@ -307,7 +343,13 @@
       ],
       "html": "estudos/o-deus-que-nunca-muda/",
       "pdf": "estudos/o-deus-que-nunca-muda/o-deus-que-nunca-muda.pdf",
-      "fonte": "Pregações/Pregação - O Deus Que Nunca Muda/estudo.md"
+      "fonte": "Pregações/Pregação - O Deus Que Nunca Muda/estudo.md",
+      "origin_study": {
+        "id": "a-imutabilidade-de-deus",
+        "titulo": "A imutabilidade de Deus: fidelidade e ação na história",
+        "html": "estudos/a-imutabilidade-de-deus/"
+      },
+      "related_sermons": []
     }
   ]
 }
