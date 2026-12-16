@@ -839,5 +839,66 @@ Apelo final.
             build.CATEGORY_OUTPUT_ROOT = old_cat_root
 
 
+class BuildEfficiencyTests(unittest.TestCase):
+    def test_print_css_is_separated_and_assets_are_versioned(self) -> None:
+        study_css = Path("assets/study.css").read_text(encoding="utf-8")
+        print_css = Path("assets/print.css").read_text(encoding="utf-8")
+        self.assertNotIn("@media print", study_css)
+        self.assertIn("@media print", print_css)
+
+        versions = build.compute_asset_versions()
+        for name in ("study.css", "print.css", "study.js", "review.js", "sermon.js"):
+            self.assertIn(name, versions)
+            self.assertEqual(len(versions[name]), 8)
+
+    def test_frontend_qa_scope_filters_content_only_changes(self) -> None:
+        from tests import frontend_qa
+
+        studies = [
+            {
+                "id": "estudo-a",
+                "html": "estudos/estudo-a/",
+                "fonte": "Pregações/Estudo A/estudo.md",
+                "related_sermons": [{"id": "preg-a", "html": "estudos/preg-a/"}],
+            },
+            {
+                "id": "preg-a",
+                "html": "estudos/preg-a/",
+                "fonte": "Pregações/Preg A/estudo.md",
+                "origin_study": {"id": "estudo-a", "html": "estudos/estudo-a/"},
+            },
+            {
+                "id": "estudo-b",
+                "html": "estudos/estudo-b/",
+                "fonte": "Pregações/Estudo B/estudo.md",
+            },
+        ]
+        all_paths = [f"/{s['html']}" for s in studies]
+
+        # Edição somente de conteúdo em Pregações/ -> escopo focado incluindo vínculo
+        paths, run_review, run_full = frontend_qa.resolve_qa_scope(
+            ["Pregações/Preg A/estudo.md"], all_paths, studies
+        )
+        self.assertFalse(run_full)
+        self.assertFalse(run_review)
+        self.assertEqual(paths, ["/estudos/estudo-a/", "/estudos/preg-a/"])
+
+        # Edição em revisao.yml -> ativa QA de revisão mantendo escopo focado
+        paths_rev, run_review_rev, run_full_rev = frontend_qa.resolve_qa_scope(
+            ["Pregações/Estudo B/revisao.yml"], all_paths, studies
+        )
+        self.assertFalse(run_full_rev)
+        self.assertTrue(run_review_rev)
+        self.assertEqual(paths_rev, ["/estudos/estudo-b/"])
+
+        # Edição em código/CSS -> força bateria completa
+        paths_all, run_review_all, run_full_all = frontend_qa.resolve_qa_scope(
+            ["Pregações/Preg A/estudo.md", "assets/study.css"], all_paths, studies
+        )
+        self.assertTrue(run_full_all)
+        self.assertTrue(run_review_all)
+        self.assertEqual(paths_all, all_paths)
+
+
 if __name__ == "__main__":
     unittest.main()
