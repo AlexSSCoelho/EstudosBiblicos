@@ -3,14 +3,13 @@ id: pregacao-daniel-3-16-18
 sermao_id: pregacao-daniel-3-16-18
 revisao: R1
 tipo: pregacao
-titulo: "Daniel 3:16-18"
+titulo: "A fidelidade inabalável"
 passagem: "Daniel 3:16-18"
-data: 2026-12-16
 tema: "Fidelidade incondicional a Deus"
+data: 2026-12-16
 resumo: "Esboço de pregação sobre Daniel 3:16-18 a partir da fidelidade incondicional de Hananias, Misael e Azarias diante da estátua de Nabucodonosor e da fornalha ardente, com aplicações práticas sobre idolatria contemporânea e temor ao Senhor."
 estudo_origem: daniel-3-16-18
 ---
-
 ## Introdução
 
 - Eu quero começar com uma pergunta: qual é a importância que você dá para si mesmo, para o seu status na sociedade e para o que as demais pessoas pensam sobre você? Voltaremos a essa pergunta em breve.
