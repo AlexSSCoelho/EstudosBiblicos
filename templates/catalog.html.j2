@@ -19,8 +19,9 @@
     })();
   </script>
   <link rel="icon" href="{{ asset_prefix }}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ asset_prefix }}assets/study.css">
-  <script defer src="{{ asset_prefix }}assets/study.js"></script>
+  <link rel="stylesheet" href="{{ asset_prefix }}assets/study.css{% if asset_versions is defined and asset_versions.get('study.css') %}?v={{ asset_versions['study.css'] }}{% endif %}">
+  <link rel="stylesheet" href="{{ asset_prefix }}assets/print.css{% if asset_versions is defined and asset_versions.get('print.css') %}?v={{ asset_versions['print.css'] }}{% endif %}" media="print">
+  <script defer src="{{ asset_prefix }}assets/study.js{% if asset_versions is defined and asset_versions.get('study.js') %}?v={{ asset_versions['study.js'] }}{% endif %}"></script>
 </head>
 <body class="library-page">
   <main id="conteudo" class="library-shell">

@@ -19,13 +19,14 @@
     })();
   </script>
   <link rel="icon" href="{{ asset_prefix }}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ asset_prefix }}assets/study.css">
-  <script defer src="{{ asset_prefix }}assets/study.js"></script>
+  <link rel="stylesheet" href="{{ asset_prefix }}assets/study.css{% if asset_versions is defined and asset_versions.get('study.css') %}?v={{ asset_versions['study.css'] }}{% endif %}">
+  <link rel="stylesheet" href="{{ asset_prefix }}assets/print.css{% if asset_versions is defined and asset_versions.get('print.css') %}?v={{ asset_versions['print.css'] }}{% endif %}" media="print">
+  <script defer src="{{ asset_prefix }}assets/study.js{% if asset_versions is defined and asset_versions.get('study.js') %}?v={{ asset_versions['study.js'] }}{% endif %}"></script>
   {% if review_data is defined and review_data %}
-  <script defer src="{{ asset_prefix }}assets/review.js"></script>
+  <script defer src="{{ asset_prefix }}assets/review.js{% if asset_versions is defined and asset_versions.get('review.js') %}?v={{ asset_versions['review.js'] }}{% endif %}"></script>
   {% endif %}
   {% if metadata is defined and metadata.tipo == "pregacao" %}
-  <script defer src="{{ asset_prefix }}assets/sermon.js"></script>
+  <script defer src="{{ asset_prefix }}assets/sermon.js{% if asset_versions is defined and asset_versions.get('sermon.js') %}?v={{ asset_versions['sermon.js'] }}{% endif %}"></script>
   {% endif %}
 </head>
 <body class="{% block body_class %}{% endblock %}" data-study-type="{{ metadata.tipo if metadata is defined else 'biblioteca' }}">

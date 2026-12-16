@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import base64
 import functools
 import json
@@ -18,13 +19,14 @@ if str(ROOT) not in sys.path:
 
 import build
 import server as study_server
+from builder.pdf import launch_playwright_chromium
 
 
 DIST_ROOT = ROOT / "dist"
 VIEWPORTS = ((390, 844), (768, 900), (1440, 900))
 
 
-def load_manifest_targets() -> tuple[list[str], list[tuple[str, int]]]:
+def load_manifest_targets() -> tuple[list[str], list[tuple[str, int]], list[dict]]:
     manifest = json.loads((DIST_ROOT / "manifest.json").read_text(encoding="utf-8"))
     studies = manifest.get("studies", [])
     study_paths = [f"/{entry['html']}" for entry in studies]
@@ -42,7 +44,40 @@ def load_manifest_targets() -> tuple[list[str], list[tuple[str, int]]]:
         ("/tipos/pregacoes.html", counts["pregacao"]),
         ("/tipos/todas.html", len(studies)),
     ]
-    return study_paths, catalogs
+    return study_paths, catalogs, studies
+
+
+def resolve_qa_scope(
+    changed_files: list[str],
+    all_study_paths: list[str],
+    studies: list[dict],
+) -> tuple[list[str], bool, bool]:
+    """Return (study_paths_to_check, run_review_qa, run_full_suite)."""
+    normalized = [f.replace("\\", "/").strip() for f in changed_files if f.strip()]
+    if not normalized:
+        return all_study_paths, True, True
+    if any(not path.startswith("Pregações/") for path in normalized):
+        return all_study_paths, True, True
+
+    changed_dirs = {str(Path(path).parent).replace("\\", "/") for path in normalized}
+    has_review_change = any(path.endswith("/revisao.yml") for path in normalized)
+    selected: set[str] = set()
+    for entry in studies:
+        fonte = str(entry.get("fonte", "")).replace("\\", "/")
+        fonte_dir = str(Path(fonte).parent).replace("\\", "/") if fonte else ""
+        if fonte in normalized or fonte_dir in changed_dirs:
+            selected.add(f"/{entry['html']}")
+            origin = entry.get("origin_study")
+            if isinstance(origin, dict) and origin.get("html"):
+                selected.add(f"/{origin['html']}")
+            for sermon in entry.get("related_sermons") or []:
+                if isinstance(sermon, dict) and sermon.get("html"):
+                    selected.add(f"/{sermon['html']}")
+
+    if not selected:
+        return all_study_paths, True, True
+    ordered = [path for path in all_study_paths if path in selected]
+    return ordered, has_review_change, False
 
 
 class QuietHandler(study_server.UTF8HttpRequestHandler):
@@ -122,8 +157,20 @@ def assert_mobile_anchor_clear(page: Page, link_index: int, path: str) -> None:
         )
 
 
-def main() -> int:
-    study_paths, catalogs = load_manifest_targets()
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Validação responsiva e interativa do frontend.")
+    parser.add_argument(
+        "--changed-files",
+        nargs="*",
+        default=[],
+        help="Arquivos alterados no commit; quando restritos a Pregações/, executa QA focado.",
+    )
+    args = parser.parse_args(argv)
+
+    all_study_paths, catalogs, studies = load_manifest_targets()
+    study_paths, run_review_qa, run_full_suite = resolve_qa_scope(
+        args.changed_files, all_study_paths, studies
+    )
     handler = functools.partial(QuietHandler, directory=str(DIST_ROOT))
     httpd = ThreadingServer(("127.0.0.1", 0), handler)
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
@@ -133,7 +180,7 @@ def main() -> int:
     try:
         with sync_playwright() as playwright:
             try:
-                browser = playwright.chromium.launch(headless=True)
+                browser = launch_playwright_chromium(playwright)
             except Exception:
                 browser = playwright.chromium.launch(headless=True, channel="msedge")
             page = browser.new_page(viewport={"width": 1440, "height": 900})
@@ -277,19 +324,20 @@ def main() -> int:
                         f"o catálogo {catalog_path} ainda exibe retorno duplicado no rodapé"
                     )
 
-            page_errors.clear()
-            romanos = "/estudos/romanos-12-2-devocional/"
-            page.goto(f"{base_url}{romanos}", wait_until="domcontentloaded")
-            page.wait_for_timeout(150)
-            if page_errors:
-                raise AssertionError(f"erros JS em Romanos desktop: {page_errors}")
-            toc_position = page.locator(".toc").evaluate(
-                "element => getComputedStyle(element).position"
-            )
-            if toc_position != "sticky":
-                raise AssertionError(
-                    f"TOC devocional desktop não está fixada na barra lateral: {toc_position}"
+            if run_full_suite:
+                page_errors.clear()
+                romanos = "/estudos/romanos-12-2-devocional/"
+                page.goto(f"{base_url}{romanos}", wait_until="domcontentloaded")
+                page.wait_for_timeout(150)
+                if page_errors:
+                    raise AssertionError(f"erros JS em Romanos desktop: {page_errors}")
+                toc_position = page.locator(".toc").evaluate(
+                    "element => getComputedStyle(element).position"
                 )
+                if toc_position != "sticky":
+                    raise AssertionError(
+                        f"TOC devocional desktop não está fixada na barra lateral: {toc_position}"
+                    )
 
             for path in study_paths:
                 for width, height in VIEWPORTS:
@@ -333,16 +381,23 @@ def main() -> int:
                         )
                         assert_mobile_anchor_clear(page, target_index, path)
 
-            assert_review_pilot_desktop(page, base_url)
-            assert_remaining_reviews_desktop(page, base_url)
-            assert_sermon_module_e2e(browser)
+            if run_review_qa:
+                assert_review_pilot_desktop(page, base_url)
+                assert_remaining_reviews_desktop(page, base_url)
+            if run_full_suite:
+                assert_sermon_module_e2e(browser)
             browser.close()
     finally:
         httpd.shutdown()
         httpd.server_close()
         thread.join(timeout=2)
 
-    print("Frontend QA concluído: navegação, scroll, responsividade, cards, pregações e favicon OK.")
+    scope_note = (
+        f"escopo focado ({len(study_paths)} leitura(s))"
+        if not run_full_suite
+        else f"escopo completo ({len(study_paths)} leitura(s))"
+    )
+    print(f"Frontend QA concluído ({scope_note}): navegação, scroll, responsividade, cards, pregações e favicon OK.")
     return 0
 
 

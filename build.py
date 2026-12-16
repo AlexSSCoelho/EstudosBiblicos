@@ -26,6 +26,9 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Iterable
 from urllib.parse import unquote, urlsplit
 
+from builder import pdf as pdf_mod
+from builder.pdf import PdfBrowserSession
+
 try:
     import markdown
 except ImportError as exc:  # pragma: no cover - exercised by the CLI guard
@@ -1207,120 +1210,23 @@ def clean_generated_outputs() -> None:
 
 
 def browser_candidates() -> list[Path]:
-    candidates: list[Path] = []
-    for command in ("google-chrome", "chrome", "msedge", "chromium", "chromium-browser"):
-        resolved = shutil.which(command)
-        if resolved:
-            candidates.append(Path(resolved))
-    candidates.extend(
-        [
-            Path(os.environ.get("PROGRAMFILES", "")) / "Google/Chrome/Application/chrome.exe",
-            Path(os.environ.get("PROGRAMFILES(X86)", ""))
-            / "Microsoft/Edge/Application/msedge.exe",
-            Path(os.environ.get("PROGRAMFILES", ""))
-            / "Microsoft/Edge/Application/msedge.exe",
-        ]
-    )
-    return [path for path in candidates if path.is_file()]
+    return pdf_mod.browser_candidates()
 
 
 def verify_pdf(path: Path) -> None:
-    if not path.is_file() or path.stat().st_size < 100:
-        raise BuildError(f"PDF não foi produzido: {path}")
-    if path.read_bytes()[:5] != b"%PDF-":
-        raise BuildError(f"arquivo produzido não é um PDF válido: {path}")
+    pdf_mod.verify_pdf(path, error_cls=BuildError)
 
 
-def render_pdf_with_playwright(html_path: Path, pdf_path: Path) -> bool:
-    try:
-        from playwright.sync_api import sync_playwright
-    except ImportError:
-        return False
-
-    try:
-        with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(headless=True)
-            page = browser.new_page()
-            page.emulate_media(media="print", color_scheme="light")
-            page.goto(html_path.as_uri(), wait_until="load", timeout=60_000)
-            page.wait_for_timeout(500)
-            page.evaluate(
-                """() => {
-                    document.documentElement.setAttribute("data-theme", "light");
-                    document.querySelectorAll("details.lex-drawer").forEach((drawer) => {
-                        drawer.open = true;
-                    });
-                }"""
-            )
-            page.pdf(
-                path=str(pdf_path),
-                format="A4",
-                print_background=True,
-                prefer_css_page_size=True,
-                outline=True,
-                tagged=True,
-                margin={"top": "0", "right": "0", "bottom": "0", "left": "0"},
-            )
-            browser.close()
-        return True
-    except Exception:
-        if pdf_path.exists():
-            pdf_path.unlink()
-        return False
+def render_pdf_with_playwright(
+    html_path: Path,
+    pdf_path: Path,
+    session: PdfBrowserSession | None = None,
+) -> bool:
+    return pdf_mod.render_pdf_with_playwright(html_path, pdf_path, session=session)
 
 
 def render_pdf_with_chromium(html_path: Path, pdf_path: Path) -> None:
-    candidates = browser_candidates()
-    if not candidates:
-        raise BuildError(
-            "Nenhum Chromium/Chrome/Edge foi encontrado para gerar PDF. "
-            "Instale as dependências e execute 'python -m playwright install chromium'."
-        )
-
-    print_html_path: Path | None = None
-    try:
-        print_html = (
-            html_path.read_text(encoding="utf-8")
-            .replace('<details class="lex-drawer">', '<details class="lex-drawer" open>')
-            .replace("</head>", '<script>document.documentElement.setAttribute("data-theme","light");</script></head>', 1)
-        )
-        with tempfile.NamedTemporaryFile(
-            mode="w",
-            encoding="utf-8",
-            suffix=".html",
-            prefix=f".{html_path.stem}-print-",
-            dir=html_path.parent,
-            delete=False,
-        ) as print_file:
-            print_file.write(print_html)
-            print_html_path = Path(print_file.name)
-
-        with tempfile.TemporaryDirectory(prefix="estudos-pdf-") as profile:
-            command = [
-                str(candidates[0]),
-                "--headless=new",
-                "--disable-gpu",
-                "--no-sandbox",
-                "--disable-dev-shm-usage",
-                "--no-pdf-header-footer",
-                f"--user-data-dir={profile}",
-                f"--print-to-pdf={pdf_path.resolve()}",
-                print_html_path.as_uri(),
-            ]
-            result = subprocess.run(command, capture_output=True, text=True, timeout=120)
-            if result.returncode != 0:
-                detail = (result.stderr or result.stdout).strip()
-                raise BuildError(f"Chromium não conseguiu gerar {pdf_path}: {detail}")
-    finally:
-        if print_html_path is not None:
-            for attempt in range(5):
-                try:
-                    print_html_path.unlink(missing_ok=True)
-                    break
-                except OSError:
-                    if attempt == 4:
-                        raise
-                    time.sleep(0.15)
+    pdf_mod.render_pdf_with_chromium(html_path, pdf_path, error_cls=BuildError)
 
 
 def inject_pdf_outlines(
@@ -1329,104 +1235,13 @@ def inject_pdf_outlines(
     has_glossary: bool = False,
     has_bibliography: bool = False,
 ) -> None:
-    """Inject hierarchical PDF outlines (bookmarks) using Chromium's named destinations."""
-    try:
-        from pypdf import PdfReader, PdfWriter
-        from pypdf.generic import Fit
-    except ImportError:
-        return
-
-    reader = PdfReader(str(pdf_path))
-    if not reader.pages:
-        return
-
-    named = reader.named_destinations or {}
-
-    def lookup_dest(anchor_id: str) -> tuple[int, Any] | None:
-        dest = named.get(f"/{anchor_id}") or named.get(anchor_id)
-        if dest is None:
-            return None
-        try:
-            page_idx = reader.get_destination_page_number(dest)
-        except Exception:
-            return None
-        if page_idx is None or page_idx < 0 or page_idx >= len(reader.pages):
-            return None
-        top = getattr(dest, "top", None)
-        fit = Fit.xyz(top=top) if top is not None else Fit.fit()
-        return page_idx, fit
-
-    writer = PdfWriter(clone_from=reader)
-    writer.page_mode = "/UseOutlines"
-    writer.add_metadata(
-        {
-            "/CreationDate": "D:20000101000000+00'00'",
-            "/ModDate": "D:20000101000000+00'00'",
-        }
+    pdf_mod.inject_pdf_outlines(
+        pdf_path,
+        toc_entries=toc_entries,
+        strip_html_fn=strip_html_tags,
+        has_glossary=has_glossary,
+        has_bibliography=has_bibliography,
     )
-
-    outline_added = False
-    if toc_entries or has_glossary or has_bibliography:
-        sumario_dest = lookup_dest("pdf-sumario")
-        if sumario_dest is not None:
-            writer.add_outline_item(title="Sumário", page_number=sumario_dest[0], fit=sumario_dest[1])
-        else:
-            writer.add_outline_item(title="Sumário", page_number=0, fit=Fit.fit())
-        outline_added = True
-
-    current_h2_bookmark = None
-    for entry in toc_entries:
-        target = lookup_dest(entry["id"])
-        if target is None:
-            continue
-        page_idx, fit = target
-        label = strip_html_tags(entry["name"])
-        badge = strip_html_tags(entry.get("badge", ""))
-        if entry.get("badge_type") == "verse" and badge:
-            title = f"{badge} — {label}"
-        else:
-            title = label
-        if entry.get("level", 2) <= 2 or not entry.get("is_subitem"):
-            current_h2_bookmark = writer.add_outline_item(title=title, page_number=page_idx, fit=fit)
-        else:
-            writer.add_outline_item(
-                title=title,
-                page_number=page_idx,
-                parent=current_h2_bookmark,
-                fit=fit,
-            )
-        outline_added = True
-
-    if has_glossary:
-        target = lookup_dest("apendice-glossario") or lookup_dest("apendice-glossario-heading")
-        if target is not None:
-            writer.add_outline_item(
-                title="Glossário Lexical",
-                page_number=target[0],
-                fit=target[1],
-            )
-            outline_added = True
-
-    if has_bibliography:
-        target = lookup_dest("apendice-referencias") or lookup_dest("apendice-referencias-heading")
-        if target is not None:
-            writer.add_outline_item(
-                title="Referências Bibliográficas",
-                page_number=target[0],
-                fit=target[1],
-            )
-            outline_added = True
-
-    if not outline_added:
-        return
-
-    tmp_path = pdf_path.with_suffix(".outline.tmp.pdf")
-    try:
-        with tmp_path.open("wb") as handle:
-            writer.write(handle)
-        tmp_path.replace(pdf_path)
-    finally:
-        tmp_path.unlink(missing_ok=True)
 
 
 def render_pdf(
@@ -1435,46 +1250,22 @@ def render_pdf(
     toc_entries: list[dict[str, Any]] | None = None,
     has_glossary: bool = False,
     has_bibliography: bool = False,
+    session: PdfBrowserSession | None = None,
 ) -> None:
-    if not render_pdf_with_playwright(html_path, pdf_path):
-        render_pdf_with_chromium(html_path, pdf_path)
-    inject_pdf_outlines(
+    pdf_mod.render_pdf(
+        html_path,
         pdf_path,
-        toc_entries=toc_entries or [],
+        strip_html_fn=strip_html_tags,
+        toc_entries=toc_entries,
         has_glossary=has_glossary,
         has_bibliography=has_bibliography,
+        session=session,
+        error_cls=BuildError,
     )
-    normalize_pdf_metadata(pdf_path)
-    verify_pdf(pdf_path)
 
 
 def normalize_pdf_metadata(pdf_path: Path) -> None:
-    """Remove timestamps and random trailer IDs so repeated builds are byte-stable."""
-    data = pdf_path.read_bytes()
-    fixed_date = b"D:20000101000000+00'00'"
-    normalized = PDF_DATE_RE.sub(
-        lambda match: b"/" + match.group(1) + b" (" + fixed_date + b")",
-        data,
-    )
-    normalized = PDF_ID_RE.sub(
-        lambda m: (
-            m.group(1)
-            + (b"0" * len(m.group(2)))
-            + m.group(3)
-            + (b"0" * len(m.group(4)))
-            + m.group(5)
-        ),
-        normalized,
-    )
-    if normalized != data:
-        for attempt in range(5):
-            try:
-                pdf_path.write_bytes(normalized)
-                break
-            except OSError:
-                if attempt == 4:
-                    raise
-                time.sleep(0.15)
+    pdf_mod.normalize_pdf_metadata(pdf_path)
 
 
 def environment() -> Environment:
@@ -2111,8 +1902,19 @@ def sermon_editor_payload(study: Study, revisions: list[dict[str, Any]]) -> dict
     }
 
 
-PDF_RENDER_SCHEMA_VERSION = "2"
+PDF_RENDER_SCHEMA_VERSION = "3"
 PDF_IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
+VERSIONED_ASSETS = ("study.css", "print.css", "study.js", "review.js", "sermon.js")
+
+
+def compute_asset_versions() -> dict[str, str]:
+    """Compute short deterministic content hashes for cache-busting CSS and JS assets."""
+    versions: dict[str, str] = {}
+    for name in VERSIONED_ASSETS:
+        asset_path = ASSET_ROOT / name
+        if asset_path.is_file():
+            versions[name] = hashlib.sha256(asset_path.read_bytes()).hexdigest()[:8]
+    return versions
 
 
 def compute_pdf_version(
@@ -2148,6 +1950,7 @@ def compute_pdf_version(
 
     for dep_path in (
         ASSET_ROOT / "study.css",
+        ASSET_ROOT / "print.css",
         TEMPLATE_ROOT / "base.html.j2",
         TEMPLATE_ROOT / template_name,
         TEMPLATE_ROOT / "components" / "pdf-toc.html.j2",
@@ -2200,6 +2003,8 @@ def render_study(
     skip_pdf: bool,
     cached_pdfs: dict[str, tuple[str, bytes]] | None = None,
     force_pdf: bool = False,
+    pdf_session: PdfBrowserSession | None = None,
+    asset_versions: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     study.output_dir.mkdir(parents=True, exist_ok=True)
     copy_study_assets(study)
@@ -2251,6 +2056,7 @@ def render_study(
         "pdf_glossary": pdf_glossary,
         "pdf_bibliography": pdf_bibliography,
         "pdf_version": pdf_version,
+        "asset_versions": asset_versions or {},
         "hero_image": hero_img,
         "credits": credits_ctx,
         "asset_prefix": "../../",
@@ -2285,6 +2091,7 @@ def render_study(
                 toc_entries=entries,
                 has_glossary=bool(pdf_glossary),
                 has_bibliography=bool(pdf_bibliography.get("has_any")),
+                session=pdf_session,
             )
 
     return card_for(study)
@@ -2351,6 +2158,7 @@ def render_catalog_page(
     title: str,
     description: str,
     output_path: Path,
+    asset_versions: dict[str, str] | None = None,
 ) -> None:
     catalog = normalize_generated_text(
         templates.get_template("catalog.html.j2").render(
@@ -2361,13 +2169,18 @@ def render_catalog_page(
             asset_prefix="../",
             root_prefix="../",
             study_prefix="../",
+            asset_versions=asset_versions or {},
         )
     )
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(catalog, encoding="utf-8")
 
 
-def render_catalog_pages(cards: list[dict[str, Any]], templates: Environment) -> None:
+def render_catalog_pages(
+    cards: list[dict[str, Any]],
+    templates: Environment,
+    asset_versions: dict[str, str] | None = None,
+) -> None:
     CATEGORY_OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
     for category in category_cards(cards):
         category_studies = [
@@ -2380,6 +2193,7 @@ def render_catalog_pages(cards: list[dict[str, Any]], templates: Environment) ->
                 title=category["title"],
                 description=category["description"],
                 output_path=CATEGORY_OUTPUT_ROOT / f"{slug}.html",
+                asset_versions=asset_versions,
             )
     render_catalog_page(
         cards,
@@ -2387,6 +2201,7 @@ def render_catalog_pages(cards: list[dict[str, Any]], templates: Environment) ->
         title="Todas as leituras",
         description="Veja todos os estudos, devocionais, leituras temáticas e pregações em um só lugar.",
         output_path=CATEGORY_OUTPUT_ROOT / "todas.html",
+        asset_versions=asset_versions,
     )
 
 
@@ -2394,6 +2209,7 @@ def render_index(
     cards: list[dict[str, Any]],
     templates: Environment,
     pdf_versions: dict[str, str] | None = None,
+    asset_versions: dict[str, str] | None = None,
 ) -> None:
     catalog = sort_cards(deduplicate_sermon_cards(cards))
     index = normalize_generated_text(
@@ -2401,6 +2217,7 @@ def render_index(
             categories=category_cards(catalog),
             total_count=len(catalog),
             asset_prefix="./",
+            asset_versions=asset_versions or {},
         )
     )
     (DIST_ROOT / "index.html").write_text(index, encoding="utf-8")
@@ -2411,7 +2228,7 @@ def render_index(
         json.dumps(manifest_payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    render_catalog_pages(catalog, templates)
+    render_catalog_pages(catalog, templates, asset_versions=asset_versions)
 
 
 def select_study(studies: list[Study], selector: str | None) -> Study | None:
@@ -2437,52 +2254,60 @@ def build(
 
     selected = select_study(studies, selector)
     templates = environment()
+    asset_versions = compute_asset_versions()
     cached_pdfs = {} if (skip_pdf or force_pdf) else load_cached_pdfs()
 
-    if selected is None:
-        clean_generated_outputs()
-        cards = [
+    with PdfBrowserSession() as pdf_session:
+        if selected is None:
+            clean_generated_outputs()
+            cards = [
+                render_study(
+                    study,
+                    templates,
+                    skip_pdf,
+                    cached_pdfs=cached_pdfs,
+                    force_pdf=force_pdf,
+                    pdf_session=pdf_session,
+                    asset_versions=asset_versions,
+                )
+                for study in studies
+            ]
+            pdf_versions = {
+                study.study_id: study.pdf_version for study in studies if study.pdf_version
+            }
+        else:
+            DIST_ROOT.mkdir(parents=True, exist_ok=True)
+            (DIST_ROOT / "assets").mkdir(parents=True, exist_ok=True)
+            for asset in ASSET_ROOT.iterdir():
+                target = DIST_ROOT / "assets" / asset.name
+                if asset.is_dir():
+                    shutil.copytree(asset, target, dirs_exist_ok=True)
+                else:
+                    shutil.copy2(asset, target)
+            if selected.output_dir.exists():
+                remove_generated_tree(selected.output_dir)
             render_study(
-                study,
+                selected,
                 templates,
                 skip_pdf,
                 cached_pdfs=cached_pdfs,
                 force_pdf=force_pdf,
+                pdf_session=pdf_session,
+                asset_versions=asset_versions,
             )
-            for study in studies
-        ]
-        pdf_versions = {study.study_id: study.pdf_version for study in studies if study.pdf_version}
-    else:
-        DIST_ROOT.mkdir(parents=True, exist_ok=True)
-        (DIST_ROOT / "assets").mkdir(parents=True, exist_ok=True)
-        for asset in ASSET_ROOT.iterdir():
-            target = DIST_ROOT / "assets" / asset.name
-            if asset.is_dir():
-                shutil.copytree(asset, target, dirs_exist_ok=True)
-            else:
-                shutil.copy2(asset, target)
-        if selected.output_dir.exists():
-            remove_generated_tree(selected.output_dir)
-        render_study(
-            selected,
-            templates,
-            skip_pdf,
-            cached_pdfs=cached_pdfs,
-            force_pdf=force_pdf,
-        )
-        pdf_versions = {
-            study_id: version
-            for study_id, (version, _data) in cached_pdfs.items()
-            if (STUDY_OUTPUT_ROOT / study_id).exists()
-        }
-        if selected.pdf_version:
-            pdf_versions[selected.study_id] = selected.pdf_version
-        for study in studies:
-            if not study.pdf_version and study.study_id in pdf_versions:
-                study.pdf_version = pdf_versions[study.study_id]
-        cards = [card_for(study) for study in studies if study.output_dir.exists()]
+            pdf_versions = {
+                study_id: version
+                for study_id, (version, _data) in cached_pdfs.items()
+                if (STUDY_OUTPUT_ROOT / study_id).exists()
+            }
+            if selected.pdf_version:
+                pdf_versions[selected.study_id] = selected.pdf_version
+            for study in studies:
+                if not study.pdf_version and study.study_id in pdf_versions:
+                    study.pdf_version = pdf_versions[study.study_id]
+            cards = [card_for(study) for study in studies if study.output_dir.exists()]
 
-    render_index(cards, templates, pdf_versions=pdf_versions)
+    render_index(cards, templates, pdf_versions=pdf_versions, asset_versions=asset_versions)
     return cards
 
 
