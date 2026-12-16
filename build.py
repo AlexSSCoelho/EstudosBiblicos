@@ -8,6 +8,7 @@ dist/ is a reproducible artifact.
 from __future__ import annotations
 
 import argparse
+import hashlib
 from html import escape, unescape
 from html.parser import HTMLParser
 import json
@@ -168,6 +169,7 @@ class Study:
     revisions: list[dict[str, Any]] = field(default_factory=list)
     origin_study: dict[str, Any] | None = None
     related_sermons: list[dict[str, Any]] = field(default_factory=list)
+    pdf_version: str = ""
 
     @property
     def source_dir(self) -> Path:
@@ -2030,6 +2032,7 @@ def card_for(study: Study) -> dict[str, Any]:
         ],
         "html": f"estudos/{study.study_id}/",
         "pdf": f"estudos/{study.study_id}/{study.study_id}.pdf",
+        "pdf_version": study.pdf_version,
         "fonte": relative_repo_posix(study.source_path),
         "origin_study": (
             {
@@ -2108,7 +2111,96 @@ def sermon_editor_payload(study: Study, revisions: list[dict[str, Any]]) -> dict
     }
 
 
-def render_study(study: Study, templates: Environment, skip_pdf: bool) -> dict[str, Any]:
+PDF_RENDER_SCHEMA_VERSION = "2"
+PDF_IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
+
+
+def compute_pdf_version(
+    study: Study,
+    template_name: str,
+    linked_body_html: str,
+    pdf_glossary: list[dict[str, Any]],
+    pdf_bibliography: dict[str, Any],
+    hero_img: dict[str, Any] | None,
+    credits_ctx: dict[str, Any],
+) -> str:
+    """Compute a deterministic hash covering everything that affects the rendered PDF."""
+    hasher = hashlib.sha256()
+    hasher.update(PDF_RENDER_SCHEMA_VERSION.encode("utf-8"))
+    hasher.update(b"\0")
+    hasher.update(template_name.encode("utf-8"))
+    hasher.update(b"\0")
+    hasher.update(
+        json.dumps(
+            {
+                "metadata": study.metadata,
+                "glossary": pdf_glossary,
+                "bibliography": pdf_bibliography,
+                "hero_image": hero_img,
+                "credits": credits_ctx,
+            },
+            ensure_ascii=False,
+            sort_keys=True,
+        ).encode("utf-8")
+    )
+    hasher.update(b"\0")
+    hasher.update(linked_body_html.encode("utf-8"))
+
+    for dep_path in (
+        ASSET_ROOT / "study.css",
+        TEMPLATE_ROOT / "base.html.j2",
+        TEMPLATE_ROOT / template_name,
+        TEMPLATE_ROOT / "components" / "pdf-toc.html.j2",
+        TEMPLATE_ROOT / "components" / "pdf-appendices.html.j2",
+    ):
+        if dep_path.is_file():
+            hasher.update(b"\0")
+            hasher.update(dep_path.read_bytes())
+
+    for asset_path in sorted(study.source_dir.rglob("*")):
+        if asset_path.is_file() and asset_path.suffix.casefold() in PDF_IMAGE_EXTENSIONS:
+            hasher.update(b"\0")
+            hasher.update(asset_path.relative_to(study.source_dir).as_posix().encode("utf-8"))
+            hasher.update(asset_path.read_bytes())
+
+    return hasher.hexdigest()[:10]
+
+
+def load_cached_pdfs() -> dict[str, tuple[str, bytes]]:
+    """Snapshot valid generated PDFs keyed by study_id so unchanged studies skip Chromium."""
+    manifest_path = DIST_ROOT / "manifest.json"
+    if not manifest_path.is_file():
+        return {}
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    versions = manifest.get("pdf_versions")
+    if not isinstance(versions, dict):
+        return {}
+    cached: dict[str, tuple[str, bytes]] = {}
+    for study_id, version in versions.items():
+        if not isinstance(study_id, str) or not isinstance(version, str) or not version:
+            continue
+        pdf_path = STUDY_OUTPUT_ROOT / study_id / f"{study_id}.pdf"
+        if not pdf_path.is_file():
+            continue
+        try:
+            data = pdf_path.read_bytes()
+        except OSError:
+            continue
+        if len(data) >= 100 and data[:5] == b"%PDF-":
+            cached[study_id] = (version, data)
+    return cached
+
+
+def render_study(
+    study: Study,
+    templates: Environment,
+    skip_pdf: bool,
+    cached_pdfs: dict[str, tuple[str, bytes]] | None = None,
+    force_pdf: bool = False,
+) -> dict[str, Any]:
     study.output_dir.mkdir(parents=True, exist_ok=True)
     copy_study_assets(study)
 
@@ -2138,6 +2230,19 @@ def render_study(study: Study, templates: Environment, skip_pdf: bool) -> dict[s
 
     linked_body_html, pdf_glossary = extract_glossary_and_link_terms(study.body_html)
     pdf_bibliography = build_pdf_bibliography(study.metadata, linked_body_html)
+    template_name = TEMPLATE_BY_TYPE[study_type]
+    hero_img = hero_image(study)
+    credits_ctx = credits_context(study.metadata)
+    pdf_version = compute_pdf_version(
+        study=study,
+        template_name=template_name,
+        linked_body_html=linked_body_html,
+        pdf_glossary=pdf_glossary,
+        pdf_bibliography=pdf_bibliography,
+        hero_img=hero_img,
+        credits_ctx=credits_ctx,
+    )
+    study.pdf_version = pdf_version
 
     context = {
         "metadata": study.metadata,
@@ -2145,8 +2250,9 @@ def render_study(study: Study, templates: Environment, skip_pdf: bool) -> dict[s
         "toc": entries,
         "pdf_glossary": pdf_glossary,
         "pdf_bibliography": pdf_bibliography,
-        "hero_image": hero_image(study),
-        "credits": credits_context(study.metadata),
+        "pdf_version": pdf_version,
+        "hero_image": hero_img,
+        "credits": credits_ctx,
         "asset_prefix": "../../",
         "section_nav": section_nav,
         "source_path": study.source_path.as_posix(),
@@ -2158,7 +2264,6 @@ def render_study(study: Study, templates: Environment, skip_pdf: bool) -> dict[s
         "related_sermons": study.related_sermons,
     }
 
-    template_name = TEMPLATE_BY_TYPE[study_type]
     html_content = normalize_generated_text(
         templates.get_template(template_name).render(**context)
     )
@@ -2170,13 +2275,17 @@ def render_study(study: Study, templates: Environment, skip_pdf: bool) -> dict[s
 
     pdf_path = study.output_dir / f"{study.study_id}.pdf"
     if not skip_pdf:
-        render_pdf(
-            html_path,
-            pdf_path,
-            toc_entries=entries,
-            has_glossary=bool(pdf_glossary),
-            has_bibliography=bool(pdf_bibliography.get("has_any")),
-        )
+        cached = None if force_pdf or not cached_pdfs else cached_pdfs.get(study.study_id)
+        if cached is not None and cached[0] == pdf_version:
+            pdf_path.write_bytes(cached[1])
+        else:
+            render_pdf(
+                html_path,
+                pdf_path,
+                toc_entries=entries,
+                has_glossary=bool(pdf_glossary),
+                has_bibliography=bool(pdf_bibliography.get("has_any")),
+            )
 
     return card_for(study)
 
@@ -2281,7 +2390,11 @@ def render_catalog_pages(cards: list[dict[str, Any]], templates: Environment) ->
     )
 
 
-def render_index(cards: list[dict[str, Any]], templates: Environment) -> None:
+def render_index(
+    cards: list[dict[str, Any]],
+    templates: Environment,
+    pdf_versions: dict[str, str] | None = None,
+) -> None:
     catalog = sort_cards(deduplicate_sermon_cards(cards))
     index = normalize_generated_text(
         templates.get_template("index.html.j2").render(
@@ -2291,8 +2404,11 @@ def render_index(cards: list[dict[str, Any]], templates: Environment) -> None:
         )
     )
     (DIST_ROOT / "index.html").write_text(index, encoding="utf-8")
+    manifest_payload: dict[str, Any] = {"version": 1, "studies": catalog}
+    if pdf_versions is not None:
+        manifest_payload["pdf_versions"] = dict(sorted(pdf_versions.items()))
     (DIST_ROOT / "manifest.json").write_text(
-        json.dumps({"version": 1, "studies": catalog}, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(manifest_payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     render_catalog_pages(catalog, templates)
@@ -2310,17 +2426,32 @@ def select_study(studies: list[Study], selector: str | None) -> Study | None:
     raise BuildError(f"estudo não encontrado: {selector}")
 
 
-def build(selector: str | None = None, skip_pdf: bool = False) -> list[dict[str, Any]]:
+def build(
+    selector: str | None = None,
+    skip_pdf: bool = False,
+    force_pdf: bool = False,
+) -> list[dict[str, Any]]:
     studies = find_studies()
     if not studies:
         raise BuildError("nenhuma fonte Pregações/**/estudo.md foi encontrada.")
 
     selected = select_study(studies, selector)
     templates = environment()
+    cached_pdfs = {} if (skip_pdf or force_pdf) else load_cached_pdfs()
 
     if selected is None:
         clean_generated_outputs()
-        cards = [render_study(study, templates, skip_pdf) for study in studies]
+        cards = [
+            render_study(
+                study,
+                templates,
+                skip_pdf,
+                cached_pdfs=cached_pdfs,
+                force_pdf=force_pdf,
+            )
+            for study in studies
+        ]
+        pdf_versions = {study.study_id: study.pdf_version for study in studies if study.pdf_version}
     else:
         DIST_ROOT.mkdir(parents=True, exist_ok=True)
         (DIST_ROOT / "assets").mkdir(parents=True, exist_ok=True)
@@ -2332,10 +2463,26 @@ def build(selector: str | None = None, skip_pdf: bool = False) -> list[dict[str,
                 shutil.copy2(asset, target)
         if selected.output_dir.exists():
             remove_generated_tree(selected.output_dir)
-        render_study(selected, templates, skip_pdf)
+        render_study(
+            selected,
+            templates,
+            skip_pdf,
+            cached_pdfs=cached_pdfs,
+            force_pdf=force_pdf,
+        )
+        pdf_versions = {
+            study_id: version
+            for study_id, (version, _data) in cached_pdfs.items()
+            if (STUDY_OUTPUT_ROOT / study_id).exists()
+        }
+        if selected.pdf_version:
+            pdf_versions[selected.study_id] = selected.pdf_version
+        for study in studies:
+            if not study.pdf_version and study.study_id in pdf_versions:
+                study.pdf_version = pdf_versions[study.study_id]
         cards = [card_for(study) for study in studies if study.output_dir.exists()]
 
-    render_index(cards, templates)
+    render_index(cards, templates, pdf_versions=pdf_versions)
     return cards
 
 
@@ -2347,10 +2494,15 @@ def cli() -> int:
         action="store_true",
         help="gera HTML e índice sem executar o gerador de PDF",
     )
+    parser.add_argument(
+        "--force-pdf",
+        action="store_true",
+        help="força a regeneração de todos os PDFs ignorando o cache incremental",
+    )
     args = parser.parse_args()
 
     try:
-        cards = build(args.study, skip_pdf=args.skip_pdf)
+        cards = build(args.study, skip_pdf=args.skip_pdf, force_pdf=args.force_pdf)
     except BuildError as exc:
         print(f"ERRO DE BUILD: {exc}", file=sys.stderr)
         return 1

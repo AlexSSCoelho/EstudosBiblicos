@@ -4397,15 +4397,6 @@ html[data-theme="dark"] .sermon-modal-backdrop {
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  .sermon-document .pdf-toc {
-    margin: 10pt 0 16pt;
-    padding: 11pt 15pt 13pt;
-    border-top-color: #7a4a2e !important;
-    break-before: auto;
-    page-break-before: auto;
-    break-after: auto;
-    page-break-after: auto;
-  }
   .pdf-toc-title-anchor {
     color: inherit !important;
     text-decoration: none !important;

@@ -24,7 +24,7 @@
         <a class="card-sermon-link" href="{{ study_prefix }}{{ sermon.html }}" title="Abrir pregação baseada neste estudo: {{ sermon.titulo }} ({{ sermon.revisao }})">Pregação{% if card.related_sermons|length > 1 %}: {{ sermon.titulo }}{% endif %} <span aria-hidden="true">→</span></a>
         {% endfor %}
       {% endif %}
-      {% if card.pdf %}<a href="{{ study_prefix }}{{ card.pdf }}" target="_blank" rel="noopener noreferrer">Abrir PDF</a>{% endif %}
+      {% if card.pdf %}<a href="{{ study_prefix }}{{ card.pdf }}{% if card.get('pdf_version') %}?v={{ card.pdf_version }}{% endif %}" target="_blank" rel="noopener noreferrer">Abrir PDF</a>{% endif %}
     </div>
   </div>
 </article>
