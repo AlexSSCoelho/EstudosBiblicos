@@ -1499,24 +1499,92 @@ EXTERNAL_LINK_RE = re.compile(
 )
 URL_IN_TEXT_RE = re.compile(r"https?://[^\s<>)\"']+", re.IGNORECASE)
 
-KNOWN_REFERENCE_URLS: list[tuple[tuple[str, ...], str]] = [
-    (("almeida corrigida", "(acf)", " acf"), "https://www.bibliaonline.com.br/acf"),
-    (("nova versão internacional", "(nvi)", " nvi"), "https://www.bibliaonline.com.br/nvi"),
-    (("almeida revista e atualizada", "(ara)"), "https://www.bibliaonline.com.br/ara"),
-    (("na28", "nestle-aland", "novum testamentum graece"), "https://www.academic-bible.com/en/online-bibles/novum-testamentum-graece-na-28/read-the-bible-text/"),
-    (("textus receptus", "stephanus", "scrivener"), "https://www.blueletterbible.org/"),
-    (("biblia hebraica stuttgartensia", "(bhs)", "westminster leningrad", "(wlc)"), "https://www.academic-bible.com/en/online-bibles/biblia-hebraica-stuttgartensia-bhs/read-the-bible-text/"),
-    (("septuaginta", "(lxx)", "4 reinos", "teodocião"), "https://www.academic-bible.com/en/online-bibles/septuaginta-lxx/read-the-bible-text/"),
-    (("bdag", "bauer, danker"), "https://press.uchicago.edu/ucp/books/book/chicago/G/bo3637300.html"),
-    (("louw-nida", "semantic domains"), "https://www.unitedbiblesocieties.org/"),
-    (("logeion", "liddell-scott", "lsj"), "https://logeion.uchicago.edu/"),
-    (("halot", "koehler, baumgartner"), "https://referenceworks.brill.com/display/db/halo"),
-    (("dictionary of classical hebrew", "dch"), "https://www.sheffieldphoenix.com/book/the-dictionary-of-classical-hebrew/"),
-    (("brown-driver-briggs", "bdb"), "https://www.blueletterbible.org/"),
-    (("comprehensive aramaic lexicon", "(cal)"), "https://cal.huc.edu/"),
-    (("gesenius", "gkc"), "https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar"),
-    (("joüon-muraoka", "jouon-muraoka"), "https://www.biblico.it/"),
-    (("thayer",), "https://www.blueletterbible.org/"),
+KNOWN_ABNT_REFERENCES: list[tuple[tuple[str, ...], str, str]] = [
+    (
+        ("almeida corrigida", "(acf)", " acf"),
+        "BÍBLIA. Português. <strong>Bíblia Sagrada</strong>: Almeida Corrigida Fiel (ACF). São Paulo: Sociedade Bíblica Trinitariana do Brasil, 2011.",
+        "https://www.bibliaonline.com.br/acf",
+    ),
+    (
+        ("nova versão internacional", "(nvi)", " nvi"),
+        "BÍBLIA. Português. <strong>Bíblia Sagrada</strong>: Nova Versão Internacional (NVI). São Paulo: Editora Vida, 2001.",
+        "https://www.bibliaonline.com.br/nvi",
+    ),
+    (
+        ("almeida revista e atualizada", "(ara)"),
+        "BÍBLIA. Português. <strong>Bíblia Sagrada</strong>: Almeida Revista e Atualizada (ARA). 2. ed. Barueri: Sociedade Bíblica do Brasil, 1993.",
+        "https://www.bibliaonline.com.br/ara",
+    ),
+    (
+        ("na28", "nestle-aland", "novum testamentum graece"),
+        "ALAND, Barbara et al. (ed.). <strong>Novum Testamentum Graece</strong> (NA28). 28. ed. rev. Stuttgart: Deutsche Bibelgesellschaft, 2012.",
+        "https://www.academic-bible.com/en/online-bibles/novum-testamentum-graece-na-28/read-the-bible-text/",
+    ),
+    (
+        ("textus receptus", "stephanus", "scrivener"),
+        "SCRIVENER, Frederick Henry Ambrose (ed.). <strong>The New Testament in the Original Greek</strong>: Textus Receptus (Stephanus 1550 / Scrivener 1894). Cambridge: Cambridge University Press, 1894.",
+        "https://www.blueletterbible.org/",
+    ),
+    (
+        ("biblia hebraica stuttgartensia", "(bhs)", "westminster leningrad", "(wlc)"),
+        "ELLIGER, Karl; RUDOLPH, Wilhelm (ed.). <strong>Biblia Hebraica Stuttgartensia</strong> (BHS) / Westminster Leningrad Codex (WLC). 5. ed. rev. Stuttgart: Deutsche Bibelgesellschaft, 1997.",
+        "https://www.academic-bible.com/en/online-bibles/biblia-hebraica-stuttgartensia-bhs/read-the-bible-text/",
+    ),
+    (
+        ("septuaginta", "(lxx)", "4 reinos", "teodocião"),
+        "RAHLFS, Alfred; HANHART, Robert (ed.). <strong>Septuaginta</strong>: id est Vetus Testamentum graece iuxta LXX interpretes. Ed. rev. Stuttgart: Deutsche Bibelgesellschaft, 2006.",
+        "https://www.academic-bible.com/en/online-bibles/septuaginta-lxx/read-the-bible-text/",
+    ),
+    (
+        ("bdag", "bauer, danker"),
+        "DANKER, Frederick William (ed.). <strong>A Greek-English Lexicon of the New Testament and Other Early Christian Literature</strong> (BDAG). 3. ed. rev. com base em Walter Bauer. Chicago: University of Chicago Press, 2000.",
+        "https://press.uchicago.edu/ucp/books/book/chicago/G/bo3637300.html",
+    ),
+    (
+        ("louw-nida", "semantic domains"),
+        "LOUW, Johannes P.; NIDA, Eugene A. <strong>Greek-English Lexicon of the New Testament</strong>: Based on Semantic Domains. 2. ed. New York: United Bible Societies, 1989.",
+        "https://www.unitedbiblesocieties.org/",
+    ),
+    (
+        ("logeion", "liddell-scott", "lsj"),
+        "LIDDELL, Henry George; SCOTT, Robert; JONES, Henry Stuart. <strong>A Greek-English Lexicon</strong> (LSJ). 9. ed. Oxford: Clarendon Press, 1940. Versão digital via Logeion, University of Chicago.",
+        "https://logeion.uchicago.edu/",
+    ),
+    (
+        ("halot", "koehler, baumgartner"),
+        "KOEHLER, Ludwig; BAUMGARTNER, Walter; STAMM, Johann Jakob. <strong>The Hebrew and Aramaic Lexicon of the Old Testament</strong> (HALOT). Leiden: Brill, 1994–2000.",
+        "https://referenceworks.brill.com/display/db/halo",
+    ),
+    (
+        ("dictionary of classical hebrew", "dch"),
+        "CLINES, David J. A. (ed.). <strong>The Dictionary of Classical Hebrew</strong> (DCH). Sheffield: Sheffield Academic Press / Sheffield Phoenix Press, 1993–2011.",
+        "https://www.sheffieldphoenix.com/book/the-dictionary-of-classical-hebrew/",
+    ),
+    (
+        ("brown-driver-briggs", "bdb"),
+        "BROWN, Francis; DRIVER, Samuel Rolles; BRIGGS, Charles Augustus. <strong>A Hebrew and English Lexicon of the Old Testament</strong> (BDB). Oxford: Clarendon Press, 1906.",
+        "https://www.blueletterbible.org/",
+    ),
+    (
+        ("comprehensive aramaic lexicon", "(cal)"),
+        "HEBREW UNION COLLEGE. <strong>The Comprehensive Aramaic Lexicon</strong> (CAL). Cincinnati: HUC-JIR.",
+        "https://cal.huc.edu/",
+    ),
+    (
+        ("gesenius", "gkc"),
+        "GESENIUS, Wilhelm; KAUTZSCH, Emil; COWLEY, Arthur Ernest. <strong>Gesenius' Hebrew Grammar</strong> (GKC). 2. ed. inglesa. Oxford: Clarendon Press, 1910.",
+        "https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar",
+    ),
+    (
+        ("joüon-muraoka", "jouon-muraoka"),
+        "JOÜON, Paul; MURAOKA, Takamitsu. <strong>A Grammar of Biblical Hebrew</strong>. 2. ed. rev. Roma: Pontificio Istituto Biblico, 2006.",
+        "https://www.biblico.it/",
+    ),
+    (
+        ("thayer",),
+        "THAYER, Joseph Henry. <strong>A Greek-English Lexicon of the New Testament</strong>. New York: American Book Company, 1889.",
+        "https://www.blueletterbible.org/",
+    ),
 ]
 
 
@@ -1586,15 +1654,64 @@ def extract_glossary_and_link_terms(body_html: str) -> tuple[str, list[dict[str,
     return linked_html, glossary
 
 
-def resolve_reference_url(label: str) -> str:
-    embedded = URL_IN_TEXT_RE.search(label)
-    if embedded:
-        return embedded.group(0).rstrip(".,;)")
-    normalized = f" {label.lower()} "
-    for patterns, url in KNOWN_REFERENCE_URLS:
+def format_abnt_entries(raw_label: str) -> list[dict[str, str]]:
+    """Convert a front-matter source string into one or more ABNT NBR 6023 entries."""
+    cleaned = str(raw_label).strip()
+    if not cleaned:
+        return []
+    normalized = f" {cleaned.lower()} "
+    matched: list[dict[str, str]] = []
+    for patterns, citation_html, url in KNOWN_ABNT_REFERENCES:
         if any(pat in normalized for pat in patterns):
-            return url
-    return ""
+            matched.append({"citation_html": citation_html, "url": url})
+    if matched:
+        return matched
+
+    embedded = URL_IN_TEXT_RE.search(cleaned)
+    url = embedded.group(0).rstrip(".,;)") if embedded else ""
+    text_only = URL_IN_TEXT_RE.sub("", cleaned).strip(" —–-:,.")
+    if not text_only:
+        text_only = cleaned
+    if not text_only.endswith("."):
+        text_only += "."
+    return [{"citation_html": escape(text_only), "url": url}]
+
+
+def format_abnt_image_entry(img: dict[str, Any]) -> dict[str, str] | None:
+    label = str(img.get("credito") or img.get("credit") or img.get("legenda") or img.get("src") or "").strip()
+    if not label:
+        return None
+    url = canonical_image_reference_url(str(img.get("src") or ""))
+    if not url:
+        embedded = URL_IN_TEXT_RE.search(label)
+        url = embedded.group(0).rstrip(".,;)") if embedded else ""
+    text = URL_IN_TEXT_RE.sub("", label).strip()
+    if "—" in text:
+        head, tail = [part.strip() for part in text.split("—", 1)]
+        head_abnt = head.replace(" / ", "; ").upper()
+        tail_clean = tail.rstrip(".")
+        citation_html = f"{escape(head_abnt)}. <strong>{escape(tail_clean)}</strong>."
+    else:
+        clean_t = text.rstrip(".")
+        citation_html = f"{escape(clean_t)}."
+    return {"citation_html": citation_html, "url": url}
+
+
+def abnt_sort_key(entry: dict[str, str]) -> str:
+    plain = strip_html_tags(entry.get("citation_html", ""))
+    return unicodedata.normalize("NFKD", plain).encode("ascii", "ignore").decode("ascii").lower()
+
+
+def deduplicate_and_sort_abnt(entries: list[dict[str, str]]) -> list[dict[str, str]]:
+    seen: set[str] = set()
+    unique: list[dict[str, str]] = []
+    for entry in entries:
+        key = strip_html_tags(entry["citation_html"]).lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(entry)
+    return sorted(unique, key=abnt_sort_key)
 
 
 def canonical_image_reference_url(src: str) -> str:
@@ -1607,37 +1724,36 @@ def canonical_image_reference_url(src: str) -> str:
 
 
 def build_pdf_bibliography(metadata: dict[str, Any], body_html: str) -> dict[str, Any]:
-    textual = [
-        {"label": str(item).strip(), "url": resolve_reference_url(str(item))}
-        for item in metadata.get("fontes_textuais", [])
-        if str(item).strip()
-    ]
-    lexicons = [
-        {"label": str(item).strip(), "url": resolve_reference_url(str(item))}
-        for item in metadata.get("lexicos", [])
-        if str(item).strip()
-    ]
+    textual_raw: list[dict[str, str]] = []
+    for item in metadata.get("fontes_textuais", []):
+        textual_raw.extend(format_abnt_entries(str(item)))
+    textual = deduplicate_and_sort_abnt(textual_raw)
 
-    cited_links: list[dict[str, str]] = []
-    seen_urls: set[str] = set()
+    lexicons_raw: list[dict[str, str]] = []
+    for item in metadata.get("lexicos", []):
+        lexicons_raw.extend(format_abnt_entries(str(item)))
+    lexicons = deduplicate_and_sort_abnt(lexicons_raw)
+
+    known_urls = {entry["url"] for entry in textual + lexicons if entry.get("url")}
+    cited_links_raw: list[dict[str, str]] = []
     for match in EXTERNAL_LINK_RE.finditer(body_html):
         url = unescape(match.group(1)).strip()
         label = strip_html_tags(match.group(2)) or url
-        if url in seen_urls:
+        if url in known_urls:
             continue
-        seen_urls.add(url)
-        cited_links.append({"label": label, "url": url})
+        known_urls.add(url)
+        clean_label = label.rstrip(".")
+        cited_links_raw.append(
+            {"citation_html": f"<strong>{escape(clean_label)}</strong>.", "url": url}
+        )
+    cited_links = deduplicate_and_sort_abnt(cited_links_raw)
 
-    images: list[dict[str, str]] = []
+    images_raw: list[dict[str, str]] = []
     for raw_img in metadata.get("imagens", []):
-        img = image_dict(raw_img)
-        label = str(img.get("credito") or img.get("credit") or img.get("legenda") or img.get("src") or "").strip()
-        if not label:
-            continue
-        url = canonical_image_reference_url(str(img.get("src") or ""))
-        if not url:
-            url = resolve_reference_url(label)
-        images.append({"label": label, "url": url})
+        entry = format_abnt_image_entry(image_dict(raw_img))
+        if entry is not None:
+            images_raw.append(entry)
+    images = deduplicate_and_sort_abnt(images_raw)
 
     has_any = bool(textual or lexicons or cited_links or images)
     return {
