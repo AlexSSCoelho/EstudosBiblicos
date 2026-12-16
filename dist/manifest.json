@@ -2,6 +2,39 @@
   "version": 1,
   "studies": [
     {
+      "id": "pregacao-daniel-3-16-18",
+      "tipo": "pregacao",
+      "titulo": "Daniel 3:16-18",
+      "tema": "Fidelidade incondicional a Deus",
+      "passagem": "Daniel 3:16-18",
+      "traducao": "",
+      "traducao_inferida": false,
+      "data": "2026-12-16",
+      "data_formatada": "16/12/2026",
+      "igreja": "",
+      "resumo": "Esboço de pregação sobre Daniel 3:16-18 a partir da fidelidade incondicional de Hananias, Misael e Azarias diante da estátua de Nabucodonosor e da fornalha ardente, com aplicações práticas sobre idolatria contemporânea e temor ao Senhor.",
+      "status": "rascunho",
+      "tags": [],
+      "homiletica": false,
+      "revisao": "R1",
+      "revisao_numero": 1,
+      "sermao_id": "pregacao-daniel-3-16-18",
+      "revisoes_total": 1,
+      "revisoes": [
+        {
+          "id": "pregacao-daniel-3-16-18",
+          "revisao": "R1",
+          "data_formatada": "16/12/2026",
+          "igreja": "",
+          "html": "estudos/pregacao-daniel-3-16-18/",
+          "pdf": "estudos/pregacao-daniel-3-16-18/pregacao-daniel-3-16-18.pdf"
+        }
+      ],
+      "html": "estudos/pregacao-daniel-3-16-18/",
+      "pdf": "estudos/pregacao-daniel-3-16-18/pregacao-daniel-3-16-18.pdf",
+      "fonte": "Pregações/2026-12-16 - Daniel 3.16-18 - Pregação/estudo.md"
+    },
+    {
       "id": "2-reis-5-14",
       "tipo": "estudo_exegetico",
       "titulo": "2 Reis 5.14: a descida ao Jordão, a palavra do profeta e a restauração completa de Naamã",
