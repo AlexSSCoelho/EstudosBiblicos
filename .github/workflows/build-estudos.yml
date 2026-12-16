@@ -100,10 +100,16 @@ jobs:
       - name: Validar frontend responsivo e interações
         shell: bash
         run: |
-          if [ "${{ github.event_name }}" = "push" ] && git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
-            mapfile -t changed_files < <(git diff --name-only HEAD~1 HEAD)
-            if [ "${#changed_files[@]}" -gt 0 ]; then
-              python tests/frontend_qa.py --changed-files "${changed_files[@]}"
+          BEFORE="${{ github.event.before }}"
+          ZERO_SHA="0000000000000000000000000000000000000000"
+          if [ "${{ github.event_name }}" = "push" ] && [ -n "$BEFORE" ] && [ "$BEFORE" != "$ZERO_SHA" ]; then
+            if git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+              mapfile -t changed_files < <(git diff --name-only "$BEFORE" "${{ github.sha }}")
+              if [ "${#changed_files[@]}" -gt 0 ]; then
+                python tests/frontend_qa.py --changed-files "${changed_files[@]}"
+              else
+                python tests/frontend_qa.py
+              fi
             else
               python tests/frontend_qa.py
             fi
