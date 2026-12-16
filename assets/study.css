@@ -3846,7 +3846,8 @@ html[data-theme="dark"] .sermon-modal-backdrop {
   .study-card:active, .category-card:active, .toc a:active { transform: none; }
 }
 
-.print-only {
+.print-only,
+.pdf-glossary-ref {
   display: none;
 }
 .lex-term-link {
@@ -3903,6 +3904,18 @@ html[data-theme="dark"] .sermon-modal-backdrop {
     color: #20372a !important;
     text-decoration: underline dotted #7a8d82 !important;
     text-underline-offset: 2pt;
+  }
+  .pdf-glossary-ref {
+    display: inline !important;
+    font-family: var(--font-sans);
+    font-size: 6.4pt;
+    font-weight: 700;
+    font-style: normal;
+    color: #8c3b20 !important;
+    margin-left: 1.2pt;
+    vertical-align: super;
+    line-height: 0;
+    text-decoration: none !important;
   }
   /* Ocultar carimbos temporais de data/hora no topo e no rodapé */
   .hero-meta-date, .footer-meta-date {
@@ -4424,10 +4437,10 @@ html[data-theme="dark"] .sermon-modal-backdrop {
   }
   .pdf-glossary-entry {
     display: grid;
-    grid-template-columns: 140pt 1fr;
+    grid-template-columns: 155pt 1fr;
     gap: 10pt;
-    align-items: baseline;
-    padding: 5pt 0;
+    align-items: start;
+    padding: 5.5pt 0;
     border-bottom: 0.5pt solid #deddd4;
     break-inside: avoid;
     page-break-inside: avoid;
@@ -4437,11 +4450,40 @@ html[data-theme="dark"] .sermon-modal-backdrop {
   }
   .pdf-glossary-term {
     margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 5pt;
+    overflow-wrap: anywhere;
+  }
+  .pdf-glossary-num {
+    flex-shrink: 0;
+    min-width: 16pt;
+    font-family: var(--font-sans);
+    font-size: 7.8pt;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #8c3b20 !important;
+  }
+  .pdf-glossary-term-stack {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .pdf-glossary-orig {
     font-family: var(--font-serif);
     font-size: 9.2pt;
     font-weight: 700;
+    line-height: 1.25;
     color: #20372a !important;
-    overflow-wrap: anywhere;
+  }
+  .pdf-glossary-translit {
+    font-family: var(--font-serif);
+    font-size: 8pt;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.25;
+    color: #47544d !important;
+    margin-top: 1pt;
   }
   .pdf-glossary-def {
     margin: 0;

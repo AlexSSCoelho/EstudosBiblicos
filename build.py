@@ -1399,7 +1399,7 @@ def inject_pdf_outlines(
         target = lookup_dest("apendice-glossario") or lookup_dest("apendice-glossario-heading")
         if target is not None:
             writer.add_outline_item(
-                title="Apêndice — Glossário Lexical",
+                title="Glossário Lexical",
                 page_number=target[0],
                 fit=target[1],
             )
@@ -1524,10 +1524,17 @@ def strip_html_tags(value: str) -> str:
     return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", value))).strip()
 
 
-def extract_glossary_and_link_terms(body_html: str) -> tuple[str, list[dict[str, str]]]:
-    """Extract unique .lex-term entries for the PDF glossary and link each inline occurrence."""
-    glossary: list[dict[str, str]] = []
-    index_by_key: dict[tuple[str, str], str] = {}
+NON_LATIN_SCRIPT_RE = re.compile(r"[\u0590-\u05FF\u0370-\u03FF\u1F00-\u1FFF]")
+FOLLOWING_TRANSLIT_RE = re.compile(
+    r"^\s*(?:,\s*|\(\s*|—\s*|–\s*|-\s*)<em>([^<]{1,90})</em>",
+    re.IGNORECASE,
+)
+
+
+def extract_glossary_and_link_terms(body_html: str) -> tuple[str, list[dict[str, Any]]]:
+    """Extract unique .lex-term entries (with number and transliteration) and link each inline occurrence."""
+    glossary: list[dict[str, Any]] = []
+    entry_by_key: dict[tuple[str, str], dict[str, Any]] = {}
 
     def replace_span(match: re.Match[str]) -> str:
         attrs = match.group(1)
@@ -1541,22 +1548,39 @@ def extract_glossary_and_link_terms(body_html: str) -> tuple[str, list[dict[str,
         if not term_text or not definition:
             return match.group(0)
 
+        translit = ""
+        if NON_LATIN_SCRIPT_RE.search(term_text):
+            after = body_html[match.end() : match.end() + 140]
+            t_match = FOLLOWING_TRANSLIT_RE.match(after)
+            if t_match:
+                candidate = strip_html_tags(t_match.group(1)).strip(" ,;.")
+                if candidate and not NON_LATIN_SCRIPT_RE.search(candidate):
+                    translit = candidate
+
         key = (term_text, definition)
-        entry_id = index_by_key.get(key)
-        if entry_id is None:
-            entry_id = f"glossario-termo-{len(glossary) + 1}"
-            index_by_key[key] = entry_id
-            glossary.append(
-                {
-                    "id": entry_id,
-                    "term": term_text,
-                    "definition": definition,
-                }
-            )
+        entry = entry_by_key.get(key)
+        if entry is None:
+            number = len(glossary) + 1
+            entry = {
+                "id": f"glossario-termo-{number}",
+                "number": number,
+                "term": term_text,
+                "translit": translit,
+                "definition": definition,
+            }
+            entry_by_key[key] = entry
+            glossary.append(entry)
+        elif translit and not entry.get("translit"):
+            entry["translit"] = translit
 
         if "<a " in inner.lower() or "<a>" in inner.lower():
             return match.group(0)
-        return f'<span{attrs}><a class="lex-term-link" href="#{entry_id}">{inner}</a></span>'
+        num = entry["number"]
+        entry_id = entry["id"]
+        return (
+            f'<span{attrs}><a class="lex-term-link" href="#{entry_id}">'
+            f'<bdi>{inner}</bdi><sup class="pdf-glossary-ref">{num}</sup></a></span>'
+        )
 
     linked_html = LEX_TERM_SPAN_RE.sub(replace_span, body_html)
     return linked_html, glossary
