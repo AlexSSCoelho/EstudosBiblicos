@@ -36,7 +36,7 @@
       ],
       "html": "estudos/pregacao-daniel-3-16-18/",
       "pdf": "estudos/pregacao-daniel-3-16-18/pregacao-daniel-3-16-18.pdf",
-      "pdf_version": "3766624300",
+      "pdf_version": "ddbf7b9e79",
       "estrutura": [
         "Introdução",
         "Desenvolvimento",
@@ -89,7 +89,7 @@
       "revisoes": [],
       "html": "estudos/2-reis-5-14/",
       "pdf": "estudos/2-reis-5-14/2-reis-5-14.pdf",
-      "pdf_version": "dcaed767bd",
+      "pdf_version": "4c031fcbe0",
       "estrutura": [
         "Síria e Israel no ciclo de Eliseu: cenário histórico e tensão narrativa",
         "Exegese de 2 Reis 5.14",
@@ -136,7 +136,7 @@
       "revisoes": [],
       "html": "estudos/lucas-13-6-9/",
       "pdf": "estudos/lucas-13-6-9/lucas-13-6-9.pdf",
-      "pdf_version": "763e394289",
+      "pdf_version": "b779022a9d",
       "estrutura": [
         "A subida para Jerusalém, o impacto de Lucas 13.1–5 e a vinha da Judeia",
         "Exegese de Lucas 13.6–9",
@@ -183,7 +183,7 @@
       "revisoes": [],
       "html": "estudos/mateus-24-3-14/",
       "pdf": "estudos/mateus-24-3-14/mateus-24-3-14.pdf",
-      "pdf_version": "27bb3557b6",
+      "pdf_version": "10a68788f5",
       "estrutura": [
         "Jerusalém, o complexo herodiano e o fermento apocalíptico do primeiro século",
         "A estrutura do Discurso das Oliveiras e a delimitação de Mateus 24.3–14",
@@ -231,7 +231,7 @@
       "revisoes": [],
       "html": "estudos/daniel-3-16-18/",
       "pdf": "estudos/daniel-3-16-18/daniel-3-16-18.pdf",
-      "pdf_version": "5d742cdd6a",
+      "pdf_version": "12751c241d",
       "estrutura": [
         "Babilônia, exílio e o projeto imperial de assimilação",
         "O movimento de Daniel 3.1–30: da campina de Dura à fornalha",
@@ -285,7 +285,7 @@
       "revisoes": [],
       "html": "estudos/a-imutabilidade-de-deus/",
       "pdf": "estudos/a-imutabilidade-de-deus/a-imutabilidade-de-deus.pdf",
-      "pdf_version": "25430b3447",
+      "pdf_version": "dd4e0b2af4",
       "estrutura": [
         "O Deus que permanece e responde",
         "Malaquias 3.1–6: a aliança que preserva os filhos de Jacó",
@@ -342,7 +342,7 @@
       "revisoes": [],
       "html": "estudos/romanos-12-2-devocional/",
       "pdf": "estudos/romanos-12-2-devocional/romanos-12-2-devocional.pdf",
-      "pdf_version": "bda528d3e8",
+      "pdf_version": "7e3406a3f9",
       "estrutura": [
         "A fôrma invisível de um império e a gravidade de ceder sem perceber.",
         "Do molde exterior à metamorfose da alma.",
@@ -389,7 +389,7 @@
       "revisoes": [],
       "html": "estudos/filipenses-4-6-9/",
       "pdf": "estudos/filipenses-4-6-9/filipenses-4-6-9.pdf",
-      "pdf_version": "090a5305ae",
+      "pdf_version": "42f1c746a4",
       "estrutura": [
         "Filipos: colônia romana e berço da igreja",
         "Paulo na prisão: ocasião, autoria e envio da carta",
@@ -441,7 +441,7 @@
       ],
       "html": "estudos/a-oracao-do-pai-nosso/",
       "pdf": "estudos/a-oracao-do-pai-nosso/a-oracao-do-pai-nosso.pdf",
-      "pdf_version": "705070bf98",
+      "pdf_version": "335dd539a8",
       "estrutura": [
         "Pai nosso, que estás nos céus",
         "Santificado seja o teu nome",
@@ -496,7 +496,7 @@
       ],
       "html": "estudos/o-deus-que-nunca-muda/",
       "pdf": "estudos/o-deus-que-nunca-muda/o-deus-que-nunca-muda.pdf",
-      "pdf_version": "23d01b975a",
+      "pdf_version": "21f38e6822",
       "estrutura": [
         "O mistério do Deus imutável",
         "Como agir diante do Deus que nunca muda",
@@ -519,15 +519,15 @@
     }
   ],
   "pdf_versions": {
-    "2-reis-5-14": "dcaed767bd",
-    "a-imutabilidade-de-deus": "25430b3447",
-    "a-oracao-do-pai-nosso": "705070bf98",
-    "daniel-3-16-18": "5d742cdd6a",
-    "filipenses-4-6-9": "090a5305ae",
-    "lucas-13-6-9": "763e394289",
-    "mateus-24-3-14": "27bb3557b6",
-    "o-deus-que-nunca-muda": "23d01b975a",
-    "pregacao-daniel-3-16-18": "3766624300",
-    "romanos-12-2-devocional": "bda528d3e8"
+    "2-reis-5-14": "4c031fcbe0",
+    "a-imutabilidade-de-deus": "dd4e0b2af4",
+    "a-oracao-do-pai-nosso": "335dd539a8",
+    "daniel-3-16-18": "12751c241d",
+    "filipenses-4-6-9": "42f1c746a4",
+    "lucas-13-6-9": "b779022a9d",
+    "mateus-24-3-14": "10a68788f5",
+    "o-deus-que-nunca-muda": "21f38e6822",
+    "pregacao-daniel-3-16-18": "ddbf7b9e79",
+    "romanos-12-2-devocional": "7e3406a3f9"
   }
 }
