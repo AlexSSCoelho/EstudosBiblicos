@@ -19,121 +19,319 @@
     })();
   </script>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/study.css?v=80161b83">
-  <link rel="stylesheet" href="../assets/print.css?v=3a137c06" media="print">
-  <script defer src="../assets/study.js?v=01ab79da"></script>
+  <link rel="stylesheet" href="../assets/study.css?v=9d5242b3">
+  <link rel="stylesheet" href="../assets/print.css?v=2f64a74e" media="print">
+  <script defer src="../assets/study.js?v=7b6bd9a7"></script>
 </head>
-<body class="library-page">
-  <main id="conteudo" class="library-shell">
-    <div class="library-top-bar">
-      <a class="library-back-link" href="../"><span aria-hidden="true">←</span> Voltar à biblioteca</a>
-      <button
-        type="button"
-        class="theme-toggle-btn"
-        id="theme-toggle-btn"
-        aria-label="Ativar modo escuro"
-        aria-pressed="false"
-        title="Alternar modo claro/escuro"
-      >
-        <svg class="theme-icon theme-icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
-        <svg class="theme-icon theme-icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-        </svg>
-      </button>
-    </div>
+<body class="library-page reading-desk-page desk-scope--pregacao sermons-desk-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <header class="library-header">
-      <p class="eyebrow">Leituras bíblicas</p>
-      <h1>Pregações</h1>
-      <p>Esboços e manuscritos de púlpito com anotações por seção e histórico de revisões.</p>
-    </header>
+  <header class="desk-topbar">
+    <div class="desk-topbar-inner">
+      <nav class="desk-crumbs" aria-label="Localização">
+        <a class="desk-back-link" href="../"><span aria-hidden="true">←</span> Biblioteca</a>
+        <span class="desk-crumb-sep" aria-hidden="true">/</span>
+        <span class="desk-crumb-current">Pregações</span>
+      </nav>
 
-    <section class="library-list" aria-labelledby="library-title">
-      <div class="library-list-heading">
-        <h2 id="library-title">Leituras</h2>
-        <span>3 leituras disponíveis</span>
+      <nav class="desk-section-nav" aria-label="Seções do acervo">
+
+        <a
+          class="desk-section-link"
+          href="todas.html"
+
+        >Todo o acervo</a>
+
+        <a
+          class="desk-section-link"
+          href="devocionais.html"
+
+        >Devocionais</a>
+
+        <a
+          class="desk-section-link"
+          href="estudos-expositivos.html"
+
+        >Expositivos</a>
+
+        <a
+          class="desk-section-link"
+          href="estudos-tematicos.html"
+
+        >Temáticos</a>
+
+        <a
+          class="desk-section-link is-active"
+          href="pregacoes.html"
+          aria-current="page"
+        >Pregações<span class="desk-section-indicator" aria-hidden="true"></span></a>
+
+      </nav>
+
+      <div class="desk-topbar-actions">
+        <span class="desk-count" id="desk-count">3 leituras disponíveis</span>
+        <button
+          type="button"
+          class="theme-toggle-btn"
+          id="theme-toggle-btn"
+          aria-label="Ativar modo escuro"
+          aria-pressed="false"
+          title="Alternar modo claro/escuro"
+        >
+          <svg class="theme-icon theme-icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="theme-icon theme-icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
       </div>
-
-
-      <div class="study-cards">
-
-
-        <article class="study-card study-card--pregacao">
-  <div class="card-kicker">Pregação · R1</div>
-  <h3><a href="../estudos/pregacao-daniel-3-16-18/">A fidelidade inabalável</a></h3>
-  <p>Esboço de pregação sobre Daniel 3:16-18 a partir da fidelidade incondicional de Hananias, Misael e Azarias diante da estátua de Nabucodonosor e da fornalha ardente, com aplicações práticas sobre idolatria contemporânea e temor ao Senhor.</p>
-
-
-    <p class="card-reference"><strong>Passagem:</strong> Daniel 3:16-18 · <strong>Tema:</strong> Fidelidade incondicional a Deus</p>
-
-
-  <div class="card-footer">
-    <div class="card-meta">
-
-
-        <span>Pregada em 16/12/2026</span>
-
-
-
-      <a href="../estudos/pregacao-daniel-3-16-18/pregacao-daniel-3-16-18.pdf?v=ac6166ce34" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
     </div>
-  </div>
-</article>
+  </header>
 
-        <article class="study-card study-card--pregacao">
-  <div class="card-kicker">Pregação · R1</div>
-  <h3><a href="../estudos/a-oracao-do-pai-nosso/">A Oração do Pai Nosso</a></h3>
-  <p>Anotações sobre a oração do Pai Nosso a partir da comunhão entre o filho e seu Pai, passando pela filiação em Cristo, a santificação do nome de Deus, a vinda do Reino, a provisão diária, o perdão, o livramento do mal e a glória eterna do Senhor.</p>
+  <main id="conteudo" class="reading-desk" data-study-prefix="../" data-catalog-scope="pregacao">
+
+    <div class="desk-grid">
+      <aside class="desk-sidebar" aria-label="Índice de pregações">
+        <div class="desk-header">
+          <p class="eyebrow">Seção IV · Para pregar</p>
+          <h1>Pregações</h1>
+          <p class="desk-lead">Esboços e manuscritos de púlpito com histórico de revisões.</p>
+        </div>
+
+        <div class="desk-search-wrap">
+          <svg class="desk-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            id="desk-search-input"
+            class="desk-search"
+            placeholder="Buscar por título ou passagem..."
+            aria-label="Buscar por título ou passagem..."
+            autocomplete="off"
+          >
+          <button
+            type="button"
+            class="desk-search-input-clear"
+            id="desk-search-input-clear"
+            aria-label="Limpar busca"
+            title="Limpar busca"
+            hidden
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
 
 
-    <p class="card-reference"><strong>Passagem:</strong> Mateus 6.9-13 · <strong>Tema:</strong> Oração do Pai Nosso</p>
+
+        <div class="desk-list" id="desk-list" role="listbox" aria-label="Lista de leituras">
+
+          <article
+            class="study-card desk-item desk-item--pregacao is-selected"
+            data-item-index="0"
+            data-item-id="pregacao-daniel-3-16-18"
+            data-item-type="pregacao"
+          >
+            <button
+              type="button"
+              class="desk-trigger"
+              role="option"
+              aria-selected="true"
+              data-item-index="0"
+            >
+
+              <span class="desk-item-title">A fidelidade inabalável</span>
+              <span class="desk-item-meta">
+                <span class="desk-item-info">Daniel 3:16-18 · 16/12/2026</span>
+
+                <span class="desk-item-badge" aria-label="Revisão R1">R1</span>
+
+              </span>
+            </button>
+          </article>
+
+          <article
+            class="study-card desk-item desk-item--pregacao"
+            data-item-index="1"
+            data-item-id="a-oracao-do-pai-nosso"
+            data-item-type="pregacao"
+          >
+            <button
+              type="button"
+              class="desk-trigger"
+              role="option"
+              aria-selected="false"
+              data-item-index="1"
+            >
+
+              <span class="desk-item-title">A Oração do Pai Nosso</span>
+              <span class="desk-item-meta">
+                <span class="desk-item-info">Mateus 6.9-13</span>
+
+                <span class="desk-item-badge" aria-label="Revisão R1">R1</span>
+
+              </span>
+            </button>
+          </article>
+
+          <article
+            class="study-card desk-item desk-item--pregacao"
+            data-item-index="2"
+            data-item-id="o-deus-que-nunca-muda"
+            data-item-type="pregacao"
+          >
+            <button
+              type="button"
+              class="desk-trigger"
+              role="option"
+              aria-selected="false"
+              data-item-index="2"
+            >
+
+              <span class="desk-item-title">O Deus Que Nunca Muda</span>
+              <span class="desk-item-meta">
+                <span class="desk-item-info">Imutabilidade de Deus</span>
+
+                <span class="desk-item-badge" aria-label="Revisão R1">R1</span>
+
+              </span>
+            </button>
+          </article>
+
+        </div>
+
+        <div class="desk-search-empty" id="desk-search-empty" hidden>
+          <p>Nenhuma leitura encontrada para esse filtro.</p>
+          <button type="button" class="desk-clear-btn" id="desk-search-clear">Limpar filtros</button>
+        </div>
+      </aside>
+
+      <section class="desk-stage" id="desk-stage" aria-label="Prévia da leitura selecionada">
+        <div class="desk-mobile-sheet-bar">
+          <button type="button" class="desk-mobile-back" id="desk-mobile-back">
+            <span aria-hidden="true">←</span> Voltar à lista
+          </button>
+          <div class="desk-mobile-pager">
+            <button type="button" class="desk-pager-btn" id="desk-prev-btn" aria-label="Leitura anterior" disabled>
+              <span aria-hidden="true">←</span>
+            </button>
+            <span class="desk-position" id="desk-position">1/3</span>
+            <button type="button" class="desk-pager-btn" id="desk-next-btn" aria-label="Próxima leitura">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="desk-stage-frame">
+          <div class="desk-edge-nav desk-edge-nav--prev is-unavailable">
+            <button
+              type="button"
+              class="desk-edge-btn desk-edge-btn--prev"
+              id="desk-stage-prev"
+              aria-label="Leitura anterior"
+              title="Leitura anterior"
+              disabled
+              hidden
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="desk-sheet-stack">
+            <div class="desk-sheet-viewport" id="desk-sheet-viewport">
+
+              <article class="desk-preview-sheet desk-preview-sheet--pregacao" id="desk-sheet" data-current-index="0" aria-live="polite">
+                <div class="desk-sheet-meta">
+                  <span class="desk-sheet-kicker">Pregada em 16/12/2026</span>
+
+                  <span class="desk-sheet-badge">Revisão R1</span>
+
+                </div>
+
+                <h2 class="desk-sheet-title">A fidelidade inabalável</h2>
 
 
-  <div class="card-footer">
-    <div class="card-meta">
+                <p class="desk-sheet-ref"><strong>Passagem:</strong> Daniel 3:16-18 · <strong>Tema:</strong> Fidelidade incondicional a Deus</p>
 
 
 
+                <p class="desk-sheet-summary">Esboço de pregação sobre Daniel 3:16-18 a partir da fidelidade incondicional de Hananias, Misael e Azarias diante da estátua de Nabucodonosor e da fornalha ardente, com aplicações práticas sobre idolatria contemporânea e temor ao Senhor.</p>
 
 
 
-      <a href="../estudos/a-oracao-do-pai-nosso/a-oracao-do-pai-nosso.pdf?v=4386244dca" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+                <hr class="desk-sheet-divider">
+                <div class="desk-sheet-outline">
+                  <h3>Estrutura do esboço</h3>
+                  <ol class="desk-sheet-outline-list">
+
+                    <li>Introdução</li>
+
+                    <li>Desenvolvimento</li>
+
+                    <li>Conclusão e aplicações</li>
+
+                  </ol>
+                </div>
+
+
+
+                <div class="desk-sheet-related">
+
+                  <span class="desk-sheet-related-label">Estudo base</span>
+                  <div class="desk-sheet-related-links">
+                    <a class="desk-sheet-related-link" href="../estudos/daniel-3-16-18/">Daniel 3.16–18: fidelidade sem barganha diante da fornalha <span aria-hidden="true">→</span></a>
+                  </div>
+
+                </div>
+
+
+                <div class="desk-sheet-actions">
+                  <div class="desk-sheet-cta-group">
+                    <a class="desk-sheet-primary-btn" href="../estudos/pregacao-daniel-3-16-18/">
+                      Abrir para leitura <span aria-hidden="true">→</span>
+                    </a>
+
+                    <a
+                      class="desk-sheet-pdf-link"
+                      href="../estudos/pregacao-daniel-3-16-18/pregacao-daniel-3-16-18.pdf?v=3766624300"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >Abrir PDF</a>
+
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="desk-edge-nav desk-edge-nav--next">
+            <button
+              type="button"
+              class="desk-edge-btn desk-edge-btn--next"
+              id="desk-stage-next"
+              aria-label="Próxima leitura"
+              title="Próxima leitura"
+
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
-  </div>
-</article>
 
-        <article class="study-card study-card--pregacao">
-  <div class="card-kicker">Pregação · R1</div>
-  <h3><a href="../estudos/o-deus-que-nunca-muda/">O Deus Que Nunca Muda</a></h3>
-  <p>Reflexão sobre a imutabilidade de Deus, o mistério de seus atributos eternos, o contraste entre circunstâncias mutáveis e o caráter constante do Senhor, e a calibração da nossa fé diante da aflição.</p>
+    <script type="application/json" id="desk-catalog-data">[{"cta_label": "Abrir para leitura", "data": "2026-12-16", "data_formatada": "16/12/2026", "estrutura": ["Introdu\u00e7\u00e3o", "Desenvolvimento", "Conclus\u00e3o e aplica\u00e7\u00f5es"], "fonte": "Prega\u00e7\u00f5es/2026-12-16 - Daniel 3.16-18 - Prega\u00e7\u00e3o/estudo.md", "has_review": false, "homiletica": false, "html": "estudos/pregacao-daniel-3-16-18/", "id": "pregacao-daniel-3-16-18", "igreja": "", "item_badge": "R1", "item_badge_label": "Revis\u00e3o R1", "item_info": "Daniel 3:16-18 \u00b7 16/12/2026", "origin_study": {"html": "estudos/daniel-3-16-18/", "id": "daniel-3-16-18", "titulo": "Daniel 3.16\u201318: fidelidade sem barganha diante da fornalha"}, "outline_label": "Estrutura do esbo\u00e7o", "passagem": "Daniel 3:16-18", "pdf": "estudos/pregacao-daniel-3-16-18/pregacao-daniel-3-16-18.pdf", "pdf_version": "3766624300", "related_sermons": [], "resumo": "Esbo\u00e7o de prega\u00e7\u00e3o sobre Daniel 3:16-18 a partir da fidelidade incondicional de Hananias, Misael e Azarias diante da est\u00e1tua de Nabucodonosor e da fornalha ardente, com aplica\u00e7\u00f5es pr\u00e1ticas sobre idolatria contempor\u00e2nea e temor ao Senhor.", "revisao": "R1", "revisao_numero": 1, "revisoes": [{"data_formatada": "16/12/2026", "html": "estudos/pregacao-daniel-3-16-18/", "id": "pregacao-daniel-3-16-18", "igreja": "", "pdf": "estudos/pregacao-daniel-3-16-18/pregacao-daniel-3-16-18.pdf", "revisao": "R1"}], "revisoes_total": 1, "sermao_id": "pregacao-daniel-3-16-18", "sheet_badge": "Revis\u00e3o R1", "sheet_kicker": "Pregada em 16/12/2026", "status": "rascunho", "tags": [], "tema": "Fidelidade incondicional a Deus", "tipo": "pregacao", "tipo_label": "Prega\u00e7\u00e3o", "titulo": "A fidelidade inabal\u00e1vel", "traducao": "", "traducao_inferida": false}, {"cta_label": "Abrir para leitura", "data": "", "data_formatada": "", "estrutura": ["Pai nosso, que est\u00e1s nos c\u00e9us", "Santificado seja o teu nome", "Venha o teu reino", "Seja feita a tua vontade, assim na terra como nos c\u00e9us", "O p\u00e3o nosso de cada dia nos d\u00e1 hoje", "Perdoa-nos as nossas d\u00edvidas", "N\u00e3o nos deixes cair em tenta\u00e7\u00e3o, mas livra-nos do mal", "Porque teu \u00e9 o reino, e o poder, e a gl\u00f3ria para sempre"], "fonte": "Prega\u00e7\u00f5es/Prega\u00e7\u00e3o - A Ora\u00e7\u00e3o do Pai Nosso/estudo.md", "has_review": false, "homiletica": false, "html": "estudos/a-oracao-do-pai-nosso/", "id": "a-oracao-do-pai-nosso", "igreja": "", "item_badge": "R1", "item_badge_label": "Revis\u00e3o R1", "item_info": "Mateus 6.9-13", "origin_study": null, "outline_label": "Estrutura do esbo\u00e7o", "passagem": "Mateus 6.9-13", "pdf": "estudos/a-oracao-do-pai-nosso/a-oracao-do-pai-nosso.pdf", "pdf_version": "705070bf98", "related_sermons": [], "resumo": "Anota\u00e7\u00f5es sobre a ora\u00e7\u00e3o do Pai Nosso a partir da comunh\u00e3o entre o filho e seu Pai, passando pela filia\u00e7\u00e3o em Cristo, a santifica\u00e7\u00e3o do nome de Deus, a vinda do Reino, a provis\u00e3o di\u00e1ria, o perd\u00e3o, o livramento do mal e a gl\u00f3ria eterna do Senhor.", "revisao": "R1", "revisao_numero": 1, "revisoes": [{"data_formatada": "", "html": "estudos/a-oracao-do-pai-nosso/", "id": "a-oracao-do-pai-nosso", "igreja": "", "pdf": "estudos/a-oracao-do-pai-nosso/a-oracao-do-pai-nosso.pdf", "revisao": "R1"}], "revisoes_total": 1, "sermao_id": "a-oracao-do-pai-nosso", "sheet_badge": "Revis\u00e3o R1", "sheet_kicker": "Esbo\u00e7o de p\u00falpito", "status": "rascunho", "tags": [], "tema": "Ora\u00e7\u00e3o do Pai Nosso", "tipo": "pregacao", "tipo_label": "Prega\u00e7\u00e3o", "titulo": "A Ora\u00e7\u00e3o do Pai Nosso", "traducao": "", "traducao_inferida": false}, {"cta_label": "Abrir para leitura", "data": "", "data_formatada": "", "estrutura": ["O mist\u00e9rio do Deus imut\u00e1vel", "Como agir diante do Deus que nunca muda", "As circunst\u00e2ncias mudam, Deus n\u00e3o", "Projetando nossas expectativas em Deus", "F\u00e9 no dia da afli\u00e7\u00e3o e o que Ele realmente prometeu"], "fonte": "Prega\u00e7\u00f5es/Prega\u00e7\u00e3o - O Deus Que Nunca Muda/estudo.md", "has_review": false, "homiletica": false, "html": "estudos/o-deus-que-nunca-muda/", "id": "o-deus-que-nunca-muda", "igreja": "", "item_badge": "R1", "item_badge_label": "Revis\u00e3o R1", "item_info": "Imutabilidade de Deus", "origin_study": {"html": "estudos/a-imutabilidade-de-deus/", "id": "a-imutabilidade-de-deus", "titulo": "A imutabilidade de Deus: fidelidade e a\u00e7\u00e3o na hist\u00f3ria"}, "outline_label": "Estrutura do esbo\u00e7o", "passagem": "", "pdf": "estudos/o-deus-que-nunca-muda/o-deus-que-nunca-muda.pdf", "pdf_version": "23d01b975a", "related_sermons": [], "resumo": "Reflex\u00e3o sobre a imutabilidade de Deus, o mist\u00e9rio de seus atributos eternos, o contraste entre circunst\u00e2ncias mut\u00e1veis e o car\u00e1ter constante do Senhor, e a calibra\u00e7\u00e3o da nossa f\u00e9 diante da afli\u00e7\u00e3o.", "revisao": "R1", "revisao_numero": 1, "revisoes": [{"data_formatada": "", "html": "estudos/o-deus-que-nunca-muda/", "id": "o-deus-que-nunca-muda", "igreja": "", "pdf": "estudos/o-deus-que-nunca-muda/o-deus-que-nunca-muda.pdf", "revisao": "R1"}], "revisoes_total": 1, "sermao_id": "o-deus-que-nunca-muda", "sheet_badge": "Revis\u00e3o R1", "sheet_kicker": "Esbo\u00e7o de p\u00falpito", "status": "rascunho", "tags": [], "tema": "Imutabilidade de Deus", "tipo": "pregacao", "tipo_label": "Prega\u00e7\u00e3o", "titulo": "O Deus Que Nunca Muda", "traducao": "", "traducao_inferida": false}]</script>
 
-
-    <p class="card-reference"><strong>Tema:</strong> Imutabilidade de Deus</p>
-
-
-  <div class="card-footer">
-    <div class="card-meta">
-
-
-
-
-
-
-      <a href="../estudos/o-deus-que-nunca-muda/o-deus-que-nunca-muda.pdf?v=14c2a8d096" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
-    </div>
-  </div>
-</article>
-
-      </div>
-
-    </section>
-
-    <footer class="library-footer">
-      <p>Cada estudo pode ser lido no navegador e também está disponível em PDF.</p>
-    </footer>
   </main>
 </body>
 </html>

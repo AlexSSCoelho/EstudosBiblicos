@@ -244,9 +244,29 @@ class BuildRenderingTests(unittest.TestCase):
                     ).read_text(encoding="utf-8")
                     self.assertIn('src="./figura.png"', html)
                     self.assertIn('alt="Imagem de apoio ao estudo"', html)
+                    self.assertIn('decoding="sync"', html)
+                    self.assertIn('fetchpriority="high"', html)
                     self.assertNotIn("None", html)
         finally:
             build.STUDY_OUTPUT_ROOT = old_output_root
+
+    def test_unified_reading_desk_and_no_placeholder_hero(self) -> None:
+        for slug in (
+            "todas.html",
+            "devocionais.html",
+            "estudos-expositivos.html",
+            "estudos-tematicos.html",
+            "pregacoes.html",
+        ):
+            html = (Path("dist/tipos") / slug).read_text(encoding="utf-8")
+            self.assertIn("reading-desk-page", html, msg=f"{slug} fora da Mesa de Leitura")
+            self.assertIn('id="desk-list"', html)
+            self.assertIn('id="desk-sheet-viewport"', html)
+            self.assertIn('id="desk-catalog-data"', html)
+
+        dev_html = Path("dist/estudos/romanos-12-2-devocional/index.html").read_text(encoding="utf-8")
+        self.assertIn("hero--no-media", dev_html)
+        self.assertNotIn("hero-placeholder", dev_html)
 
 
 class BuildValidationTests(unittest.TestCase):
@@ -695,8 +715,20 @@ Apelo final.
                     encoding="utf-8"
                 )
                 self.assertEqual(catalog_html.count('class="study-card '), 1)
+                self.assertIn("reading-desk-page", catalog_html)
+                self.assertIn("sermons-desk-page", catalog_html)
+                self.assertIn('id="desk-list"', catalog_html)
+                self.assertIn('id="desk-catalog-data"', catalog_html)
+                self.assertNotIn("card-kicker", catalog_html)
                 self.assertIn("fidelidade-de-deus-r2/", catalog_html)
                 self.assertIn("2 revisões", catalog_html)
+
+                todas_html = (build.CATEGORY_OUTPUT_ROOT / "todas.html").read_text(
+                    encoding="utf-8"
+                )
+                self.assertIn("reading-desk-page", todas_html)
+                self.assertIn("desk-filter-bar", todas_html)
+                self.assertIn('data-filter-type="pregacao"', todas_html)
         finally:
             build.SOURCE_ROOT = old_source_root
             build.DIST_ROOT = old_dist_root

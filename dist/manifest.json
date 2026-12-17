@@ -4,6 +4,9 @@
     {
       "id": "pregacao-daniel-3-16-18",
       "tipo": "pregacao",
+      "tipo_label": "Pregação",
+      "outline_label": "Estrutura do esboço",
+      "cta_label": "Abrir para leitura",
       "titulo": "A fidelidade inabalável",
       "tema": "Fidelidade incondicional a Deus",
       "passagem": "Daniel 3:16-18",
@@ -16,6 +19,7 @@
       "status": "rascunho",
       "tags": [],
       "homiletica": false,
+      "has_review": false,
       "revisao": "R1",
       "revisao_numero": 1,
       "sermao_id": "pregacao-daniel-3-16-18",
@@ -32,18 +36,31 @@
       ],
       "html": "estudos/pregacao-daniel-3-16-18/",
       "pdf": "estudos/pregacao-daniel-3-16-18/pregacao-daniel-3-16-18.pdf",
-      "pdf_version": "ac6166ce34",
+      "pdf_version": "3766624300",
+      "estrutura": [
+        "Introdução",
+        "Desenvolvimento",
+        "Conclusão e aplicações"
+      ],
       "fonte": "Pregações/2026-12-16 - Daniel 3.16-18 - Pregação/estudo.md",
       "origin_study": {
         "id": "daniel-3-16-18",
         "titulo": "Daniel 3.16–18: fidelidade sem barganha diante da fornalha",
         "html": "estudos/daniel-3-16-18/"
       },
-      "related_sermons": []
+      "related_sermons": [],
+      "item_info": "Daniel 3:16-18 · 16/12/2026",
+      "item_badge": "R1",
+      "item_badge_label": "Revisão R1",
+      "sheet_kicker": "Pregada em 16/12/2026",
+      "sheet_badge": "Revisão R1"
     },
     {
       "id": "2-reis-5-14",
       "tipo": "estudo_exegetico",
+      "tipo_label": "Estudo expositivo",
+      "outline_label": "Estrutura do estudo",
+      "cta_label": "Abrir estudo",
       "titulo": "2 Reis 5.14: a descida ao Jordão, a palavra do profeta e a restauração completa de Naamã",
       "tema": "Soberania divina sobre as nações, humildade diante da palavra profética, purificação graciosa e restauração integral",
       "passagem": "2 Reis 5:14",
@@ -64,6 +81,7 @@
         "purificacao"
       ],
       "homiletica": false,
+      "has_review": true,
       "revisao": "",
       "revisao_numero": 0,
       "sermao_id": "",
@@ -71,14 +89,27 @@
       "revisoes": [],
       "html": "estudos/2-reis-5-14/",
       "pdf": "estudos/2-reis-5-14/2-reis-5-14.pdf",
-      "pdf_version": "676450aab5",
+      "pdf_version": "dcaed767bd",
+      "estrutura": [
+        "Síria e Israel no ciclo de Eliseu: cenário histórico e tensão narrativa",
+        "Exegese de 2 Reis 5.14",
+        "Síntese teológica, horizonte canônico e implicações pastorais"
+      ],
       "fonte": "Pregações/2026-12-15 - 2 Reis 5.14 - Estudo expositivo/estudo.md",
       "origin_study": null,
-      "related_sermons": []
+      "related_sermons": [],
+      "item_info": "2 Reis 5:14 · 15/12/2026",
+      "item_badge": "ACF",
+      "item_badge_label": "Tradução ACF",
+      "sheet_kicker": "Estudo expositivo · 15/12/2026",
+      "sheet_badge": "ACF · Revisão ativa"
     },
     {
       "id": "lucas-13-6-9",
       "tipo": "estudo_exegetico",
+      "tipo_label": "Estudo expositivo",
+      "outline_label": "Estrutura do estudo",
+      "cta_label": "Abrir estudo",
       "titulo": "Lucas 13.6–9: a figueira na vinha, a paciência intercessora e a urgência do fruto",
       "tema": "Longanimidade divina, intercessão mediadora, responsabilidade pactual e urgência do arrependimento",
       "passagem": "Lucas 13:6-9",
@@ -97,6 +128,7 @@
         "juizo"
       ],
       "homiletica": false,
+      "has_review": true,
       "revisao": "",
       "revisao_numero": 0,
       "sermao_id": "",
@@ -104,14 +136,27 @@
       "revisoes": [],
       "html": "estudos/lucas-13-6-9/",
       "pdf": "estudos/lucas-13-6-9/lucas-13-6-9.pdf",
-      "pdf_version": "468138cae8",
+      "pdf_version": "763e394289",
+      "estrutura": [
+        "A subida para Jerusalém, o impacto de Lucas 13.1–5 e a vinha da Judeia",
+        "Exegese de Lucas 13.6–9",
+        "Síntese teológica, horizonte canônico e implicações pastorais"
+      ],
       "fonte": "Pregações/2026-12-06 - Lucas 13.6-9 - Estudo expositivo/estudo.md",
       "origin_study": null,
-      "related_sermons": []
+      "related_sermons": [],
+      "item_info": "Lucas 13:6-9 · 06/12/2026",
+      "item_badge": "ACF",
+      "item_badge_label": "Tradução ACF",
+      "sheet_kicker": "Estudo expositivo · 06/12/2026",
+      "sheet_badge": "ACF · Revisão ativa"
     },
     {
       "id": "mateus-24-3-14",
       "tipo": "estudo_exegetico",
+      "tipo_label": "Estudo expositivo",
+      "outline_label": "Estrutura do estudo",
+      "cta_label": "Abrir estudo",
       "titulo": "Mateus 24.3–14: o princípio das dores, o engano messiânico e a missão do Reino",
       "tema": "Escatologia do Reino, discernimento diante de falsos messias, perseverança na tribulação e missão universal",
       "passagem": "Mateus 24:3-14",
@@ -130,6 +175,7 @@
         "missao"
       ],
       "homiletica": false,
+      "has_review": true,
       "revisao": "",
       "revisao_numero": 0,
       "sermao_id": "",
@@ -137,14 +183,28 @@
       "revisoes": [],
       "html": "estudos/mateus-24-3-14/",
       "pdf": "estudos/mateus-24-3-14/mateus-24-3-14.pdf",
-      "pdf_version": "58c620a3a5",
+      "pdf_version": "27bb3557b6",
+      "estrutura": [
+        "Jerusalém, o complexo herodiano e o fermento apocalíptico do primeiro século",
+        "A estrutura do Discurso das Oliveiras e a delimitação de Mateus 24.3–14",
+        "Exegese de Mateus 24.3–14",
+        "Síntese teológica, horizonte canônico e implicações pastorais"
+      ],
       "fonte": "Pregações/2026-11-14 - Mateus 24.3-14 - Estudo expositivo/estudo.md",
       "origin_study": null,
-      "related_sermons": []
+      "related_sermons": [],
+      "item_info": "Mateus 24:3-14 · 14/11/2026",
+      "item_badge": "ACF",
+      "item_badge_label": "Tradução ACF",
+      "sheet_kicker": "Estudo expositivo · 14/11/2026",
+      "sheet_badge": "ACF · Revisão ativa"
     },
     {
       "id": "daniel-3-16-18",
       "tipo": "estudo_exegetico",
+      "tipo_label": "Estudo expositivo",
+      "outline_label": "Estrutura do estudo",
+      "cta_label": "Abrir estudo",
       "titulo": "Daniel 3.16–18: fidelidade sem barganha diante da fornalha",
       "tema": "Soberania divina, idolatria imperial e obediência incondicional",
       "passagem": "Daniel 3:16-18",
@@ -163,6 +223,7 @@
         "soberania-de-deus"
       ],
       "homiletica": false,
+      "has_review": true,
       "revisao": "",
       "revisao_numero": 0,
       "sermao_id": "",
@@ -170,7 +231,13 @@
       "revisoes": [],
       "html": "estudos/daniel-3-16-18/",
       "pdf": "estudos/daniel-3-16-18/daniel-3-16-18.pdf",
-      "pdf_version": "a056d2e55d",
+      "pdf_version": "5d742cdd6a",
+      "estrutura": [
+        "Babilônia, exílio e o projeto imperial de assimilação",
+        "O movimento de Daniel 3.1–30: da campina de Dura à fornalha",
+        "Exegese de Daniel 3.16–18",
+        "Síntese teológica, horizonte canônico e implicações pastorais"
+      ],
       "fonte": "Pregações/2026-11-11 - Daniel 3.16-18 - Estudo expositivo/estudo.md",
       "origin_study": null,
       "related_sermons": [
@@ -180,11 +247,19 @@
           "revisao": "R1",
           "html": "estudos/pregacao-daniel-3-16-18/"
         }
-      ]
+      ],
+      "item_info": "Daniel 3:16-18 · 11/11/2026",
+      "item_badge": "ACF",
+      "item_badge_label": "Tradução ACF",
+      "sheet_kicker": "Estudo expositivo · 11/11/2026",
+      "sheet_badge": "ACF · Revisão ativa"
     },
     {
       "id": "a-imutabilidade-de-deus",
       "tipo": "estudo_tematico",
+      "tipo_label": "Estudo temático",
+      "outline_label": "Percurso do tema",
+      "cta_label": "Abrir estudo",
       "titulo": "A imutabilidade de Deus: fidelidade e ação na história",
       "tema": "Teologia Própria · Atributos Divinos",
       "passagem": "Ml 3.1-6; 1Sm 15.10-35; Sl 102.1-28; Tg 1.12-18; Hb 6.13-20; Hb 13.7-9",
@@ -202,6 +277,7 @@
         "perseveranca"
       ],
       "homiletica": false,
+      "has_review": true,
       "revisao": "",
       "revisao_numero": 0,
       "sermao_id": "",
@@ -209,7 +285,16 @@
       "revisoes": [],
       "html": "estudos/a-imutabilidade-de-deus/",
       "pdf": "estudos/a-imutabilidade-de-deus/a-imutabilidade-de-deus.pdf",
-      "pdf_version": "0eba9625b3",
+      "pdf_version": "25430b3447",
+      "estrutura": [
+        "O Deus que permanece e responde",
+        "Malaquias 3.1–6: a aliança que preserva os filhos de Jacó",
+        "1 Samuel 15.10–35: o pesar de Deus e a sentença sobre Saul",
+        "Salmo 102.1–28: o Criador diante da transitoriedade da criação",
+        "Tiago 1.12–18: o Pai das luzes e a constância da bondade",
+        "Hebreus 6.13–20 e 13.7–9: promessa, juramento e o Cristo que permanece",
+        "O que essa constância permite esperar"
+      ],
       "fonte": "Pregações/2026-09-10 - A Imutabilidade de Deus - Estudo temático/estudo.md",
       "origin_study": null,
       "related_sermons": [
@@ -219,11 +304,19 @@
           "revisao": "R1",
           "html": "estudos/o-deus-que-nunca-muda/"
         }
-      ]
+      ],
+      "item_info": "Teologia Própria · Atributos Divinos · 10/09/2026",
+      "item_badge": "ACF",
+      "item_badge_label": "Tradução ACF",
+      "sheet_kicker": "Estudo temático · 10/09/2026",
+      "sheet_badge": "ACF · Revisão ativa"
     },
     {
       "id": "romanos-12-2-devocional",
       "tipo": "devocional",
+      "tipo_label": "Devocional",
+      "outline_label": "Caminho da meditação",
+      "cta_label": "Ler devocional",
       "titulo": "Não Moldados pelo Mundo: A Mente Renovada e a Vontade de Deus",
       "tema": "Renovação da mente e discernimento da vontade de Deus",
       "passagem": "Romanos 12.2",
@@ -241,6 +334,7 @@
         "devocional"
       ],
       "homiletica": false,
+      "has_review": false,
       "revisao": "",
       "revisao_numero": 0,
       "sermao_id": "",
@@ -248,14 +342,28 @@
       "revisoes": [],
       "html": "estudos/romanos-12-2-devocional/",
       "pdf": "estudos/romanos-12-2-devocional/romanos-12-2-devocional.pdf",
-      "pdf_version": "5ba07020c1",
+      "pdf_version": "bda528d3e8",
+      "estrutura": [
+        "A fôrma invisível de um império e a gravidade de ceder sem perceber.",
+        "Do molde exterior à metamorfose da alma.",
+        "A vontade que só se comprova caminhando.",
+        "A quietude da alma e a sondagem do coração."
+      ],
       "fonte": "Pregações/2026-08-23 - Romanos 12.2 - Devocional/estudo.md",
       "origin_study": null,
-      "related_sermons": []
+      "related_sermons": [],
+      "item_info": "Romanos 12.2 · 23/08/2026",
+      "item_badge": "ACF",
+      "item_badge_label": "Tradução ACF",
+      "sheet_kicker": "Devocional · 23/08/2026",
+      "sheet_badge": "ACF"
     },
     {
       "id": "filipenses-4-6-9",
       "tipo": "estudo_exegetico",
+      "tipo_label": "Estudo expositivo",
+      "outline_label": "Estrutura do estudo",
+      "cta_label": "Abrir estudo",
       "titulo": "Filipenses: alegria com os pés no chão",
       "tema": "Oração, paz, discernimento e prática do evangelho",
       "passagem": "Filipenses 4:6-9",
@@ -273,6 +381,7 @@
         "discipulado"
       ],
       "homiletica": true,
+      "has_review": true,
       "revisao": "",
       "revisao_numero": 0,
       "sermao_id": "",
@@ -280,14 +389,29 @@
       "revisoes": [],
       "html": "estudos/filipenses-4-6-9/",
       "pdf": "estudos/filipenses-4-6-9/filipenses-4-6-9.pdf",
-      "pdf_version": "2bfb52cc57",
+      "pdf_version": "090a5305ae",
+      "estrutura": [
+        "Filipos: colônia romana e berço da igreja",
+        "Paulo na prisão: ocasião, autoria e envio da carta",
+        "O argumento da carta até Filipenses 4.6–9",
+        "Exegese de Filipenses 4.6–9",
+        "Síntese teológica e horizonte pastoral"
+      ],
       "fonte": "Pregações/2026-07-19 - Filipenses 4.6-9 - IPR Paranaíba-MS/estudo.md",
       "origin_study": null,
-      "related_sermons": []
+      "related_sermons": [],
+      "item_info": "Filipenses 4:6-9 · 19/07/2026",
+      "item_badge": "ACF",
+      "item_badge_label": "Tradução ACF",
+      "sheet_kicker": "Estudo expositivo · 19/07/2026 · IPR Paranaíba-MS",
+      "sheet_badge": "ACF · Revisão ativa"
     },
     {
       "id": "a-oracao-do-pai-nosso",
       "tipo": "pregacao",
+      "tipo_label": "Pregação",
+      "outline_label": "Estrutura do esboço",
+      "cta_label": "Abrir para leitura",
       "titulo": "A Oração do Pai Nosso",
       "tema": "Oração do Pai Nosso",
       "passagem": "Mateus 6.9-13",
@@ -300,6 +424,7 @@
       "status": "rascunho",
       "tags": [],
       "homiletica": false,
+      "has_review": false,
       "revisao": "R1",
       "revisao_numero": 1,
       "sermao_id": "a-oracao-do-pai-nosso",
@@ -316,14 +441,32 @@
       ],
       "html": "estudos/a-oracao-do-pai-nosso/",
       "pdf": "estudos/a-oracao-do-pai-nosso/a-oracao-do-pai-nosso.pdf",
-      "pdf_version": "4386244dca",
+      "pdf_version": "705070bf98",
+      "estrutura": [
+        "Pai nosso, que estás nos céus",
+        "Santificado seja o teu nome",
+        "Venha o teu reino",
+        "Seja feita a tua vontade, assim na terra como nos céus",
+        "O pão nosso de cada dia nos dá hoje",
+        "Perdoa-nos as nossas dívidas",
+        "Não nos deixes cair em tentação, mas livra-nos do mal",
+        "Porque teu é o reino, e o poder, e a glória para sempre"
+      ],
       "fonte": "Pregações/Pregação - A Oração do Pai Nosso/estudo.md",
       "origin_study": null,
-      "related_sermons": []
+      "related_sermons": [],
+      "item_info": "Mateus 6.9-13",
+      "item_badge": "R1",
+      "item_badge_label": "Revisão R1",
+      "sheet_kicker": "Esboço de púlpito",
+      "sheet_badge": "Revisão R1"
     },
     {
       "id": "o-deus-que-nunca-muda",
       "tipo": "pregacao",
+      "tipo_label": "Pregação",
+      "outline_label": "Estrutura do esboço",
+      "cta_label": "Abrir para leitura",
       "titulo": "O Deus Que Nunca Muda",
       "tema": "Imutabilidade de Deus",
       "passagem": "",
@@ -336,6 +479,7 @@
       "status": "rascunho",
       "tags": [],
       "homiletica": false,
+      "has_review": false,
       "revisao": "R1",
       "revisao_numero": 1,
       "sermao_id": "o-deus-que-nunca-muda",
@@ -352,26 +496,38 @@
       ],
       "html": "estudos/o-deus-que-nunca-muda/",
       "pdf": "estudos/o-deus-que-nunca-muda/o-deus-que-nunca-muda.pdf",
-      "pdf_version": "14c2a8d096",
+      "pdf_version": "23d01b975a",
+      "estrutura": [
+        "O mistério do Deus imutável",
+        "Como agir diante do Deus que nunca muda",
+        "As circunstâncias mudam, Deus não",
+        "Projetando nossas expectativas em Deus",
+        "Fé no dia da aflição e o que Ele realmente prometeu"
+      ],
       "fonte": "Pregações/Pregação - O Deus Que Nunca Muda/estudo.md",
       "origin_study": {
         "id": "a-imutabilidade-de-deus",
         "titulo": "A imutabilidade de Deus: fidelidade e ação na história",
         "html": "estudos/a-imutabilidade-de-deus/"
       },
-      "related_sermons": []
+      "related_sermons": [],
+      "item_info": "Imutabilidade de Deus",
+      "item_badge": "R1",
+      "item_badge_label": "Revisão R1",
+      "sheet_kicker": "Esboço de púlpito",
+      "sheet_badge": "Revisão R1"
     }
   ],
   "pdf_versions": {
-    "2-reis-5-14": "676450aab5",
-    "a-imutabilidade-de-deus": "0eba9625b3",
-    "a-oracao-do-pai-nosso": "4386244dca",
-    "daniel-3-16-18": "a056d2e55d",
-    "filipenses-4-6-9": "2bfb52cc57",
-    "lucas-13-6-9": "468138cae8",
-    "mateus-24-3-14": "58c620a3a5",
-    "o-deus-que-nunca-muda": "14c2a8d096",
-    "pregacao-daniel-3-16-18": "ac6166ce34",
-    "romanos-12-2-devocional": "5ba07020c1"
+    "2-reis-5-14": "dcaed767bd",
+    "a-imutabilidade-de-deus": "25430b3447",
+    "a-oracao-do-pai-nosso": "705070bf98",
+    "daniel-3-16-18": "5d742cdd6a",
+    "filipenses-4-6-9": "090a5305ae",
+    "lucas-13-6-9": "763e394289",
+    "mateus-24-3-14": "27bb3557b6",
+    "o-deus-que-nunca-muda": "23d01b975a",
+    "pregacao-daniel-3-16-18": "3766624300",
+    "romanos-12-2-devocional": "bda528d3e8"
   }
 }

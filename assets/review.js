@@ -391,17 +391,43 @@
       copyText = "Continuar revisão";
     }
 
-    btn.innerHTML =
-      '<span class="rail-review-top">' +
-      '  <span class="rail-review-kicker">Revisão ativa</span>' +
-      '  <span class="rail-review-badge"></span>' +
-      "</span>" +
-      '<span class="rail-review-copy">' +
-      '  <span class="rail-review-copy-text"></span>' +
-      '  <span class="rail-review-arrow" aria-hidden="true">→</span>' +
-      "</span>";
-    btn.querySelector(".rail-review-badge").textContent = badgeText;
-    btn.querySelector(".rail-review-copy-text").textContent = copyText;
+    btn.textContent = "";
+
+    const topRow = document.createElement("span");
+    topRow.className = "rail-review-top";
+
+    const kicker = document.createElement("span");
+    kicker.className = "rail-review-kicker";
+    kicker.textContent = "Revisão ativa";
+    topRow.appendChild(kicker);
+
+    const sep = document.createElement("span");
+    sep.className = "rail-review-sep";
+    sep.setAttribute("aria-hidden", "true");
+    sep.textContent = "·";
+    topRow.appendChild(sep);
+
+    const badge = document.createElement("span");
+    badge.className = "rail-review-badge";
+    badge.textContent = badgeText;
+    topRow.appendChild(badge);
+
+    const copyRow = document.createElement("span");
+    copyRow.className = "rail-review-copy";
+
+    const copySpan = document.createElement("span");
+    copySpan.className = "rail-review-copy-text";
+    copySpan.textContent = copyText;
+    copyRow.appendChild(copySpan);
+
+    const arrow = document.createElement("span");
+    arrow.className = "rail-review-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "→";
+    copyRow.appendChild(arrow);
+
+    btn.appendChild(topRow);
+    btn.appendChild(copyRow);
   }
 
   function refreshRailButton(sectionId) {

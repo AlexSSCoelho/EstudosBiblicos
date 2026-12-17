@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20372a">
+  <meta name="description" content="{{ description }}">
+  <title>{{ title }} | Estudos Bíblicos</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("estudos_theme_v1");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#111613" : "#20372a");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="{{ asset_prefix }}assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ asset_prefix }}assets/study.css{% if asset_versions is defined and asset_versions.get('study.css') %}?v={{ asset_versions['study.css'] }}{% endif %}">
+  <link rel="stylesheet" href="{{ asset_prefix }}assets/print.css{% if asset_versions is defined and asset_versions.get('print.css') %}?v={{ asset_versions['print.css'] }}{% endif %}" media="print">
+  <script defer src="{{ asset_prefix }}assets/study.js{% if asset_versions is defined and asset_versions.get('study.js') %}?v={{ asset_versions['study.js'] }}{% endif %}"></script>
+</head>
+<body class="library-page reading-desk-page desk-scope--{{ catalog_scope }}{% if catalog_scope == 'pregacao' %} sermons-desk-page{% endif %}">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="desk-topbar">
+    <div class="desk-topbar-inner">
+      <nav class="desk-crumbs" aria-label="Localização">
+        <a class="desk-back-link" href="{{ root_prefix }}"><span aria-hidden="true">←</span> Biblioteca</a>
+        <span class="desk-crumb-sep" aria-hidden="true">/</span>
+        <span class="desk-crumb-current">{{ title }}</span>
+      </nav>
+
+      <nav class="desk-section-nav" aria-label="Seções do acervo">
+        {% for nav in section_links %}
+        <a
+          class="desk-section-link{% if nav.active %} is-active{% endif %}"
+          href="{{ nav.href }}"
+          {% if nav.active %}aria-current="page"{% endif %}
+        >{{ nav.label }}{% if nav.active %}<span class="desk-section-indicator" aria-hidden="true"></span>{% endif %}</a>
+        {% endfor %}
+      </nav>
+
+      <div class="desk-topbar-actions">
+        <span class="desk-count" id="desk-count">{{ count_label }}</span>
+        <button
+          type="button"
+          class="theme-toggle-btn"
+          id="theme-toggle-btn"
+          aria-label="Ativar modo escuro"
+          aria-pressed="false"
+          title="Alternar modo claro/escuro"
+        >
+          <svg class="theme-icon theme-icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="theme-icon theme-icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="reading-desk" data-study-prefix="{{ study_prefix }}" data-catalog-scope="{{ catalog_scope }}">
+    {% if cards %}
+    <div class="desk-grid">
+      <aside class="desk-sidebar" aria-label="Índice de {{ title|lower }}">
+        <div class="desk-header">
+          <p class="eyebrow">{{ eyebrow }}</p>
+          <h1>{{ title }}</h1>
+          <p class="desk-lead">{{ desk_lead }}</p>
+        </div>
+
+        <div class="desk-search-wrap">
+          <svg class="desk-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            id="desk-search-input"
+            class="desk-search"
+            placeholder="{{ search_placeholder }}"
+            aria-label="{{ search_placeholder }}"
+            autocomplete="off"
+          >
+          <button
+            type="button"
+            class="desk-search-input-clear"
+            id="desk-search-input-clear"
+            aria-label="Limpar busca"
+            title="Limpar busca"
+            hidden
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        {% if catalog_scope == "all" %}
+        <div class="desk-filter-bar" role="group" aria-label="Filtrar por tipo de leitura">
+          {% for item in filter_counts %}
+          <button
+            type="button"
+            class="desk-filter-btn{% if item.type == 'all' %} is-active{% endif %}"
+            data-filter-type="{{ item.type }}"
+            aria-pressed="{{ 'true' if item.type == 'all' else 'false' }}"
+          >{{ item.label }} <span class="desk-filter-count">{{ item.count }}</span></button>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="desk-list" id="desk-list" role="listbox" aria-label="Lista de leituras">
+          {% for card in cards %}
+          <article
+            class="study-card desk-item desk-item--{{ card.tipo }}{% if loop.first %} is-selected{% endif %}"
+            data-item-index="{{ loop.index0 }}"
+            data-item-id="{{ card.id }}"
+            data-item-type="{{ card.tipo }}"
+          >
+            <button
+              type="button"
+              class="desk-trigger"
+              role="option"
+              aria-selected="{{ 'true' if loop.first else 'false' }}"
+              data-item-index="{{ loop.index0 }}"
+            >
+              {% if catalog_scope == "all" %}
+              <span class="desk-item-type-tag desk-item-type-tag--{{ card.tipo }}">{{ card.tipo_label }}</span>
+              {% endif %}
+              <span class="desk-item-title">{{ card.titulo }}</span>
+              <span class="desk-item-meta">
+                <span class="desk-item-info">{{ card.item_info }}</span>
+                {% if card.item_badge %}
+                <span class="desk-item-badge" aria-label="{{ card.item_badge_label }}">{{ card.item_badge }}</span>
+                {% endif %}
+              </span>
+            </button>
+          </article>
+          {% endfor %}
+        </div>
+
+        <div class="desk-search-empty" id="desk-search-empty" hidden>
+          <p>Nenhuma leitura encontrada para esse filtro.</p>
+          <button type="button" class="desk-clear-btn" id="desk-search-clear">Limpar filtros</button>
+        </div>
+      </aside>
+
+      <section class="desk-stage" id="desk-stage" aria-label="Prévia da leitura selecionada">
+        <div class="desk-mobile-sheet-bar">
+          <button type="button" class="desk-mobile-back" id="desk-mobile-back">
+            <span aria-hidden="true">←</span> Voltar à lista
+          </button>
+          <div class="desk-mobile-pager">
+            <button type="button" class="desk-pager-btn" id="desk-prev-btn" aria-label="Leitura anterior" disabled>
+              <span aria-hidden="true">←</span>
+            </button>
+            <span class="desk-position" id="desk-position">1/{{ cards|length }}</span>
+            <button type="button" class="desk-pager-btn" id="desk-next-btn" aria-label="Próxima leitura"{% if cards|length <= 1 %} disabled{% endif %}>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="desk-stage-frame">
+          <div class="desk-edge-nav desk-edge-nav--prev is-unavailable">
+            <button
+              type="button"
+              class="desk-edge-btn desk-edge-btn--prev"
+              id="desk-stage-prev"
+              aria-label="Leitura anterior"
+              title="Leitura anterior"
+              disabled
+              hidden
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="desk-sheet-stack">
+            <div class="desk-sheet-viewport" id="desk-sheet-viewport">
+              {% set active = cards[0] %}
+              <article class="desk-preview-sheet desk-preview-sheet--{{ active.tipo }}" id="desk-sheet" data-current-index="0" aria-live="polite">
+                <div class="desk-sheet-meta">
+                  <span class="desk-sheet-kicker">{{ active.sheet_kicker }}</span>
+                  {% if active.sheet_badge %}
+                  <span class="desk-sheet-badge">{{ active.sheet_badge }}</span>
+                  {% endif %}
+                </div>
+
+                <h2 class="desk-sheet-title">{{ active.titulo }}</h2>
+
+                {% if active.passagem or active.tema %}
+                <p class="desk-sheet-ref">
+                  {%- if active.tipo == "estudo_tematico" -%}
+                    {%- if active.tema -%}<strong>Tema:</strong> {{ active.tema }}{%- endif -%}
+                    {%- if active.tema and active.passagem %} · {% endif -%}
+                    {%- if active.passagem -%}<strong>Textos bíblicos:</strong> {{ active.passagem }}{%- endif -%}
+                  {%- else -%}
+                    {%- if active.passagem -%}<strong>Passagem:</strong> {{ active.passagem }}{%- endif -%}
+                    {%- if active.passagem and active.tema %} · {% endif -%}
+                    {%- if active.tema -%}<strong>Tema:</strong> {{ active.tema }}{%- endif -%}
+                  {%- endif -%}
+                </p>
+                {% endif %}
+
+                {% if active.resumo %}
+                <p class="desk-sheet-summary">{{ active.resumo }}</p>
+                {% endif %}
+
+                {% if active.estrutura %}
+                <hr class="desk-sheet-divider">
+                <div class="desk-sheet-outline">
+                  <h3>{{ active.outline_label }}</h3>
+                  <ol class="desk-sheet-outline-list{% if active.estrutura|length >= 5 %} desk-sheet-outline-list--two-col{% endif %}">
+                    {% for item in active.estrutura %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                  </ol>
+                </div>
+                {% endif %}
+
+                {% if active.origin_study or active.related_sermons %}
+                <div class="desk-sheet-related">
+                  {% if active.origin_study %}
+                  <span class="desk-sheet-related-label">Estudo base</span>
+                  <div class="desk-sheet-related-links">
+                    <a class="desk-sheet-related-link" href="{{ study_prefix }}{{ active.origin_study.html }}">{{ active.origin_study.titulo }} <span aria-hidden="true">→</span></a>
+                  </div>
+                  {% elif active.related_sermons %}
+                  <span class="desk-sheet-related-label">{% if active.related_sermons|length == 1 %}Pregação vinculada{% else %}Pregações vinculadas{% endif %}</span>
+                  <div class="desk-sheet-related-links">
+                    {% for sermon in active.related_sermons %}
+                    <a class="desk-sheet-related-link" href="{{ study_prefix }}{{ sermon.html }}">{{ sermon.titulo }}{% if sermon.revisao %} <span class="desk-sheet-related-rev">{{ sermon.revisao }}</span>{% endif %} <span aria-hidden="true">→</span></a>
+                    {% endfor %}
+                  </div>
+                  {% endif %}
+                </div>
+                {% endif %}
+
+                <div class="desk-sheet-actions">
+                  <div class="desk-sheet-cta-group">
+                    <a class="desk-sheet-primary-btn" href="{{ study_prefix }}{{ active.html }}">
+                      {{ active.cta_label }} <span aria-hidden="true">→</span>
+                    </a>
+                    {% if active.pdf %}
+                    <a
+                      class="desk-sheet-pdf-link"
+                      href="{{ study_prefix }}{{ active.pdf }}{% if active.get('pdf_version') %}?v={{ active.pdf_version }}{% endif %}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >Abrir PDF</a>
+                    {% endif %}
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="desk-edge-nav desk-edge-nav--next{% if cards|length <= 1 %} is-unavailable{% endif %}">
+            <button
+              type="button"
+              class="desk-edge-btn desk-edge-btn--next"
+              id="desk-stage-next"
+              aria-label="Próxima leitura"
+              title="Próxima leitura"
+              {% if cards|length <= 1 %}disabled hidden{% endif %}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="application/json" id="desk-catalog-data">{{ cards | tojson }}</script>
+    {% else %}
+    <div class="desk-empty">
+      <div class="empty-state">
+        <h3>Ainda não há leituras publicadas</h3>
+        <p>Esta seção ainda não tem leituras disponíveis.</p>
+        <a class="desk-sheet-primary-btn" href="todas.html">Explorar todo o acervo <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    {% endif %}
+  </main>
+</body>
+</html>

@@ -5,7 +5,7 @@
 
 {% block content %}
 <main id="conteudo" class="study-page">
-  <header class="hero hero--thematic{% if not hero_image %} hero--text-only{% endif %}">
+  <header class="hero hero--thematic{% if not hero_image %} hero--no-media hero--text-only{% endif %}">
     <div class="hero-copy">
       <p class="eyebrow">{{ metadata.tema }}</p>
       <h1>{{ metadata.titulo }}</h1>
@@ -34,7 +34,7 @@
     </div>
     {% if hero_image %}
     <figure class="hero-figure">
-      <img src="{{ hero_image.get('src') }}" alt="{{ hero_image.get('alt') or 'Imagem de apoio ao estudo temático' }}" decoding="async">
+      <img src="{{ hero_image.get('src') }}" alt="{{ hero_image.get('alt') or 'Imagem de apoio ao estudo temático' }}" decoding="sync" fetchpriority="high">
       {% if hero_image.get('legenda') %}<figcaption>{{ hero_image.get('legenda') }}</figcaption>{% endif %}
     </figure>
     {% endif %}
@@ -60,13 +60,21 @@
   <script type="application/json" id="study-review-data">{{ review_json|safe }}</script>
   {% endif %}
 
-  <footer class="site-footer">
+  <footer class="site-footer" aria-label="Créditos e navegação final">
     <div class="footer-inner">
-      <div class="footer-meta-primary">
-        <strong class="footer-study-title">{{ metadata.titulo }}</strong>
-        <span class="footer-study-meta">{{ metadata.tema }} · {{ metadata.traducao }}<span class="footer-meta-date"> · {{ metadata.data | date_br }}</span>{% if metadata.get("autor") %} · {{ metadata.get("autor") }}{% endif %}</span>
+      {% if credits.textual or credits.lexicons or credits.images %}
+      <div class="footer-colophon">
+        <p class="footer-colophon-label">Créditos e fontes</p>
+        {% include "components/credits.html.j2" %}
       </div>
-      {% include "components/credits.html.j2" %}
+      {% endif %}
+      <nav class="footer-nav" aria-label="Voltar ao acervo">
+        {% if section_nav is defined and section_nav %}
+        <a class="footer-nav-link" href="{{ section_nav.href }}"><span aria-hidden="true">←</span> Voltar para {{ section_nav.title }}</a>
+        <span class="footer-nav-sep" aria-hidden="true">·</span>
+        {% endif %}
+        <a class="footer-nav-link footer-nav-link--muted" href="{{ asset_prefix }}">Biblioteca</a>
+      </nav>
     </div>
   </footer>
 </main>

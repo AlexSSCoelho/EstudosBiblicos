@@ -29,18 +29,45 @@ def resolve_playwright_executable() -> str | None:
 
 
 def launch_playwright_chromium(playwright: Any) -> Any:
-    """Launch Chromium via Playwright, preferring a configured system binary when available."""
+    """Launch Chromium via Playwright, falling back to system Chrome/Edge if bundled Chromium is absent."""
     executable = resolve_playwright_executable()
-    launch_kwargs: dict[str, Any] = {"headless": True}
+    attempts: list[dict[str, Any]] = []
+    seen_paths: set[str] = set()
+
     if executable:
-        launch_kwargs["executable_path"] = executable
-        launch_kwargs["args"] = ["--no-sandbox", "--disable-dev-shm-usage"]
-    try:
-        return playwright.chromium.launch(**launch_kwargs)
-    except Exception:
-        if executable:
-            return playwright.chromium.launch(headless=True)
-        raise
+        seen_paths.add(str(Path(executable).resolve()))
+        attempts.append(
+            {
+                "headless": True,
+                "executable_path": executable,
+                "args": ["--no-sandbox", "--disable-dev-shm-usage"],
+            }
+        )
+
+    attempts.append({"headless": True})
+
+    for candidate in browser_candidates():
+        resolved = str(candidate.resolve())
+        if resolved in seen_paths:
+            continue
+        seen_paths.add(resolved)
+        attempts.append(
+            {
+                "headless": True,
+                "executable_path": str(candidate),
+                "args": ["--no-sandbox", "--disable-dev-shm-usage"],
+            }
+        )
+
+    last_exc: Exception | None = None
+    for kwargs in attempts:
+        try:
+            return playwright.chromium.launch(**kwargs)
+        except Exception as exc:
+            last_exc = exc
+    if last_exc is not None:
+        raise last_exc
+    return playwright.chromium.launch(headless=True)
 
 
 def browser_candidates() -> list[Path]:
@@ -131,7 +158,7 @@ class PdfBrowserSession:
                 format="A4",
                 print_background=True,
                 prefer_css_page_size=True,
-                outline=True,
+                outline=False,
                 tagged=True,
                 margin={"top": "0", "right": "0", "bottom": "0", "left": "0"},
             )
@@ -271,6 +298,7 @@ def inject_pdf_outlines(
         return page_idx, fit
 
     writer = PdfWriter(clone_from=reader)
+    writer._root_object.pop("/Outlines", None)
     writer.page_mode = "/UseOutlines"
     writer.add_metadata(
         {

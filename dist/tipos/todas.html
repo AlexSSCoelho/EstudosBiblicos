@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#20372a">
-  <meta name="description" content="Veja todos os estudos, devocionais, leituras temáticas e pregações em um só lugar.">
-  <title>Todas as leituras | Estudos Bíblicos</title>
+  <meta name="description" content="Todos os devocionais, estudos expositivos, estudos temáticos e pregações em uma só mesa de leitura.">
+  <title>Todo o acervo | Estudos Bíblicos</title>
   <script>
     (function () {
       try {
@@ -19,255 +19,546 @@
     })();
   </script>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/study.css?v=80161b83">
-  <link rel="stylesheet" href="../assets/print.css?v=3a137c06" media="print">
-  <script defer src="../assets/study.js?v=01ab79da"></script>
+  <link rel="stylesheet" href="../assets/study.css?v=9d5242b3">
+  <link rel="stylesheet" href="../assets/print.css?v=2f64a74e" media="print">
+  <script defer src="../assets/study.js?v=7b6bd9a7"></script>
 </head>
-<body class="library-page">
-  <main id="conteudo" class="library-shell">
-    <div class="library-top-bar">
-      <a class="library-back-link" href="../"><span aria-hidden="true">←</span> Voltar à biblioteca</a>
-      <button
-        type="button"
-        class="theme-toggle-btn"
-        id="theme-toggle-btn"
-        aria-label="Ativar modo escuro"
-        aria-pressed="false"
-        title="Alternar modo claro/escuro"
-      >
-        <svg class="theme-icon theme-icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
-        <svg class="theme-icon theme-icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-        </svg>
-      </button>
-    </div>
+<body class="library-page reading-desk-page desk-scope--all">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <header class="library-header">
-      <p class="eyebrow">Leituras bíblicas</p>
-      <h1>Todas as leituras</h1>
-      <p>Veja todos os estudos, devocionais, leituras temáticas e pregações em um só lugar.</p>
-    </header>
+  <header class="desk-topbar">
+    <div class="desk-topbar-inner">
+      <nav class="desk-crumbs" aria-label="Localização">
+        <a class="desk-back-link" href="../"><span aria-hidden="true">←</span> Biblioteca</a>
+        <span class="desk-crumb-sep" aria-hidden="true">/</span>
+        <span class="desk-crumb-current">Todo o acervo</span>
+      </nav>
 
-    <section class="library-list" aria-labelledby="library-title">
-      <div class="library-list-heading">
-        <h2 id="library-title">Leituras</h2>
-        <span>10 leituras disponíveis</span>
+      <nav class="desk-section-nav" aria-label="Seções do acervo">
+
+        <a
+          class="desk-section-link is-active"
+          href="todas.html"
+          aria-current="page"
+        >Todo o acervo<span class="desk-section-indicator" aria-hidden="true"></span></a>
+
+        <a
+          class="desk-section-link"
+          href="devocionais.html"
+
+        >Devocionais</a>
+
+        <a
+          class="desk-section-link"
+          href="estudos-expositivos.html"
+
+        >Expositivos</a>
+
+        <a
+          class="desk-section-link"
+          href="estudos-tematicos.html"
+
+        >Temáticos</a>
+
+        <a
+          class="desk-section-link"
+          href="pregacoes.html"
+
+        >Pregações</a>
+
+      </nav>
+
+      <div class="desk-topbar-actions">
+        <span class="desk-count" id="desk-count">10 leituras disponíveis</span>
+        <button
+          type="button"
+          class="theme-toggle-btn"
+          id="theme-toggle-btn"
+          aria-label="Ativar modo escuro"
+          aria-pressed="false"
+          title="Alternar modo claro/escuro"
+        >
+          <svg class="theme-icon theme-icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="theme-icon theme-icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
       </div>
-
-
-      <div class="study-cards">
-
-
-        <article class="study-card study-card--pregacao">
-  <div class="card-kicker">Pregação · R1</div>
-  <h3><a href="../estudos/pregacao-daniel-3-16-18/">A fidelidade inabalável</a></h3>
-  <p>Esboço de pregação sobre Daniel 3:16-18 a partir da fidelidade incondicional de Hananias, Misael e Azarias diante da estátua de Nabucodonosor e da fornalha ardente, com aplicações práticas sobre idolatria contemporânea e temor ao Senhor.</p>
-
-
-    <p class="card-reference"><strong>Passagem:</strong> Daniel 3:16-18 · <strong>Tema:</strong> Fidelidade incondicional a Deus</p>
-
-
-  <div class="card-footer">
-    <div class="card-meta">
-
-
-        <span>Pregada em 16/12/2026</span>
-
-
-
-      <a href="../estudos/pregacao-daniel-3-16-18/pregacao-daniel-3-16-18.pdf?v=ac6166ce34" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
     </div>
-  </div>
-</article>
+  </header>
 
-        <article class="study-card study-card--estudo_exegetico">
-  <div class="card-kicker">Estudo expositivo</div>
-  <h3><a href="../estudos/2-reis-5-14/">2 Reis 5.14: a descida ao Jordão, a palavra do profeta e a restauração completa de Naamã</a></h3>
-  <p>No clímax narrativo de 2 Reis 5, o comandante arameu Naamã abandona a indignação, desce ao Jordão e mergulha sete vezes conforme a palavra de Eliseu, recebendo uma restauração tão completa que sua pele se torna como a de um menino pequeno. A exegese do versículo examina o sentido da descida, da escolha do Jordão, do número sete, da submissão à palavra do homem de Deus e da purificação integral.</p>
+  <main id="conteudo" class="reading-desk" data-study-prefix="../" data-catalog-scope="all">
 
-  <p class="card-reference"><strong>Passagem:</strong> 2 Reis 5:14</p>
+    <div class="desk-grid">
+      <aside class="desk-sidebar" aria-label="Índice de todo o acervo">
+        <div class="desk-header">
+          <p class="eyebrow">Acervo completo</p>
+          <h1>Todo o acervo</h1>
+          <p class="desk-lead">Devocionais, estudos expositivos, temáticos e pregações reunidos.</p>
+        </div>
 
-  <div class="card-footer">
-    <div class="card-meta">
+        <div class="desk-search-wrap">
+          <svg class="desk-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            id="desk-search-input"
+            class="desk-search"
+            placeholder="Buscar por título ou passagem..."
+            aria-label="Buscar por título ou passagem..."
+            autocomplete="off"
+          >
+          <button
+            type="button"
+            class="desk-search-input-clear"
+            id="desk-search-input-clear"
+            aria-label="Limpar busca"
+            title="Limpar busca"
+            hidden
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
 
-        <span>Publicado em 15/12/2026</span>
+
+        <div class="desk-filter-bar" role="group" aria-label="Filtrar por tipo de leitura">
+
+          <button
+            type="button"
+            class="desk-filter-btn is-active"
+            data-filter-type="all"
+            aria-pressed="true"
+          >Todos <span class="desk-filter-count">10</span></button>
+
+          <button
+            type="button"
+            class="desk-filter-btn"
+            data-filter-type="devocional"
+            aria-pressed="false"
+          >Devocionais <span class="desk-filter-count">1</span></button>
+
+          <button
+            type="button"
+            class="desk-filter-btn"
+            data-filter-type="estudo_exegetico"
+            aria-pressed="false"
+          >Expositivos <span class="desk-filter-count">5</span></button>
+
+          <button
+            type="button"
+            class="desk-filter-btn"
+            data-filter-type="estudo_tematico"
+            aria-pressed="false"
+          >Temáticos <span class="desk-filter-count">1</span></button>
+
+          <button
+            type="button"
+            class="desk-filter-btn"
+            data-filter-type="pregacao"
+            aria-pressed="false"
+          >Pregações <span class="desk-filter-count">3</span></button>
+
+        </div>
 
 
-      <a href="../estudos/2-reis-5-14/2-reis-5-14.pdf?v=676450aab5" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+        <div class="desk-list" id="desk-list" role="listbox" aria-label="Lista de leituras">
+
+          <article
+            class="study-card desk-item desk-item--pregacao is-selected"
+            data-item-index="0"
+            data-item-id="pregacao-daniel-3-16-18"
+            data-item-type="pregacao"
+          >
+            <button
+              type="button"
+              class="desk-trigger"
+              role="option"
+              aria-selected="true"
+              data-item-index="0"
+            >
+
+              <span class="desk-item-type-tag desk-item-type-tag--pregacao">Pregação</span>
+
+              <span class="desk-item-title">A fidelidade inabalável</span>
+              <span class="desk-item-meta">
+                <span class="desk-item-info">Daniel 3:16-18 · 16/12/2026</span>
+
+                <span class="desk-item-badge" aria-label="Revisão R1">R1</span>
+
+              </span>
+            </button>
+          </article>
+
+          <article
+            class="study-card desk-item desk-item--estudo_exegetico"
+            data-item-index="1"
+            data-item-id="2-reis-5-14"
+            data-item-type="estudo_exegetico"
+          >
+            <button
+              type="button"
+              class="desk-trigger"
+              role="option"
+              aria-selected="false"
+              data-item-index="1"
+            >
+
+              <span class="desk-item-type-tag desk-item-type-tag--estudo_exegetico">Estudo expositivo</span>
+
+              <span class="desk-item-title">2 Reis 5.14: a descida ao Jordão, a palavra do profeta e a restauração completa de Naamã</span>
+              <span class="desk-item-meta">
+                <span class="desk-item-info">2 Reis 5:14 · 15/12/2026</span>
+
+                <span class="desk-item-badge" aria-label="Tradução ACF">ACF</span>
+
+              </span>
+            </button>
+          </article>
+
+          <article
+            class="study-card desk-item desk-item--estudo_exegetico"
+            data-item-index="2"
+            data-item-id="lucas-13-6-9"
+            data-item-type="estudo_exegetico"
+          >
+            <button
+              type="button"
+              class="desk-trigger"
+              role="option"
+              aria-selected="false"
+              data-item-index="2"
+            >
+
+              <span class="desk-item-type-tag desk-item-type-tag--estudo_exegetico">Estudo expositivo</span>
+
+              <span class="desk-item-title">Lucas 13.6–9: a figueira na vinha, a paciência intercessora e a urgência do fruto</span>
+              <span class="desk-item-meta">
+                <span class="desk-item-info">Lucas 13:6-9 · 06/12/2026</span>
+
+                <span class="desk-item-badge" aria-label="Tradução ACF">ACF</span>
+
+              </span>
+            </button>
+          </article>
+
+          <article
+            class="study-card desk-item desk-item--estudo_exegetico"
+            data-item-index="3"
+            data-item-id="mateus-24-3-14"
+            data-item-type="estudo_exegetico"
+          >
+            <button
+              type="button"
+              class="desk-trigger"
+              role="option"
+              aria-selected="false"
+              data-item-index="3"
+            >
+
+              <span class="desk-item-type-tag desk-item-type-tag--estudo_exegetico">Estudo expositivo</span>
+
+              <span class="desk-item-title">Mateus 24.3–14: o princípio das dores, o engano messiânico e a missão do Reino</span>
+              <span class="desk-item-meta">
+                <span class="desk-item-info">Mateus 24:3-14 · 14/11/2026</span>
+
+                <span class="desk-item-badge" aria-label="Tradução ACF">ACF</span>
+
+              </span>
+            </button>
+          </article>
+
+          <article
+            class="study-card desk-item desk-item--estudo_exegetico"
+            data-item-index="4"
+            data-item-id="daniel-3-16-18"
+            data-item-type="estudo_exegetico"
+          >
+            <button
+              type="button"
+              class="desk-trigger"
+              role="option"
+              aria-selected="false"
+              data-item-index="4"
+            >
+
+              <span class="desk-item-type-tag desk-item-type-tag--estudo_exegetico">Estudo expositivo</span>
+
+              <span class="desk-item-title">Daniel 3.16–18: fidelidade sem barganha diante da fornalha</span>
+              <span class="desk-item-meta">
+                <span class="desk-item-info">Daniel 3:16-18 · 11/11/2026</span>
+
+                <span class="desk-item-badge" aria-label="Tradução ACF">ACF</span>
+
+              </span>
+            </button>
+          </article>
+
+          <article
+            class="study-card desk-item desk-item--estudo_tematico"
+            data-item-index="5"
+            data-item-id="a-imutabilidade-de-deus"
+            data-item-type="estudo_tematico"
+          >
+            <button
+              type="button"
+              class="desk-trigger"
+              role="option"
+              aria-selected="false"
+              data-item-index="5"
+            >
+
+              <span class="desk-item-type-tag desk-item-type-tag--estudo_tematico">Estudo temático</span>
+
+              <span class="desk-item-title">A imutabilidade de Deus: fidelidade e ação na história</span>
+              <span class="desk-item-meta">
+                <span class="desk-item-info">Teologia Própria · Atributos Divinos · 10/09/2026</span>
+
+                <span class="desk-item-badge" aria-label="Tradução ACF">ACF</span>
+
+              </span>
+            </button>
+          </article>
+
+          <article
+            class="study-card desk-item desk-item--devocional"
+            data-item-index="6"
+            data-item-id="romanos-12-2-devocional"
+            data-item-type="devocional"
+          >
+            <button
+              type="button"
+              class="desk-trigger"
+              role="option"
+              aria-selected="false"
+              data-item-index="6"
+            >
+
+              <span class="desk-item-type-tag desk-item-type-tag--devocional">Devocional</span>
+
+              <span class="desk-item-title">Não Moldados pelo Mundo: A Mente Renovada e a Vontade de Deus</span>
+              <span class="desk-item-meta">
+                <span class="desk-item-info">Romanos 12.2 · 23/08/2026</span>
+
+                <span class="desk-item-badge" aria-label="Tradução ACF">ACF</span>
+
+              </span>
+            </button>
+          </article>
+
+          <article
+            class="study-card desk-item desk-item--estudo_exegetico"
+            data-item-index="7"
+            data-item-id="filipenses-4-6-9"
+            data-item-type="estudo_exegetico"
+          >
+            <button
+              type="button"
+              class="desk-trigger"
+              role="option"
+              aria-selected="false"
+              data-item-index="7"
+            >
+
+              <span class="desk-item-type-tag desk-item-type-tag--estudo_exegetico">Estudo expositivo</span>
+
+              <span class="desk-item-title">Filipenses: alegria com os pés no chão</span>
+              <span class="desk-item-meta">
+                <span class="desk-item-info">Filipenses 4:6-9 · 19/07/2026</span>
+
+                <span class="desk-item-badge" aria-label="Tradução ACF">ACF</span>
+
+              </span>
+            </button>
+          </article>
+
+          <article
+            class="study-card desk-item desk-item--pregacao"
+            data-item-index="8"
+            data-item-id="a-oracao-do-pai-nosso"
+            data-item-type="pregacao"
+          >
+            <button
+              type="button"
+              class="desk-trigger"
+              role="option"
+              aria-selected="false"
+              data-item-index="8"
+            >
+
+              <span class="desk-item-type-tag desk-item-type-tag--pregacao">Pregação</span>
+
+              <span class="desk-item-title">A Oração do Pai Nosso</span>
+              <span class="desk-item-meta">
+                <span class="desk-item-info">Mateus 6.9-13</span>
+
+                <span class="desk-item-badge" aria-label="Revisão R1">R1</span>
+
+              </span>
+            </button>
+          </article>
+
+          <article
+            class="study-card desk-item desk-item--pregacao"
+            data-item-index="9"
+            data-item-id="o-deus-que-nunca-muda"
+            data-item-type="pregacao"
+          >
+            <button
+              type="button"
+              class="desk-trigger"
+              role="option"
+              aria-selected="false"
+              data-item-index="9"
+            >
+
+              <span class="desk-item-type-tag desk-item-type-tag--pregacao">Pregação</span>
+
+              <span class="desk-item-title">O Deus Que Nunca Muda</span>
+              <span class="desk-item-meta">
+                <span class="desk-item-info">Imutabilidade de Deus</span>
+
+                <span class="desk-item-badge" aria-label="Revisão R1">R1</span>
+
+              </span>
+            </button>
+          </article>
+
+        </div>
+
+        <div class="desk-search-empty" id="desk-search-empty" hidden>
+          <p>Nenhuma leitura encontrada para esse filtro.</p>
+          <button type="button" class="desk-clear-btn" id="desk-search-clear">Limpar filtros</button>
+        </div>
+      </aside>
+
+      <section class="desk-stage" id="desk-stage" aria-label="Prévia da leitura selecionada">
+        <div class="desk-mobile-sheet-bar">
+          <button type="button" class="desk-mobile-back" id="desk-mobile-back">
+            <span aria-hidden="true">←</span> Voltar à lista
+          </button>
+          <div class="desk-mobile-pager">
+            <button type="button" class="desk-pager-btn" id="desk-prev-btn" aria-label="Leitura anterior" disabled>
+              <span aria-hidden="true">←</span>
+            </button>
+            <span class="desk-position" id="desk-position">1/10</span>
+            <button type="button" class="desk-pager-btn" id="desk-next-btn" aria-label="Próxima leitura">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="desk-stage-frame">
+          <div class="desk-edge-nav desk-edge-nav--prev is-unavailable">
+            <button
+              type="button"
+              class="desk-edge-btn desk-edge-btn--prev"
+              id="desk-stage-prev"
+              aria-label="Leitura anterior"
+              title="Leitura anterior"
+              disabled
+              hidden
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="desk-sheet-stack">
+            <div class="desk-sheet-viewport" id="desk-sheet-viewport">
+
+              <article class="desk-preview-sheet desk-preview-sheet--pregacao" id="desk-sheet" data-current-index="0" aria-live="polite">
+                <div class="desk-sheet-meta">
+                  <span class="desk-sheet-kicker">Pregada em 16/12/2026</span>
+
+                  <span class="desk-sheet-badge">Revisão R1</span>
+
+                </div>
+
+                <h2 class="desk-sheet-title">A fidelidade inabalável</h2>
+
+
+                <p class="desk-sheet-ref"><strong>Passagem:</strong> Daniel 3:16-18 · <strong>Tema:</strong> Fidelidade incondicional a Deus</p>
+
+
+
+                <p class="desk-sheet-summary">Esboço de pregação sobre Daniel 3:16-18 a partir da fidelidade incondicional de Hananias, Misael e Azarias diante da estátua de Nabucodonosor e da fornalha ardente, com aplicações práticas sobre idolatria contemporânea e temor ao Senhor.</p>
+
+
+
+                <hr class="desk-sheet-divider">
+                <div class="desk-sheet-outline">
+                  <h3>Estrutura do esboço</h3>
+                  <ol class="desk-sheet-outline-list">
+
+                    <li>Introdução</li>
+
+                    <li>Desenvolvimento</li>
+
+                    <li>Conclusão e aplicações</li>
+
+                  </ol>
+                </div>
+
+
+
+                <div class="desk-sheet-related">
+
+                  <span class="desk-sheet-related-label">Estudo base</span>
+                  <div class="desk-sheet-related-links">
+                    <a class="desk-sheet-related-link" href="../estudos/daniel-3-16-18/">Daniel 3.16–18: fidelidade sem barganha diante da fornalha <span aria-hidden="true">→</span></a>
+                  </div>
+
+                </div>
+
+
+                <div class="desk-sheet-actions">
+                  <div class="desk-sheet-cta-group">
+                    <a class="desk-sheet-primary-btn" href="../estudos/pregacao-daniel-3-16-18/">
+                      Abrir para leitura <span aria-hidden="true">→</span>
+                    </a>
+
+                    <a
+                      class="desk-sheet-pdf-link"
+                      href="../estudos/pregacao-daniel-3-16-18/pregacao-daniel-3-16-18.pdf?v=3766624300"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >Abrir PDF</a>
+
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="desk-edge-nav desk-edge-nav--next">
+            <button
+              type="button"
+              class="desk-edge-btn desk-edge-btn--next"
+              id="desk-stage-next"
+              aria-label="Próxima leitura"
+              title="Próxima leitura"
+
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
-  </div>
-</article>
 
-        <article class="study-card study-card--estudo_exegetico">
-  <div class="card-kicker">Estudo expositivo</div>
-  <h3><a href="../estudos/lucas-13-6-9/">Lucas 13.6–9: a figueira na vinha, a paciência intercessora e a urgência do fruto</a></h3>
-  <p>Logo após desfazer leituras apressadas sobre tragédias súbitas e conclamar seus ouvintes ao arrependimento (Lc 13.1–5), Jesus narra a parábola da figueira plantada em uma vinha que há três anos frustra a busca do proprietário. Entre a sentença justa de corte e o pedido do vinhateiro por mais um ano de cuidado intensivo, a passagem mantém em tensão deliberada a paciência que ainda dá tempo e o prazo real que não permite adiar o fruto.</p>
+    <script type="application/json" id="desk-catalog-data">[{"cta_label": "Abrir para leitura", "data": "2026-12-16", "data_formatada": "16/12/2026", "estrutura": ["Introdu\u00e7\u00e3o", "Desenvolvimento", "Conclus\u00e3o e aplica\u00e7\u00f5es"], "fonte": "Prega\u00e7\u00f5es/2026-12-16 - Daniel 3.16-18 - Prega\u00e7\u00e3o/estudo.md", "has_review": false, "homiletica": false, "html": "estudos/pregacao-daniel-3-16-18/", "id": "pregacao-daniel-3-16-18", "igreja": "", "item_badge": "R1", "item_badge_label": "Revis\u00e3o R1", "item_info": "Daniel 3:16-18 \u00b7 16/12/2026", "origin_study": {"html": "estudos/daniel-3-16-18/", "id": "daniel-3-16-18", "titulo": "Daniel 3.16\u201318: fidelidade sem barganha diante da fornalha"}, "outline_label": "Estrutura do esbo\u00e7o", "passagem": "Daniel 3:16-18", "pdf": "estudos/pregacao-daniel-3-16-18/pregacao-daniel-3-16-18.pdf", "pdf_version": "3766624300", "related_sermons": [], "resumo": "Esbo\u00e7o de prega\u00e7\u00e3o sobre Daniel 3:16-18 a partir da fidelidade incondicional de Hananias, Misael e Azarias diante da est\u00e1tua de Nabucodonosor e da fornalha ardente, com aplica\u00e7\u00f5es pr\u00e1ticas sobre idolatria contempor\u00e2nea e temor ao Senhor.", "revisao": "R1", "revisao_numero": 1, "revisoes": [{"data_formatada": "16/12/2026", "html": "estudos/pregacao-daniel-3-16-18/", "id": "pregacao-daniel-3-16-18", "igreja": "", "pdf": "estudos/pregacao-daniel-3-16-18/pregacao-daniel-3-16-18.pdf", "revisao": "R1"}], "revisoes_total": 1, "sermao_id": "pregacao-daniel-3-16-18", "sheet_badge": "Revis\u00e3o R1", "sheet_kicker": "Pregada em 16/12/2026", "status": "rascunho", "tags": [], "tema": "Fidelidade incondicional a Deus", "tipo": "pregacao", "tipo_label": "Prega\u00e7\u00e3o", "titulo": "A fidelidade inabal\u00e1vel", "traducao": "", "traducao_inferida": false}, {"cta_label": "Abrir estudo", "data": "2026-12-15", "data_formatada": "15/12/2026", "estrutura": ["S\u00edria e Israel no ciclo de Eliseu: cen\u00e1rio hist\u00f3rico e tens\u00e3o narrativa", "Exegese de 2 Reis 5.14", "S\u00edntese teol\u00f3gica, horizonte can\u00f4nico e implica\u00e7\u00f5es pastorais"], "fonte": "Prega\u00e7\u00f5es/2026-12-15 - 2 Reis 5.14 - Estudo expositivo/estudo.md", "has_review": true, "homiletica": false, "html": "estudos/2-reis-5-14/", "id": "2-reis-5-14", "igreja": "", "item_badge": "ACF", "item_badge_label": "Tradu\u00e7\u00e3o ACF", "item_info": "2 Reis 5:14 \u00b7 15/12/2026", "origin_study": null, "outline_label": "Estrutura do estudo", "passagem": "2 Reis 5:14", "pdf": "estudos/2-reis-5-14/2-reis-5-14.pdf", "pdf_version": "dcaed767bd", "related_sermons": [], "resumo": "No cl\u00edmax narrativo de 2 Reis 5, o comandante arameu Naam\u00e3 abandona a indigna\u00e7\u00e3o, desce ao Jord\u00e3o e mergulha sete vezes conforme a palavra de Eliseu, recebendo uma restaura\u00e7\u00e3o t\u00e3o completa que sua pele se torna como a de um menino pequeno. A exegese do vers\u00edculo examina o sentido da descida, da escolha do Jord\u00e3o, do n\u00famero sete, da submiss\u00e3o \u00e0 palavra do homem de Deus e da purifica\u00e7\u00e3o integral.", "revisao": "", "revisao_numero": 0, "revisoes": [], "revisoes_total": 0, "sermao_id": "", "sheet_badge": "ACF \u00b7 Revis\u00e3o ativa", "sheet_kicker": "Estudo expositivo \u00b7 15/12/2026", "status": "revisado", "tags": ["2-Reis", "Eliseu", "Naama", "Jordao", "obediencia", "graca", "purificacao"], "tema": "Soberania divina sobre as na\u00e7\u00f5es, humildade diante da palavra prof\u00e9tica, purifica\u00e7\u00e3o graciosa e restaura\u00e7\u00e3o integral", "tipo": "estudo_exegetico", "tipo_label": "Estudo expositivo", "titulo": "2 Reis 5.14: a descida ao Jord\u00e3o, a palavra do profeta e a restaura\u00e7\u00e3o completa de Naam\u00e3", "traducao": "ACF", "traducao_inferida": false}, {"cta_label": "Abrir estudo", "data": "2026-12-06", "data_formatada": "06/12/2026", "estrutura": ["A subida para Jerusal\u00e9m, o impacto de Lucas 13.1\u20135 e a vinha da Judeia", "Exegese de Lucas 13.6\u20139", "S\u00edntese teol\u00f3gica, horizonte can\u00f4nico e implica\u00e7\u00f5es pastorais"], "fonte": "Prega\u00e7\u00f5es/2026-12-06 - Lucas 13.6-9 - Estudo expositivo/estudo.md", "has_review": true, "homiletica": false, "html": "estudos/lucas-13-6-9/", "id": "lucas-13-6-9", "igreja": "", "item_badge": "ACF", "item_badge_label": "Tradu\u00e7\u00e3o ACF", "item_info": "Lucas 13:6-9 \u00b7 06/12/2026", "origin_study": null, "outline_label": "Estrutura do estudo", "passagem": "Lucas 13:6-9", "pdf": "estudos/lucas-13-6-9/lucas-13-6-9.pdf", "pdf_version": "763e394289", "related_sermons": [], "resumo": "Logo ap\u00f3s desfazer leituras apressadas sobre trag\u00e9dias s\u00fabitas e conclamar seus ouvintes ao arrependimento (Lc 13.1\u20135), Jesus narra a par\u00e1bola da figueira plantada em uma vinha que h\u00e1 tr\u00eas anos frustra a busca do propriet\u00e1rio. Entre a senten\u00e7a justa de corte e o pedido do vinhateiro por mais um ano de cuidado intensivo, a passagem mant\u00e9m em tens\u00e3o deliberada a paci\u00eancia que ainda d\u00e1 tempo e o prazo real que n\u00e3o permite adiar o fruto.", "revisao": "", "revisao_numero": 0, "revisoes": [], "revisoes_total": 0, "sermao_id": "", "sheet_badge": "ACF \u00b7 Revis\u00e3o ativa", "sheet_kicker": "Estudo expositivo \u00b7 06/12/2026", "status": "revisado", "tags": ["Lucas", "parabolas", "arrependimento", "paciencia-divina", "juizo"], "tema": "Longanimidade divina, intercess\u00e3o mediadora, responsabilidade pactual e urg\u00eancia do arrependimento", "tipo": "estudo_exegetico", "tipo_label": "Estudo expositivo", "titulo": "Lucas 13.6\u20139: a figueira na vinha, a paci\u00eancia intercessora e a urg\u00eancia do fruto", "traducao": "ACF", "traducao_inferida": false}, {"cta_label": "Abrir estudo", "data": "2026-11-14", "data_formatada": "14/11/2026", "estrutura": ["Jerusal\u00e9m, o complexo herodiano e o fermento apocal\u00edptico do primeiro s\u00e9culo", "A estrutura do Discurso das Oliveiras e a delimita\u00e7\u00e3o de Mateus 24.3\u201314", "Exegese de Mateus 24.3\u201314", "S\u00edntese teol\u00f3gica, horizonte can\u00f4nico e implica\u00e7\u00f5es pastorais"], "fonte": "Prega\u00e7\u00f5es/2026-11-14 - Mateus 24.3-14 - Estudo expositivo/estudo.md", "has_review": true, "homiletica": false, "html": "estudos/mateus-24-3-14/", "id": "mateus-24-3-14", "igreja": "", "item_badge": "ACF", "item_badge_label": "Tradu\u00e7\u00e3o ACF", "item_info": "Mateus 24:3-14 \u00b7 14/11/2026", "origin_study": null, "outline_label": "Estrutura do estudo", "passagem": "Mateus 24:3-14", "pdf": "estudos/mateus-24-3-14/mateus-24-3-14.pdf", "pdf_version": "27bb3557b6", "related_sermons": [], "resumo": "No Monte das Oliveiras, diante do an\u00fancio da ru\u00edna do templo e da ansiedade dos disc\u00edpulos por sinais do fim, Jesus desfaz o sensacionalismo apocal\u00edptico, adverte contra messias impostores e falsos profetas, interpreta as convuls\u00f5es da hist\u00f3ria como princ\u00edpio de dores e estabelece a prega\u00e7\u00e3o do evangelho do Reino a todas as na\u00e7\u00f5es como o verdadeiro horizonte que antecede o fim.", "revisao": "", "revisao_numero": 0, "revisoes": [], "revisoes_total": 0, "sermao_id": "", "sheet_badge": "ACF \u00b7 Revis\u00e3o ativa", "sheet_kicker": "Estudo expositivo \u00b7 14/11/2026", "status": "revisado", "tags": ["Mateus", "escatologia", "discurso-das-oliveiras", "perseveranca", "missao"], "tema": "Escatologia do Reino, discernimento diante de falsos messias, perseveran\u00e7a na tribula\u00e7\u00e3o e miss\u00e3o universal", "tipo": "estudo_exegetico", "tipo_label": "Estudo expositivo", "titulo": "Mateus 24.3\u201314: o princ\u00edpio das dores, o engano messi\u00e2nico e a miss\u00e3o do Reino", "traducao": "ACF", "traducao_inferida": false}, {"cta_label": "Abrir estudo", "data": "2026-11-11", "data_formatada": "11/11/2026", "estrutura": ["Babil\u00f4nia, ex\u00edlio e o projeto imperial de assimila\u00e7\u00e3o", "O movimento de Daniel 3.1\u201330: da campina de Dura \u00e0 fornalha", "Exegese de Daniel 3.16\u201318", "S\u00edntese teol\u00f3gica, horizonte can\u00f4nico e implica\u00e7\u00f5es pastorais"], "fonte": "Prega\u00e7\u00f5es/2026-11-11 - Daniel 3.16-18 - Estudo expositivo/estudo.md", "has_review": true, "homiletica": false, "html": "estudos/daniel-3-16-18/", "id": "daniel-3-16-18", "igreja": "", "item_badge": "ACF", "item_badge_label": "Tradu\u00e7\u00e3o ACF", "item_info": "Daniel 3:16-18 \u00b7 11/11/2026", "origin_study": null, "outline_label": "Estrutura do estudo", "passagem": "Daniel 3:16-18", "pdf": "estudos/daniel-3-16-18/daniel-3-16-18.pdf", "pdf_version": "5d742cdd6a", "related_sermons": [{"html": "estudos/pregacao-daniel-3-16-18/", "id": "pregacao-daniel-3-16-18", "revisao": "R1", "titulo": "A fidelidade inabal\u00e1vel"}], "resumo": "Na campina de Dura, diante do ultimato de Nabucodonosor e da fornalha acesa, Hananias, Misael e Azarias afirmam o poder de Deus para livr\u00e1-los e recusam a idolatria mesmo sem garantia de livramento.", "revisao": "", "revisao_numero": 0, "revisoes": [], "revisoes_total": 0, "sermao_id": "", "sheet_badge": "ACF \u00b7 Revis\u00e3o ativa", "sheet_kicker": "Estudo expositivo \u00b7 11/11/2026", "status": "revisado", "tags": ["Daniel", "ex\u00edlio", "idolatria", "fidelidade", "soberania-de-deus"], "tema": "Soberania divina, idolatria imperial e obedi\u00eancia incondicional", "tipo": "estudo_exegetico", "tipo_label": "Estudo expositivo", "titulo": "Daniel 3.16\u201318: fidelidade sem barganha diante da fornalha", "traducao": "ACF", "traducao_inferida": false}, {"cta_label": "Abrir estudo", "data": "2026-09-10", "data_formatada": "10/09/2026", "estrutura": ["O Deus que permanece e responde", "Malaquias 3.1\u20136: a alian\u00e7a que preserva os filhos de Jac\u00f3", "1 Samuel 15.10\u201335: o pesar de Deus e a senten\u00e7a sobre Saul", "Salmo 102.1\u201328: o Criador diante da transitoriedade da cria\u00e7\u00e3o", "Tiago 1.12\u201318: o Pai das luzes e a const\u00e2ncia da bondade", "Hebreus 6.13\u201320 e 13.7\u20139: promessa, juramento e o Cristo que permanece", "O que essa const\u00e2ncia permite esperar"], "fonte": "Prega\u00e7\u00f5es/2026-09-10 - A Imutabilidade de Deus - Estudo tem\u00e1tico/estudo.md", "has_review": true, "homiletica": false, "html": "estudos/a-imutabilidade-de-deus/", "id": "a-imutabilidade-de-deus", "igreja": "", "item_badge": "ACF", "item_badge_label": "Tradu\u00e7\u00e3o ACF", "item_info": "Teologia Pr\u00f3pria \u00b7 Atributos Divinos \u00b7 10/09/2026", "origin_study": null, "outline_label": "Percurso do tema", "passagem": "Ml 3.1-6; 1Sm 15.10-35; Sl 102.1-28; Tg 1.12-18; Hb 6.13-20; Hb 13.7-9", "pdf": "estudos/a-imutabilidade-de-deus/a-imutabilidade-de-deus.pdf", "pdf_version": "25430b3447", "related_sermons": [{"html": "estudos/o-deus-que-nunca-muda/", "id": "o-deus-que-nunca-muda", "revisao": "R1", "titulo": "O Deus Que Nunca Muda"}], "resumo": "Malaquias, Samuel, o salmista, Tiago e Hebreus examinam a const\u00e2ncia divina diante da culpa, do sofrimento, da tenta\u00e7\u00e3o e da espera.", "revisao": "", "revisao_numero": 0, "revisoes": [], "revisoes_total": 0, "sermao_id": "", "sheet_badge": "ACF \u00b7 Revis\u00e3o ativa", "sheet_kicker": "Estudo tem\u00e1tico \u00b7 10/09/2026", "status": "revisado", "tags": ["atributos-de-deus", "teologia-propria", "teologia-biblica", "perseveranca"], "tema": "Teologia Pr\u00f3pria \u00b7 Atributos Divinos", "tipo": "estudo_tematico", "tipo_label": "Estudo tem\u00e1tico", "titulo": "A imutabilidade de Deus: fidelidade e a\u00e7\u00e3o na hist\u00f3ria", "traducao": "ACF", "traducao_inferida": false}, {"cta_label": "Ler devocional", "data": "2026-08-23", "data_formatada": "23/08/2026", "estrutura": ["A f\u00f4rma invis\u00edvel de um imp\u00e9rio e a gravidade de ceder sem perceber.", "Do molde exterior \u00e0 metamorfose da alma.", "A vontade que s\u00f3 se comprova caminhando.", "A quietude da alma e a sondagem do cora\u00e7\u00e3o."], "fonte": "Prega\u00e7\u00f5es/2026-08-23 - Romanos 12.2 - Devocional/estudo.md", "has_review": false, "homiletica": false, "html": "estudos/romanos-12-2-devocional/", "id": "romanos-12-2-devocional", "igreja": "", "item_badge": "ACF", "item_badge_label": "Tradu\u00e7\u00e3o ACF", "item_info": "Romanos 12.2 \u00b7 23/08/2026", "origin_study": null, "outline_label": "Caminho da medita\u00e7\u00e3o", "passagem": "Romanos 12.2", "pdf": "estudos/romanos-12-2-devocional/romanos-12-2-devocional.pdf", "pdf_version": "bda528d3e8", "related_sermons": [], "resumo": "Uma medita\u00e7\u00e3o pastoral sobre a press\u00e3o dos padr\u00f5es deste s\u00e9culo, a transforma\u00e7\u00e3o pela renova\u00e7\u00e3o do entendimento e a obedi\u00eancia que discerne a vontade de Deus.", "revisao": "", "revisao_numero": 0, "revisoes": [], "revisoes_total": 0, "sermao_id": "", "sheet_badge": "ACF", "sheet_kicker": "Devocional \u00b7 23/08/2026", "status": "revisado", "tags": ["Romanos", "renovacao-da-mente", "discernimento", "devocional"], "tema": "Renova\u00e7\u00e3o da mente e discernimento da vontade de Deus", "tipo": "devocional", "tipo_label": "Devocional", "titulo": "N\u00e3o Moldados pelo Mundo: A Mente Renovada e a Vontade de Deus", "traducao": "ACF", "traducao_inferida": false}, {"cta_label": "Abrir estudo", "data": "2026-07-19", "data_formatada": "19/07/2026", "estrutura": ["Filipos: col\u00f4nia romana e ber\u00e7o da igreja", "Paulo na pris\u00e3o: ocasi\u00e3o, autoria e envio da carta", "O argumento da carta at\u00e9 Filipenses 4.6\u20139", "Exegese de Filipenses 4.6\u20139", "S\u00edntese teol\u00f3gica e horizonte pastoral"], "fonte": "Prega\u00e7\u00f5es/2026-07-19 - Filipenses 4.6-9 - IPR Parana\u00edba-MS/estudo.md", "has_review": true, "homiletica": true, "html": "estudos/filipenses-4-6-9/", "id": "filipenses-4-6-9", "igreja": "IPR Parana\u00edba-MS", "item_badge": "ACF", "item_badge_label": "Tradu\u00e7\u00e3o ACF", "item_info": "Filipenses 4:6-9 \u00b7 19/07/2026", "origin_study": null, "outline_label": "Estrutura do estudo", "passagem": "Filipenses 4:6-9", "pdf": "estudos/filipenses-4-6-9/filipenses-4-6-9.pdf", "pdf_version": "090a5305ae", "related_sermons": [], "resumo": "Escrita da pris\u00e3o para uma igreja parceira, a carta ensina uma comunidade pressionada a permanecer unida, pensar segundo o evangelho e transformar a f\u00e9 em pr\u00e1tica.", "revisao": "", "revisao_numero": 0, "revisoes": [], "revisoes_total": 0, "sermao_id": "", "sheet_badge": "ACF \u00b7 Revis\u00e3o ativa", "sheet_kicker": "Estudo expositivo \u00b7 19/07/2026 \u00b7 IPR Parana\u00edba-MS", "status": "revisado", "tags": ["Filipenses", "ora\u00e7\u00e3o", "paz", "discipulado"], "tema": "Ora\u00e7\u00e3o, paz, discernimento e pr\u00e1tica do evangelho", "tipo": "estudo_exegetico", "tipo_label": "Estudo expositivo", "titulo": "Filipenses: alegria com os p\u00e9s no ch\u00e3o", "traducao": "ACF", "traducao_inferida": false}, {"cta_label": "Abrir para leitura", "data": "", "data_formatada": "", "estrutura": ["Pai nosso, que est\u00e1s nos c\u00e9us", "Santificado seja o teu nome", "Venha o teu reino", "Seja feita a tua vontade, assim na terra como nos c\u00e9us", "O p\u00e3o nosso de cada dia nos d\u00e1 hoje", "Perdoa-nos as nossas d\u00edvidas", "N\u00e3o nos deixes cair em tenta\u00e7\u00e3o, mas livra-nos do mal", "Porque teu \u00e9 o reino, e o poder, e a gl\u00f3ria para sempre"], "fonte": "Prega\u00e7\u00f5es/Prega\u00e7\u00e3o - A Ora\u00e7\u00e3o do Pai Nosso/estudo.md", "has_review": false, "homiletica": false, "html": "estudos/a-oracao-do-pai-nosso/", "id": "a-oracao-do-pai-nosso", "igreja": "", "item_badge": "R1", "item_badge_label": "Revis\u00e3o R1", "item_info": "Mateus 6.9-13", "origin_study": null, "outline_label": "Estrutura do esbo\u00e7o", "passagem": "Mateus 6.9-13", "pdf": "estudos/a-oracao-do-pai-nosso/a-oracao-do-pai-nosso.pdf", "pdf_version": "705070bf98", "related_sermons": [], "resumo": "Anota\u00e7\u00f5es sobre a ora\u00e7\u00e3o do Pai Nosso a partir da comunh\u00e3o entre o filho e seu Pai, passando pela filia\u00e7\u00e3o em Cristo, a santifica\u00e7\u00e3o do nome de Deus, a vinda do Reino, a provis\u00e3o di\u00e1ria, o perd\u00e3o, o livramento do mal e a gl\u00f3ria eterna do Senhor.", "revisao": "R1", "revisao_numero": 1, "revisoes": [{"data_formatada": "", "html": "estudos/a-oracao-do-pai-nosso/", "id": "a-oracao-do-pai-nosso", "igreja": "", "pdf": "estudos/a-oracao-do-pai-nosso/a-oracao-do-pai-nosso.pdf", "revisao": "R1"}], "revisoes_total": 1, "sermao_id": "a-oracao-do-pai-nosso", "sheet_badge": "Revis\u00e3o R1", "sheet_kicker": "Esbo\u00e7o de p\u00falpito", "status": "rascunho", "tags": [], "tema": "Ora\u00e7\u00e3o do Pai Nosso", "tipo": "pregacao", "tipo_label": "Prega\u00e7\u00e3o", "titulo": "A Ora\u00e7\u00e3o do Pai Nosso", "traducao": "", "traducao_inferida": false}, {"cta_label": "Abrir para leitura", "data": "", "data_formatada": "", "estrutura": ["O mist\u00e9rio do Deus imut\u00e1vel", "Como agir diante do Deus que nunca muda", "As circunst\u00e2ncias mudam, Deus n\u00e3o", "Projetando nossas expectativas em Deus", "F\u00e9 no dia da afli\u00e7\u00e3o e o que Ele realmente prometeu"], "fonte": "Prega\u00e7\u00f5es/Prega\u00e7\u00e3o - O Deus Que Nunca Muda/estudo.md", "has_review": false, "homiletica": false, "html": "estudos/o-deus-que-nunca-muda/", "id": "o-deus-que-nunca-muda", "igreja": "", "item_badge": "R1", "item_badge_label": "Revis\u00e3o R1", "item_info": "Imutabilidade de Deus", "origin_study": {"html": "estudos/a-imutabilidade-de-deus/", "id": "a-imutabilidade-de-deus", "titulo": "A imutabilidade de Deus: fidelidade e a\u00e7\u00e3o na hist\u00f3ria"}, "outline_label": "Estrutura do esbo\u00e7o", "passagem": "", "pdf": "estudos/o-deus-que-nunca-muda/o-deus-que-nunca-muda.pdf", "pdf_version": "23d01b975a", "related_sermons": [], "resumo": "Reflex\u00e3o sobre a imutabilidade de Deus, o mist\u00e9rio de seus atributos eternos, o contraste entre circunst\u00e2ncias mut\u00e1veis e o car\u00e1ter constante do Senhor, e a calibra\u00e7\u00e3o da nossa f\u00e9 diante da afli\u00e7\u00e3o.", "revisao": "R1", "revisao_numero": 1, "revisoes": [{"data_formatada": "", "html": "estudos/o-deus-que-nunca-muda/", "id": "o-deus-que-nunca-muda", "igreja": "", "pdf": "estudos/o-deus-que-nunca-muda/o-deus-que-nunca-muda.pdf", "revisao": "R1"}], "revisoes_total": 1, "sermao_id": "o-deus-que-nunca-muda", "sheet_badge": "Revis\u00e3o R1", "sheet_kicker": "Esbo\u00e7o de p\u00falpito", "status": "rascunho", "tags": [], "tema": "Imutabilidade de Deus", "tipo": "pregacao", "tipo_label": "Prega\u00e7\u00e3o", "titulo": "O Deus Que Nunca Muda", "traducao": "", "traducao_inferida": false}]</script>
 
-  <p class="card-reference"><strong>Passagem:</strong> Lucas 13:6-9</p>
-
-  <div class="card-footer">
-    <div class="card-meta">
-
-        <span>Publicado em 06/12/2026</span>
-
-
-      <a href="../estudos/lucas-13-6-9/lucas-13-6-9.pdf?v=468138cae8" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
-    </div>
-  </div>
-</article>
-
-        <article class="study-card study-card--estudo_exegetico">
-  <div class="card-kicker">Estudo expositivo</div>
-  <h3><a href="../estudos/mateus-24-3-14/">Mateus 24.3–14: o princípio das dores, o engano messiânico e a missão do Reino</a></h3>
-  <p>No Monte das Oliveiras, diante do anúncio da ruína do templo e da ansiedade dos discípulos por sinais do fim, Jesus desfaz o sensacionalismo apocalíptico, adverte contra messias impostores e falsos profetas, interpreta as convulsões da história como princípio de dores e estabelece a pregação do evangelho do Reino a todas as nações como o verdadeiro horizonte que antecede o fim.</p>
-
-  <p class="card-reference"><strong>Passagem:</strong> Mateus 24:3-14</p>
-
-  <div class="card-footer">
-    <div class="card-meta">
-
-        <span>Publicado em 14/11/2026</span>
-
-
-      <a href="../estudos/mateus-24-3-14/mateus-24-3-14.pdf?v=58c620a3a5" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
-    </div>
-  </div>
-</article>
-
-        <article class="study-card study-card--estudo_exegetico">
-  <div class="card-kicker">Estudo expositivo</div>
-  <h3><a href="../estudos/daniel-3-16-18/">Daniel 3.16–18: fidelidade sem barganha diante da fornalha</a></h3>
-  <p>Na campina de Dura, diante do ultimato de Nabucodonosor e da fornalha acesa, Hananias, Misael e Azarias afirmam o poder de Deus para livrá-los e recusam a idolatria mesmo sem garantia de livramento.</p>
-
-  <p class="card-reference"><strong>Passagem:</strong> Daniel 3:16-18</p>
-
-  <div class="card-footer">
-    <div class="card-meta">
-
-        <span>Publicado em 11/11/2026</span>
-
-
-
-        <a class="card-sermon-link" href="../estudos/pregacao-daniel-3-16-18/" title="Abrir pregação baseada neste estudo: A fidelidade inabalável (R1)">Pregação <span aria-hidden="true">→</span></a>
-
-
-      <a href="../estudos/daniel-3-16-18/daniel-3-16-18.pdf?v=a056d2e55d" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
-    </div>
-  </div>
-</article>
-
-        <article class="study-card study-card--estudo_tematico">
-  <div class="card-kicker">Estudo temático</div>
-  <h3><a href="../estudos/a-imutabilidade-de-deus/">A imutabilidade de Deus: fidelidade e ação na história</a></h3>
-  <p>Malaquias, Samuel, o salmista, Tiago e Hebreus examinam a constância divina diante da culpa, do sofrimento, da tentação e da espera.</p>
-
-  <p class="card-reference"><strong>Textos bíblicos:</strong> Ml 3.1-6; 1Sm 15.10-35; Sl 102.1-28; Tg 1.12-18; Hb 6.13-20; Hb 13.7-9</p>
-
-  <div class="card-footer">
-    <div class="card-meta">
-
-        <span>Publicado em 10/09/2026</span>
-
-
-
-        <a class="card-sermon-link" href="../estudos/o-deus-que-nunca-muda/" title="Abrir pregação baseada neste estudo: O Deus Que Nunca Muda (R1)">Pregação <span aria-hidden="true">→</span></a>
-
-
-      <a href="../estudos/a-imutabilidade-de-deus/a-imutabilidade-de-deus.pdf?v=0eba9625b3" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
-    </div>
-  </div>
-</article>
-
-        <article class="study-card study-card--devocional">
-  <div class="card-kicker">Devocional</div>
-  <h3><a href="../estudos/romanos-12-2-devocional/">Não Moldados pelo Mundo: A Mente Renovada e a Vontade de Deus</a></h3>
-  <p>Uma meditação pastoral sobre a pressão dos padrões deste século, a transformação pela renovação do entendimento e a obediência que discerne a vontade de Deus.</p>
-
-  <p class="card-reference"><strong>Passagem:</strong> Romanos 12.2</p>
-
-  <div class="card-footer">
-    <div class="card-meta">
-
-        <span>Publicado em 23/08/2026</span>
-
-
-      <a href="../estudos/romanos-12-2-devocional/romanos-12-2-devocional.pdf?v=5ba07020c1" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
-    </div>
-  </div>
-</article>
-
-        <article class="study-card study-card--estudo_exegetico">
-  <div class="card-kicker">Estudo expositivo</div>
-  <h3><a href="../estudos/filipenses-4-6-9/">Filipenses: alegria com os pés no chão</a></h3>
-  <p>Escrita da prisão para uma igreja parceira, a carta ensina uma comunidade pressionada a permanecer unida, pensar segundo o evangelho e transformar a fé em prática.</p>
-
-  <p class="card-reference"><strong>Passagem:</strong> Filipenses 4:6-9</p>
-
-  <div class="card-footer">
-    <div class="card-meta">
-
-        <span>Publicado em 19/07/2026</span>
-
-
-      <a href="../estudos/filipenses-4-6-9/filipenses-4-6-9.pdf?v=2bfb52cc57" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
-    </div>
-  </div>
-</article>
-
-        <article class="study-card study-card--pregacao">
-  <div class="card-kicker">Pregação · R1</div>
-  <h3><a href="../estudos/a-oracao-do-pai-nosso/">A Oração do Pai Nosso</a></h3>
-  <p>Anotações sobre a oração do Pai Nosso a partir da comunhão entre o filho e seu Pai, passando pela filiação em Cristo, a santificação do nome de Deus, a vinda do Reino, a provisão diária, o perdão, o livramento do mal e a glória eterna do Senhor.</p>
-
-
-    <p class="card-reference"><strong>Passagem:</strong> Mateus 6.9-13 · <strong>Tema:</strong> Oração do Pai Nosso</p>
-
-
-  <div class="card-footer">
-    <div class="card-meta">
-
-
-
-
-
-
-      <a href="../estudos/a-oracao-do-pai-nosso/a-oracao-do-pai-nosso.pdf?v=4386244dca" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
-    </div>
-  </div>
-</article>
-
-        <article class="study-card study-card--pregacao">
-  <div class="card-kicker">Pregação · R1</div>
-  <h3><a href="../estudos/o-deus-que-nunca-muda/">O Deus Que Nunca Muda</a></h3>
-  <p>Reflexão sobre a imutabilidade de Deus, o mistério de seus atributos eternos, o contraste entre circunstâncias mutáveis e o caráter constante do Senhor, e a calibração da nossa fé diante da aflição.</p>
-
-
-    <p class="card-reference"><strong>Tema:</strong> Imutabilidade de Deus</p>
-
-
-  <div class="card-footer">
-    <div class="card-meta">
-
-
-
-
-
-
-      <a href="../estudos/o-deus-que-nunca-muda/o-deus-que-nunca-muda.pdf?v=14c2a8d096" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
-    </div>
-  </div>
-</article>
-
-      </div>
-
-    </section>
-
-    <footer class="library-footer">
-      <p>Cada estudo pode ser lido no navegador e também está disponível em PDF.</p>
-    </footer>
   </main>
 </body>
 </html>
