@@ -4,6 +4,7 @@ Repositório pessoal para elaboração, leitura e arquivamento de estudos bíbli
 
 ## Fonte de Verdade
 - Consulte [`CONTEXT.md`](CONTEXT.md) para princípios hermenêuticos, cânon bíblico, arquitetura dos quatro perfis, voz editorial e modulação por seção, detalhes de gavetas/tooltips lexicais, léxicos prioritários, design system *Paper & Forest*, impressão/PDF, quebra semântica e `revisao.yml`.
+- Consulte [`DESIGN.md`](DESIGN.md) como contrato visual autoritativo de tokens (claro/escuro), tipografia, superfícies, responsividade, motion (*Book-Spine Paper-Curl*) e lista `Do-Not-Use`.
 - Este arquivo concentra o mapa de skills, convenções operacionais e fronteiras práticas do repositório, sem duplicar o detalhamento de `CONTEXT.md`.
 
 ## Mapa de Skills
@@ -11,7 +12,7 @@ Repositório pessoal para elaboração, leitura e arquivamento de estudos bíbli
 - **Construção Teológica e Exegética:** `estudos-teologicos` (método histórico-gramatical e arquitetura de estudos exegéticos, temáticos e devocionais).
 - **Padrão de Escrita e Revisão:** `humanizer-ptbr` (naturalidade, fluidez, eliminação de vícios mecânicos e preservação de voz).
 - **Apresentação Editorial Bíblica:** `apresentacao-estudos-biblicos` (apresentação visual em HTML/PDF, quadros lexicais, mapas e créditos).
-- **Experiência de Leitura e UI/UX:** `ui-ux-direction-system` (roteamento), `learning-experience-ux` (ergonomia de estudo), `product-experience-quality` (acessibilidade e estados) e `impeccable` (polimento visual).
+- **Design System e UI/UX:** `design-system-architect` (manutenção do `DESIGN.md`) e `ui-ux-craft` (desenho, refinamento e auditoria visual de telas, ergonomia de estudo, acessibilidade e estados).
 
 ## Perfis e Contratos Rápidos
 
@@ -37,4 +38,4 @@ Repositório pessoal para elaboração, leitura e arquivamento de estudos bíbli
 2. **Sem orações guiadas prontas:** não incluir orações prontas em nenhum estudo ou devocional.
 3. **Fidelidade histórico-gramatical:** não impor conclusões dogmáticas de escolas teológicas que não decorram da evidência do texto.
 4. **Gavetas e tooltips lexicais:** prosa principal 100% legível em português; morfologia em `<details class="lex-drawer">` (título limpo sem siglas de léxicos) e **todos** os termos e expressões/frases originais (hebraico, aramaico ou grego) na prosa com `<span class="lex-term" data-tooltip="...">` (nunca em crases de código nem soltos sem tooltip), mantendo grafia consistente para evitar duplicatas no Glossário do PDF, conforme [`CONTEXT.md`](CONTEXT.md).
-5. **Compatibilidade web, mobile e PDF:** caminhos de imagem relativos, topo com `href="/"`, links externos com `target="_blank" rel="noopener noreferrer"`, datas exibidas em `DD/MM/AAAA` (ISO no front matter), sem carimbo de data/hora na impressão/PDF, e `revisao.yml` restrito ao desktop (`>= 1180px`) em estudos exegéticos e temáticos. Todo PDF gerado por `build.py` inclui automaticamente sidebar hierárquica de bookmarks (`pypdf`), Glossário Lexical numerado com transliteração e links sobrescritos a partir dos `.lex-term`, e Referências Bibliográficas no padrão ABNT NBR 6023 alinhadas à esquerda (sem repetir o rodapé web), com links clicáveis em nova aba apontando diretamente ao(s) trecho(s) bíblico(s) usado(s) no estudo; devocionais, estudos exegéticos e estudos temáticos também incluem Sumário estilizado clicável em página própria e única, enquanto pregações (`pregacao`) omitem o quadro de Sumário no PDF por opção editorial para leitura direta de púlpito.
+5. **Compatibilidade web, mobile e PDF:** caminhos de imagem relativos, topo com `href="/"`, links externos com `target="_blank" rel="noopener noreferrer"`, datas exibidas em `DD/MM/AAAA` (ISO no front matter), sem carimbo de data/hora na impressão/PDF, e `revisao.yml` restrito ao desktop (`>= 1180px`) em estudos exegéticos e temáticos. Todo PDF gerado por `build.py` inclui automaticamente sidebar hierárquica de bookmarks (`pypdf`), Glossário Lexical numerado com transliteração e links sobrescritos a partir dos `.lex-term`, e Referências Bibliográficas no padrão ABNT NBR 6023 alinhadas à esquerda (sem repetir o rodapé web), com links clicáveis em nova aba apontando diretamente ao(s) trecho(s) bíblico(s) usado(s) no estudo; estudos exegéticos e estudos temáticos incluem Sumário estilizado clicável em página própria e única, devocionais posicionam o Sumário harmoniosamente na Página 1 (`.pdf-toc--inline-first-page`), e pregações (`pregacao`) omitem o quadro de Sumário no PDF por opção editorial para leitura direta de púlpito.

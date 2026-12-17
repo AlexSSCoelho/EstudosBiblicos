@@ -35,8 +35,8 @@
       {%- if ref.links %}
         {%- if ref.links|length == 1 %}
           {%- set lnk = ref.links[0] %}
-          {%- if lnk.label != lnk.url %} Texto de referência: <a href="{{ lnk.url }}" target="_blank" rel="noopener noreferrer" class="pdf-bib-link">{{ lnk.label }} &lt;{{ lnk.url }}&gt;</a>.
-          {%- else %} Disponível em: <a href="{{ lnk.url }}" target="_blank" rel="noopener noreferrer" class="pdf-bib-link">&lt;{{ lnk.url }}&gt;</a>.
+          {%- if lnk.label != lnk.url %} Texto de referência: <a href="{{ lnk.url }}" target="_blank" rel="noopener noreferrer" class="pdf-bib-link">{{ lnk.label }} &lt;{{ lnk.url | break_url }}&gt;</a>.
+          {%- else %} Disponível em: <a href="{{ lnk.url }}" target="_blank" rel="noopener noreferrer" class="pdf-bib-link">&lt;{{ lnk.url | break_url }}&gt;</a>.
           {%- endif %}
         {%- else %} Textos de referência:
           {%- for lnk in ref.links %} <a href="{{ lnk.url }}" target="_blank" rel="noopener noreferrer" class="pdf-bib-link">{{ lnk.label }}</a>{% if not loop.last %};{% else %}.{% endif %}{% endfor %}

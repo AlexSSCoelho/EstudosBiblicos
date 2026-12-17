@@ -1,5 +1,5 @@
 {% if toc or pdf_glossary or pdf_bibliography.has_any %}
-<nav class="print-only pdf-toc" id="pdf-sumario" aria-label="Sumário do documento">
+<nav class="print-only pdf-toc{% if metadata is defined and metadata.tipo == 'devocional' %} pdf-toc--inline-first-page{% endif %}" id="pdf-sumario" aria-label="Sumário do documento">
   <div class="pdf-toc-header">
     <h2 class="pdf-toc-title"><a href="#pdf-sumario" class="pdf-toc-title-anchor">Sumário</a></h2>
   </div>

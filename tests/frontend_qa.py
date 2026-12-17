@@ -208,13 +208,13 @@ def main(argv: list[str] | None = None) -> int:
                 href = category_cards.nth(index).get_attribute("href")
                 if not href or not href.startswith("tipos/"):
                     raise AssertionError(f"link de categoria inválido: {href!r}")
-            expected_kickers = {"Para meditar", "Para compreender", "Para investigar", "Para pregar"}
+            expected_kickers = {"I", "II", "III", "IV"}
             actual_kickers = set(
                 page.locator(".category-card-kicker").all_text_contents()
             )
             if actual_kickers != expected_kickers:
                 raise AssertionError(
-                    f"rótulos de propósito dos cards divergentes: {actual_kickers}"
+                    f"marcadores romanos das seções divergentes: {actual_kickers}"
                 )
             expected_titles = {
                 "Devocionais",
@@ -234,95 +234,261 @@ def main(argv: list[str] | None = None) -> int:
                 )
             if page.locator(".study-card").count() != 0:
                 raise AssertionError("a biblioteca inicial ainda expõe cards individuais")
+            if "Cada estudo pode ser lido no navegador" in page.content():
+                raise AssertionError("a página inicial ainda exibe o rodapé antigo de PDF/navegador")
             all_readings = page.locator(".library-all-link a")
             if all_readings.get_attribute("href") != "tipos/todas.html":
                 raise AssertionError("link para todas as leituras não foi renderizado")
+            for width, height in VIEWPORTS:
+                page.set_viewport_size({"width": width, "height": height})
+                assert_no_horizontal_overflow(page, "/", width)
+            page.set_viewport_size({"width": 1440, "height": 900})
 
-            page.goto(f"{base_url}/tipos/todas.html", wait_until="domcontentloaded")
-            page.wait_for_timeout(150)
-            if page_errors:
-                raise AssertionError(f"erros JS no catálogo completo: {page_errors}")
-            card = page.locator(".study-card").first
-            card_transition = card.evaluate(
-                "element => getComputedStyle(element).transitionProperty"
-            )
-            if "transform" not in card_transition or "box-shadow" not in card_transition:
+            # Modo escuro na Home deve alterar de fato fundo e tinta (sem travar no creme claro)
+            light_bg = page.evaluate("() => getComputedStyle(document.body).backgroundColor")
+            light_ink = page.evaluate("() => getComputedStyle(document.body).color")
+            page.locator("#theme-toggle-btn").click()
+            page.wait_for_timeout(120)
+            dark_theme = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
+            dark_bg = page.evaluate("() => getComputedStyle(document.body).backgroundColor")
+            dark_ink = page.evaluate("() => getComputedStyle(document.body).color")
+            if dark_theme != "dark" or dark_bg == light_bg or dark_ink == light_ink:
                 raise AssertionError(
-                    f"card não possui transição de clicabilidade: {card_transition}"
+                    f"modo escuro na Home não alterou paleta: theme={dark_theme!r}, light=({light_bg},{light_ink}), dark=({dark_bg},{dark_ink})"
                 )
-            card.hover()
-            hover_transform = card.evaluate(
-                "element => getComputedStyle(element).transform"
-            )
-            if hover_transform == "none":
-                raise AssertionError("card não reage visualmente ao hover")
-            card_box = card.bounding_box()
-            if card_box is None:
-                raise AssertionError("card do catálogo completo não foi renderizado")
-            hit = page.evaluate(
-                """([x, y]) => {
-                    const element = document.elementFromPoint(x, y);
-                    const anchor = element ? element.closest('a') : null;
-                    return anchor ? anchor.getAttribute('href') : null;
-                }""",
-                [
-                    card_box["x"] + card_box["width"] - 36,
-                    card_box["y"] + card_box["height"] / 2,
-                ],
-            )
-            if not hit or "estudos/" not in hit or not hit.endswith("/"):
-                raise AssertionError(
-                    f"área interna do card não aponta para o estudo: {hit!r}"
-                )
-            pdf_link = card.locator(".card-meta a").first
-            pdf_box = pdf_link.bounding_box()
-            if pdf_box is None:
-                raise AssertionError("link PDF do card não foi renderizado")
-            pdf_hit = page.evaluate(
-                """([x, y]) => {
-                    const element = document.elementFromPoint(x, y);
-                    const anchor = element ? element.closest('a') : null;
-                    return anchor ? anchor.getAttribute('href') : null;
-                }""",
-                [
-                    pdf_box["x"] + pdf_box["width"] / 2,
-                    pdf_box["y"] + pdf_box["height"] / 2,
-                ],
-            )
-            if pdf_hit != pdf_link.get_attribute("href"):
-                raise AssertionError("link PDF deixou de ser alvo independente no card")
-            if page.locator(".card-read-link").count() != 0:
-                raise AssertionError("o catálogo ainda exibe o link redundante 'Ler estudo'")
-            title_link = card.locator("h3 a")
-            title_link.hover()
-            title_decoration = title_link.evaluate(
-                "element => getComputedStyle(element).textDecorationLine"
-            )
-            if "underline" in title_decoration:
-                raise AssertionError("o título do estudo ainda fica sublinhado no hover")
+            page.locator("#theme-toggle-btn").click()
+            page.wait_for_timeout(120)
 
+            # Validar todas as 5+1 visões unificadas da Mesa de Leitura (Reading Desk)
             for catalog_path, expected_count in catalogs:
                 page_errors.clear()
+                page.set_viewport_size({"width": 1440, "height": 900})
                 page.goto(f"{base_url}{catalog_path}", wait_until="domcontentloaded")
-                page.wait_for_timeout(100)
+                page.wait_for_timeout(120)
                 if page_errors:
                     raise AssertionError(
                         f"erros JS no catálogo {catalog_path}: {page_errors}"
                     )
-                actual_count = page.locator(".study-card").count()
+                if page.locator("body.reading-desk-page").count() != 1:
+                    raise AssertionError(
+                        f"catálogo {catalog_path} não está usando a Mesa de Leitura unificada"
+                    )
+                actual_count = page.locator(".desk-item").count()
                 if actual_count != expected_count:
                     raise AssertionError(
-                        f"catálogo {catalog_path} deveria ter {expected_count} cards, "
+                        f"catálogo {catalog_path} deveria ter {expected_count} itens, "
                         f"mas renderizou {actual_count}"
                     )
-                if page.locator(".library-back-link").get_attribute("href") != "../":
+                if page.locator(".desk-back-link").get_attribute("href") != "../":
                     raise AssertionError(
                         f"retorno à biblioteca inválido em {catalog_path}"
                     )
-                if page.locator(".library-footer a").count() != 0:
+                if page.locator(".desk-footer").count() != 0:
                     raise AssertionError(
-                        f"o catálogo {catalog_path} ainda exibe retorno duplicado no rodapé"
+                        f"o catálogo {catalog_path} ainda exibe rodapé fora do viewport"
                     )
+                if page.locator(".desk-sheet-pager").count() != 0:
+                    raise AssertionError(
+                        f"o catálogo {catalog_path} ainda exibe o paginador antigo no rodapé da folha"
+                    )
+                # Desktop (>= 900px): zero scrollbar externo + folha inteira visível no viewport
+                fit_geom = page.evaluate(
+                    """() => {
+                        const de = document.documentElement;
+                        const stack = document.querySelector('.desk-sheet-stack');
+                        const rect = stack ? stack.getBoundingClientRect() : null;
+                        return {
+                            sh: de.scrollHeight,
+                            ch: de.clientHeight,
+                            stackBottom: rect ? Math.round(rect.bottom) : 0,
+                            vh: window.innerHeight,
+                        };
+                    }"""
+                )
+                if fit_geom["sh"] > fit_geom["ch"] or fit_geom["stackBottom"] > fit_geom["vh"] - 2:
+                    raise AssertionError(
+                        f"folha do Desk {catalog_path} ultrapassa o viewport desktop: {fit_geom}"
+                    )
+                for width, height in VIEWPORTS:
+                    page.set_viewport_size({"width": width, "height": height})
+                    assert_no_horizontal_overflow(page, catalog_path, width)
+                page.set_viewport_size({"width": 1440, "height": 900})
+
+                desk_list = page.locator("#desk-list")
+                sb_width = desk_list.evaluate("el => getComputedStyle(el).scrollbarWidth")
+                if sb_width != "thin":
+                    raise AssertionError(
+                        f"sidebar de {catalog_path} sem scrollbar minimalista: {sb_width!r}"
+                    )
+
+                # Validar filtros combinados, busca, estado vazio, dobra 3D de 16 fatias e folha mobile em todas.html
+                if catalog_path == "/tipos/todas.html" and expected_count >= 2:
+                    # Todos os 5 botões de filtro devem caber visivelmente na sidebar desktop sem recorte horizontal
+                    clipped_filters = page.evaluate(
+                        """() => {
+                            const sidebar = document.querySelector('.desk-sidebar');
+                            const sbRight = sidebar.getBoundingClientRect().right;
+                            return Array.from(document.querySelectorAll('.desk-filter-btn'))
+                                .filter(btn => btn.getBoundingClientRect().right > sbRight + 1)
+                                .map(btn => btn.textContent.trim());
+                        }"""
+                    )
+                    if clipped_filters:
+                        raise AssertionError(
+                            f"filtros recortados fora da sidebar em todas.html desktop: {clipped_filters}"
+                        )
+
+                    # Filtro + busca combinada + estado vazio + limpar
+                    page.locator('.desk-filter-btn[data-filter-type="estudo_exegetico"]').click()
+                    page.wait_for_timeout(80)
+                    exp_visible = page.locator(".desk-item:not([hidden])").count()
+                    if exp_visible == 0 or exp_visible >= expected_count:
+                        raise AssertionError(
+                            f"filtro de expositivos em todas.html retornou contagem inesperada: {exp_visible}"
+                        )
+                    page.locator("#desk-search-input").fill("xyzinexistente")
+                    page.wait_for_timeout(80)
+                    if not page.locator("#desk-search-empty").is_visible():
+                        raise AssertionError("estado vazio da busca em todas.html não apareceu")
+                    page.locator("#desk-search-clear").click()
+                    page.wait_for_timeout(80)
+                    if page.locator("#desk-search-empty").is_visible():
+                        raise AssertionError("botão limpar filtros não restaurou a lista em todas.html")
+                    if page.locator(".desk-item:not([hidden])").count() != expected_count:
+                        raise AssertionError("limpar filtros não restaurou todos os itens em todas.html")
+
+                    # Virada de folha 3D na lombada esquerda (16 fatias, zero rotateX/rotateZ, forward e backward)
+                    # Garante que estamos no item 0 antes de avançar para o item 1
+                    current_idx = page.locator("#desk-sheet").get_attribute("data-current-index")
+                    if current_idx != "0":
+                        page.locator('.desk-item[data-item-index="0"] .desk-trigger').click()
+                        page.wait_for_timeout(1150)
+
+                    # Setas minimalistas de borda: ocultas em repouso, prev indisponível no item 0, next visível ao hover
+                    edge_rest = page.evaluate(
+                        """() => {
+                            const prevBtn = document.getElementById('desk-stage-prev');
+                            const nextBtn = document.getElementById('desk-stage-next');
+                            return {
+                                prevHidden: prevBtn ? prevBtn.hidden : null,
+                                nextHidden: nextBtn ? nextBtn.hidden : null,
+                                nextOpacity: nextBtn ? parseFloat(getComputedStyle(nextBtn).opacity) : null,
+                            };
+                        }"""
+                    )
+                    if not edge_rest["prevHidden"] or edge_rest["nextHidden"] or edge_rest["nextOpacity"] != 0.0:
+                        raise AssertionError(f"estado em repouso das setas de borda inválido: {edge_rest}")
+                    page.locator(".desk-edge-nav--next").hover()
+                    page.wait_for_timeout(220)
+                    next_hover_op = page.evaluate(
+                        "() => parseFloat(getComputedStyle(document.getElementById('desk-stage-next')).opacity)"
+                    )
+                    if next_hover_op < 0.55:
+                        raise AssertionError(f"seta direita de borda não apareceu no hover: opacity={next_hover_op}")
+
+                    first_title = page.locator("#desk-sheet .desk-sheet-title").inner_text().strip()
+                    page.locator("#desk-stage-next").click()
+                    page.wait_for_timeout(240)
+                    curl_next = page.evaluate(
+                        """() => {
+                            const vp = document.getElementById('desk-sheet-viewport');
+                            const rig = vp ? vp.querySelector('.paper-curl-rig') : null;
+                            const slices = vp ? vp.querySelectorAll('.paper-curl-slice') : [];
+                            return {
+                                lastTurn: vp ? vp.getAttribute('data-last-turn') : null,
+                                slices: slices.length,
+                                rigTransform: rig ? rig.style.transform : '',
+                            };
+                        }"""
+                    )
+                    if curl_next["lastTurn"] != "next" or curl_next["slices"] != 16:
+                        raise AssertionError(
+                            f"virada de folha 16 fatias (next) falhou em todas.html: {curl_next}"
+                        )
+                    if "rotateZ" in curl_next["rigTransform"] or "rotateX" in curl_next["rigTransform"]:
+                        raise AssertionError(
+                            f"rig de dobra não pode inclinar em X/Z: {curl_next['rigTransform']!r}"
+                        )
+                    second_title = page.locator("#desk-sheet .desk-sheet-title").inner_text().strip()
+                    if second_title == first_title:
+                        raise AssertionError("prévia não atualizou ao selecionar a 2ª leitura")
+                    page.wait_for_timeout(950)
+                    if page.locator(".paper-curl-rig").count() != 0:
+                        raise AssertionError("overlay da dobra ficou preso após virada next")
+
+                    page.locator('.desk-item[data-item-index="0"] .desk-trigger').click()
+                    page.wait_for_timeout(240)
+                    curl_prev = page.evaluate(
+                        """() => {
+                            const vp = document.getElementById('desk-sheet-viewport');
+                            const slices = vp ? vp.querySelectorAll('.paper-curl-slice') : [];
+                            return {
+                                lastTurn: vp ? vp.getAttribute('data-last-turn') : null,
+                                slices: slices.length,
+                            };
+                        }"""
+                    )
+                    if curl_prev["lastTurn"] != "prev" or curl_prev["slices"] != 16:
+                        raise AssertionError(
+                            f"virada de folha 16 fatias (prev) falhou em todas.html: {curl_prev}"
+                        )
+                    page.wait_for_timeout(950)
+                    if page.locator(".paper-curl-rig, .paper-curl-under-sheet, .paper-curl-cast-shadow").count() != 0:
+                        raise AssertionError("overlays da dobra ficaram presos após virada prev")
+
+                    # Ergonomia mobile (< 900px): alvos >= 44px + folha mobile dedicada + pager + voltar
+                    page.set_viewport_size({"width": 390, "height": 844})
+                    page.wait_for_timeout(120)
+                    small_targets = page.evaluate(
+                        """() => {
+                            const sels = ['#theme-toggle-btn', '.desk-back-link', '.desk-filter-btn', '.desk-trigger'];
+                            return sels.map(sel => {
+                                const el = document.querySelector(sel);
+                                if (!el) return {sel, h: 0};
+                                const r = el.getBoundingClientRect();
+                                return {sel, w: Math.round(r.width), h: Math.round(r.height)};
+                            }).filter(item => item.h < 44);
+                        }"""
+                    )
+                    if small_targets:
+                        raise AssertionError(
+                            f"alvos de toque abaixo de 44px no mobile em todas.html: {small_targets}"
+                        )
+                    page.locator('.desk-item[data-item-index="0"] .desk-trigger').click()
+                    page.wait_for_timeout(200)
+                    if page.locator(".reading-desk.is-mobile-sheet-open").count() != 1:
+                        raise AssertionError("tocar na leitura não abriu a folha mobile em todas.html")
+                    assert_no_horizontal_overflow(page, "/tipos/todas.html#mobile-sheet", 390)
+                    mob_t0 = page.locator("#desk-sheet .desk-sheet-title").inner_text().strip()
+                    page.locator("#desk-next-btn").click()
+                    page.wait_for_timeout(400)
+                    mob_t1 = page.locator("#desk-sheet .desk-sheet-title").inner_text().strip()
+                    if mob_t1 == mob_t0:
+                        raise AssertionError("botão Próxima não trocou a leitura na folha mobile")
+                    page.locator("#desk-mobile-back").click()
+                    page.wait_for_timeout(200)
+                    if page.locator(".reading-desk.is-mobile-sheet-open").count() != 0:
+                        raise AssertionError("botão Voltar à lista não fechou a folha mobile")
+                    page.set_viewport_size({"width": 1440, "height": 900})
+
+                if catalog_path == "/tipos/pregacoes.html" and expected_count >= 2:
+                    search_input = page.locator("#desk-search-input")
+                    # Busca estrita em título + passagem: "a fi" não pode casar "a filiação" no resumo de Pai Nosso
+                    search_input.fill("a fi")
+                    page.wait_for_timeout(80)
+                    matched_titles = page.locator(".desk-item:not([hidden]) .desk-item-title").all_inner_texts()
+                    if matched_titles != ["A fidelidade inabalável"]:
+                        raise AssertionError(
+                            f"busca 'a fi' deveria retornar apenas 'A fidelidade inabalável', veio {matched_titles!r}"
+                        )
+                    search_input.fill("xyzinexistente")
+                    page.wait_for_timeout(80)
+                    if not page.locator("#desk-search-empty").is_visible():
+                        raise AssertionError("estado vazio da busca de pregações não apareceu")
+                    page.locator("#desk-search-clear").click()
+                    page.wait_for_timeout(80)
+                    if page.locator("#desk-search-empty").is_visible():
+                        raise AssertionError("botão limpar busca não restaurou a lista de pregações")
 
             if run_full_suite:
                 page_errors.clear()
@@ -331,12 +497,61 @@ def main(argv: list[str] | None = None) -> int:
                 page.wait_for_timeout(150)
                 if page_errors:
                     raise AssertionError(f"erros JS em Romanos desktop: {page_errors}")
+                if page.locator(".hero-placeholder").count() != 0:
+                    raise AssertionError("devocional sem imagem ainda exibe caixa placeholder")
+                if page.locator(".hero.hero--no-media").count() != 1:
+                    raise AssertionError("devocional sem imagem deveria usar .hero--no-media")
                 toc_position = page.locator(".toc").evaluate(
                     "element => getComputedStyle(element).position"
                 )
                 if toc_position != "sticky":
                     raise AssertionError(
                         f"TOC devocional desktop não está fixada na barra lateral: {toc_position}"
+                    )
+
+                # Pregação desktop: salto para seção ancorada não pode ficar encoberto pela topbar fixa
+                page.goto(f"{base_url}/estudos/pregacao-daniel-3-16-18/", wait_until="domcontentloaded")
+                page.wait_for_timeout(150)
+                # Centralização vertical do item ativo no TOC + topbar minimalista (PDF + ícone imprimir)
+                toc_center_diff = page.evaluate(
+                    """() => {
+                        const a = document.querySelector('.toc a.active');
+                        const t = a ? a.querySelector('.toc-text') : null;
+                        if (!a || !t) return 99;
+                        const ar = a.getBoundingClientRect();
+                        const tr = t.getBoundingClientRect();
+                        return Math.abs((tr.top - ar.top) - (ar.bottom - tr.bottom));
+                    }"""
+                )
+                if toc_center_diff > 2.5:
+                    raise AssertionError(
+                        f"texto do item ativo no TOC de pregação está desalinhado verticalmente: diff={toc_center_diff}"
+                    )
+                if page.locator(".topbar .pdf-link").inner_text().strip() != "PDF":
+                    raise AssertionError("botão PDF da topbar deveria exibir apenas ícone + 'PDF'")
+                if page.locator(".topbar .print-action").inner_text().strip() != "":
+                    raise AssertionError("botão Imprimir da topbar deveria ser apenas ícone SVG")
+                if page.locator(".footer-meta-primary").count() != 0:
+                    raise AssertionError("rodapé ainda exibe o banner redundante antigo")
+                page.add_style_tag(content="html { scroll-behavior: auto !important; }")
+                dev_toc = page.locator(".toc a", has_text="Desenvolvimento").first
+                dev_href = dev_toc.get_attribute("href")
+                dev_toc.click()
+                page.wait_for_timeout(150)
+                sermon_geom = page.evaluate(
+                    """(id) => {
+                        const target = document.getElementById(id);
+                        const topbar = document.querySelector('.topbar');
+                        return {
+                            targetTop: target ? target.getBoundingClientRect().top : -1,
+                            topbarBottom: topbar ? topbar.getBoundingClientRect().bottom : 0,
+                        };
+                    }""",
+                    dev_href[1:],
+                )
+                if sermon_geom["targetTop"] < sermon_geom["topbarBottom"] + 10:
+                    raise AssertionError(
+                        f"título Desenvolvimento ficou cortado pela topbar em pregação desktop: {sermon_geom}"
                     )
 
             for path in study_paths:
@@ -746,11 +961,13 @@ Conclusão revisada.
 
             # Navegar para R2 e voltar para R1
             page.locator(".sermon-rev-link", has_text="R2").click()
-            page.wait_for_timeout(120)
+            page.wait_for_load_state("load")
+            page.wait_for_timeout(260)
             if "o-bom-pastor-r2" not in page.url:
                 raise AssertionError(f"seletor não navegou para R2: {page.url}")
             page.locator(".sermon-rev-link", has_text="R1").click()
-            page.wait_for_timeout(120)
+            page.wait_for_load_state("load")
+            page.wait_for_timeout(260)
 
             # 2. Ativar Modo Autor via modal
             page.locator("#sermon-auth-btn").click()

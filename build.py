@@ -45,6 +45,7 @@ except ImportError as exc:  # pragma: no cover - exercised by the CLI guard
 
 try:
     from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
+    from markupsafe import Markup
 except ImportError as exc:  # pragma: no cover - exercised by the CLI guard
     raise SystemExit(
         "Dependência ausente: Jinja2. Execute 'py -m pip install -r requirements.txt'."
@@ -76,28 +77,56 @@ STUDY_TYPE_ORDER = ("devocional", "estudo_exegetico", "estudo_tematico", "pregac
 STUDY_TYPE_PRESENTATION = {
     "devocional": {
         "slug": "devocionais",
+        "roman": "I",
         "kicker": "Para meditar",
         "title": "Devocionais",
-        "description": "Uma reflexão breve para meditar em uma passagem e conectá-la à vida.",
+        "short_title": "Devocionais",
+        "singular": "Devocional",
+        "outline_label": "Caminho da meditação",
+        "cta_label": "Ler devocional",
+        "description": "Meditações breves sobre passagens bíblicas para leitura diária e aplicação.",
+        "desk_lead": "Meditações contemplativas para leitura calma e autoexame.",
+        "search_placeholder": "Buscar por título ou passagem...",
     },
     "estudo_exegetico": {
         "slug": "estudos-expositivos",
         "legacy_slugs": ("estudos-da-passagem",),
+        "roman": "II",
         "kicker": "Para compreender",
         "title": "Estudos expositivos",
-        "description": "Uma passagem por vez, com contexto, explicação do texto e reflexão sobre sua mensagem.",
+        "short_title": "Expositivos",
+        "singular": "Estudo expositivo",
+        "outline_label": "Estrutura do estudo",
+        "cta_label": "Abrir estudo",
+        "description": "Exposição sequencial de passagens com contexto histórico, estrutura e mensagem.",
+        "desk_lead": "Exposição histórico-gramatical de perícopes com aparato lexical.",
+        "search_placeholder": "Buscar por título ou passagem...",
     },
     "estudo_tematico": {
         "slug": "estudos-tematicos",
+        "roman": "III",
         "kicker": "Para investigar",
         "title": "Estudos temáticos",
-        "description": "Um tema bíblico examinado à luz de várias passagens.",
+        "short_title": "Temáticos",
+        "singular": "Estudo temático",
+        "outline_label": "Percurso do tema",
+        "cta_label": "Abrir estudo",
+        "description": "Exame de temas bíblicos à luz de diferentes livros das Escrituras.",
+        "desk_lead": "Investigação bíblico-teológica articulando Antigo e Novo Testamento.",
+        "search_placeholder": "Buscar por título ou passagem...",
     },
     "pregacao": {
         "slug": "pregacoes",
+        "roman": "IV",
         "kicker": "Para pregar",
         "title": "Pregações",
+        "short_title": "Pregações",
+        "singular": "Pregação",
+        "outline_label": "Estrutura do esboço",
+        "cta_label": "Abrir para leitura",
         "description": "Esboços e manuscritos de púlpito com anotações por seção e histórico de revisões.",
+        "desk_lead": "Esboços e manuscritos de púlpito com histórico de revisões.",
+        "search_placeholder": "Buscar por título ou passagem...",
     },
 }
 GITHUB_REPO = "AlexSSCoelho/EstudosBiblicos"
@@ -110,7 +139,7 @@ DETAIL_BLOCK_RE = re.compile(
     re.IGNORECASE | re.DOTALL,
 )
 VERSE_HEADING_RE = re.compile(
-    r'(?m)^(?:v\.|vv\.|versículo|versículos)?\s*(\d+(?:[.:]\d+)?(?:[–—\-]\d+(?:[.:]\d+)?)?)\s*\n+(#{2,4}\s+(.+))$'
+    r'(?m)^(?:v\.|vv\.|versículo|versículos)?\s*(\d+(?:[.:]\d+[a-z]?)?(?:[–—\-]\d+(?:[.:]\d+[a-z]?)?)?)\s*\n+(#{2,4}\s+(.+))$'
 )
 MARKDOWN_EXTENSIONS = ["extra", "sane_lists", "toc", "smarty"]
 SEMANTIC_SKIP_TAGS = frozenset({"pre", "code", "script", "style", "h1", "h2"})
@@ -231,7 +260,7 @@ def extract_and_inject_verse_markers(text: str) -> tuple[str, dict[str, str]]:
 def format_verse_badge(verse: str) -> str:
     if "." in verse and not ("–" in verse or "-" in verse or "—" in verse):
         return f"v. {verse.split('.')[-1]}"
-    if re.fullmatch(r"\d+", verse):
+    if re.fullmatch(r"\d+[a-z]?", verse):
         return f"v. {verse}"
     return verse
 
@@ -267,7 +296,7 @@ def enrich_toc(raw_toc: list[dict[str, Any]], verse_map: dict[str, str]) -> list
         item["is_verse"] = is_verse
         item["verse"] = verse
 
-        if is_verse and ("." in str(verse) or re.fullmatch(r"\d+", str(verse))) and not ("–" in str(verse) or "-" in str(verse) or "—" in str(verse)):
+        if is_verse and ("." in str(verse) or re.fullmatch(r"\d+[a-z]?", str(verse))) and not ("–" in str(verse) or "-" in str(verse) or "—" in str(verse)):
             item["badge_type"] = "verse"
             item["badge"] = format_verse_badge(str(verse))
             item["is_subitem"] = False
@@ -1268,6 +1297,32 @@ def normalize_pdf_metadata(pdf_path: Path) -> None:
     pdf_mod.normalize_pdf_metadata(pdf_path)
 
 
+def format_pdf_url_breaks(url: Any) -> Markup:
+    """Insert <wbr> at clean post-scheme URL boundaries without creating tiny trailing orphan segments."""
+    raw = str(url or "").strip()
+    if not raw:
+        return Markup("")
+    scheme_sep = raw.find("://")
+    if scheme_sep != -1:
+        head = raw[: scheme_sep + 3]
+        tail = raw[scheme_sep + 3 :]
+    else:
+        head = ""
+        tail = raw
+    escaped_head = escape(head)
+    escaped_tail = escape(tail)
+
+    def _insert_wbr(match: re.Match[str]) -> str:
+        remaining = escaped_tail[match.end() :]
+        # Avoid breaking right before a tiny trailing fragment (e.g., "16/", "1/")
+        if len(remaining) <= 5:
+            return match.group(0)
+        return f"{match.group(0)}<wbr>"
+
+    escaped_tail = re.sub(r"(/|\?|&amp;)", _insert_wbr, escaped_tail)
+    return Markup(f"{escaped_head}{escaped_tail}")
+
+
 def environment() -> Environment:
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATE_ROOT)),
@@ -1275,6 +1330,7 @@ def environment() -> Environment:
         autoescape=select_autoescape(["html", "xml"]),
     )
     env.filters["date_br"] = format_date_br
+    env.filters["break_url"] = format_pdf_url_breaks
     return env
 
 
@@ -1785,31 +1841,130 @@ def credits_context(metadata: dict[str, Any]) -> dict[str, list[Any]]:
     }
 
 
+def _build_card_display_meta(
+    study_type: str,
+    presentation: dict[str, Any],
+    metadata: dict[str, Any],
+    data_formatada: str,
+    revisoes_total: int,
+    has_review: bool,
+) -> dict[str, str]:
+    passagem = str(metadata.get("passagem") or "").strip()
+    tema = str(metadata.get("tema") or "").strip()
+    igreja = str(metadata.get("igreja") or "").strip()
+    traducao = str(metadata.get("traducao") or "").strip()
+    revisao = str(metadata.get("revisao") or "").strip()
+
+    if study_type == "pregacao":
+        if passagem and data_formatada:
+            item_info = f"{passagem} · {data_formatada}"
+        else:
+            item_info = passagem or data_formatada or tema or igreja or "Esboço de púlpito"
+        item_badge = revisao
+        item_badge_label = f"Revisão {revisao}" if revisao else ""
+
+        if igreja and data_formatada:
+            sheet_kicker = f"{igreja} · Pregada em {data_formatada}"
+        elif data_formatada:
+            sheet_kicker = f"Pregada em {data_formatada}"
+        elif igreja:
+            sheet_kicker = igreja
+        else:
+            sheet_kicker = "Esboço de púlpito"
+
+        badge_parts: list[str] = []
+        if revisao:
+            badge_parts.append(f"Revisão {revisao}")
+        if revisoes_total > 1:
+            badge_parts.append(f"{revisoes_total} revisões")
+        sheet_badge = " · ".join(badge_parts)
+    elif study_type == "estudo_tematico":
+        primary_ref = tema or passagem
+        item_info = " · ".join(part for part in (primary_ref, data_formatada) if part) or "Estudo temático"
+        item_badge = traducao
+        item_badge_label = f"Tradução {traducao}" if traducao else ""
+        kicker_parts = [presentation["singular"]]
+        if data_formatada:
+            kicker_parts.append(data_formatada)
+        sheet_kicker = " · ".join(kicker_parts)
+        badge_parts = [p for p in (traducao, "Revisão ativa" if has_review else "") if p]
+        sheet_badge = " · ".join(badge_parts)
+    else:
+        primary_ref = passagem or tema
+        item_info = " · ".join(part for part in (primary_ref, data_formatada) if part) or presentation["singular"]
+        item_badge = traducao
+        item_badge_label = f"Tradução {traducao}" if traducao else ""
+        kicker_parts = [presentation["singular"]]
+        if data_formatada:
+            kicker_parts.append(data_formatada)
+        if igreja:
+            kicker_parts.append(igreja)
+        sheet_kicker = " · ".join(kicker_parts)
+        badge_parts = [p for p in (traducao, "Revisão ativa" if has_review else "") if p]
+        sheet_badge = " · ".join(badge_parts)
+
+    return {
+        "item_info": item_info,
+        "item_badge": item_badge,
+        "item_badge_label": item_badge_label,
+        "sheet_kicker": sheet_kicker,
+        "sheet_badge": sheet_badge,
+    }
+
+
 def card_for(study: Study) -> dict[str, Any]:
+    study_type = study.metadata["tipo"]
+    presentation = STUDY_TYPE_PRESENTATION[study_type]
     revisions = study.revisions or (
         [{**revision_summary_for(study), "is_current": True}]
-        if study.metadata["tipo"] == "pregacao"
+        if study_type == "pregacao"
         else []
+    )
+    outline = [
+        str(entry["name"]).strip()
+        for entry in study.toc
+        if entry.get("level") == 2 and entry.get("name")
+    ]
+    if not outline:
+        outline = [
+            str(entry["name"]).strip()
+            for entry in study.toc
+            if entry.get("level") == 3 and entry.get("name")
+        ]
+    data_formatada = format_date_br(study.metadata["data"])
+    revisoes_total = len(revisions) if study_type == "pregacao" else 0
+    has_review = bool(study.review)
+    display_meta = _build_card_display_meta(
+        study_type=study_type,
+        presentation=presentation,
+        metadata=study.metadata,
+        data_formatada=data_formatada,
+        revisoes_total=revisoes_total,
+        has_review=has_review,
     )
     return {
         "id": study.study_id,
-        "tipo": study.metadata["tipo"],
+        "tipo": study_type,
+        "tipo_label": presentation["singular"],
+        "outline_label": presentation["outline_label"],
+        "cta_label": presentation["cta_label"],
         "titulo": study.metadata["titulo"],
         "tema": study.metadata.get("tema", ""),
         "passagem": study.metadata["passagem"],
         "traducao": study.metadata["traducao"],
         "traducao_inferida": study.metadata["traducao_inferida"],
         "data": study.metadata["data"],
-        "data_formatada": format_date_br(study.metadata["data"]),
+        "data_formatada": data_formatada,
         "igreja": study.metadata.get("igreja", ""),
         "resumo": study.metadata["resumo"],
         "status": study.metadata["status"],
         "tags": study.metadata["tags"],
         "homiletica": study.metadata["homiletica"],
+        "has_review": has_review,
         "revisao": study.metadata.get("revisao", ""),
         "revisao_numero": study.metadata.get("revisao_numero", 0),
         "sermao_id": study.metadata.get("sermao_id", ""),
-        "revisoes_total": len(revisions) if study.metadata["tipo"] == "pregacao" else 0,
+        "revisoes_total": revisoes_total,
         "revisoes": [
             {
                 "id": rev["id"],
@@ -1824,6 +1979,7 @@ def card_for(study: Study) -> dict[str, Any]:
         "html": f"estudos/{study.study_id}/",
         "pdf": f"estudos/{study.study_id}/{study.study_id}.pdf",
         "pdf_version": study.pdf_version,
+        "estrutura": outline[:8],
         "fonte": relative_repo_posix(study.source_path),
         "origin_study": (
             {
@@ -1843,6 +1999,7 @@ def card_for(study: Study) -> dict[str, Any]:
             }
             for sermon in study.related_sermons
         ],
+        **display_meta,
     }
 
 
@@ -1902,7 +2059,7 @@ def sermon_editor_payload(study: Study, revisions: list[dict[str, Any]]) -> dict
     }
 
 
-PDF_RENDER_SCHEMA_VERSION = "3"
+PDF_RENDER_SCHEMA_VERSION = "5"
 PDF_IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
 VERSIONED_ASSETS = ("study.css", "print.css", "study.js", "review.js", "sermon.js")
 
@@ -2130,6 +2287,12 @@ def study_count_label(count: int) -> str:
     return f"{count} leituras disponíveis"
 
 
+def study_short_count_label(count: int) -> str:
+    if count == 1:
+        return "1 estudo"
+    return f"{count} estudos"
+
+
 def category_cards(cards: list[dict[str, Any]]) -> list[dict[str, Any]]:
     categories: list[dict[str, Any]] = []
     for study_type in STUDY_TYPE_ORDER:
@@ -2140,15 +2303,55 @@ def category_cards(cards: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "type": study_type,
                 "slug": presentation["slug"],
                 "legacy_slugs": presentation.get("legacy_slugs", ()),
+                "roman": presentation["roman"],
                 "kicker": presentation["kicker"],
                 "title": presentation["title"],
                 "description": presentation["description"],
                 "count": count,
                 "count_label": study_count_label(count),
+                "short_count_label": study_short_count_label(count),
                 "href": f"tipos/{presentation['slug']}.html",
             }
         )
     return categories
+
+
+def desk_section_links(active_scope: str) -> list[dict[str, Any]]:
+    links: list[dict[str, Any]] = [
+        {
+            "scope": "all",
+            "label": "Todo o acervo",
+            "href": "todas.html",
+            "active": active_scope == "all",
+        }
+    ]
+    for study_type in STUDY_TYPE_ORDER:
+        presentation = STUDY_TYPE_PRESENTATION[study_type]
+        links.append(
+            {
+                "scope": study_type,
+                "label": presentation["short_title"],
+                "href": f"{presentation['slug']}.html",
+                "active": active_scope == study_type,
+            }
+        )
+    return links
+
+
+def desk_filter_counts(cards: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    counts: list[dict[str, Any]] = [
+        {"type": "all", "label": "Todos", "count": len(cards)}
+    ]
+    for study_type in STUDY_TYPE_ORDER:
+        presentation = STUDY_TYPE_PRESENTATION[study_type]
+        counts.append(
+            {
+                "type": study_type,
+                "label": presentation["short_title"],
+                "count": sum(1 for card in cards if card["tipo"] == study_type),
+            }
+        )
+    return counts
 
 
 def render_catalog_page(
@@ -2159,13 +2362,27 @@ def render_catalog_page(
     description: str,
     output_path: Path,
     asset_versions: dict[str, str] | None = None,
+    template_name: str = "desk-catalog.html.j2",
+    catalog_scope: str = "all",
+    eyebrow: str = "Acervo bíblico",
+    desk_lead: str = "",
+    search_placeholder: str = "Buscar por título ou passagem...",
+    section_links: list[dict[str, Any]] | None = None,
+    filter_counts: list[dict[str, Any]] | None = None,
 ) -> None:
+    sorted_cards = sort_cards(cards)
     catalog = normalize_generated_text(
-        templates.get_template("catalog.html.j2").render(
+        templates.get_template(template_name).render(
             title=title,
             description=description,
-            cards=sort_cards(cards),
-            count_label=study_count_label(len(cards)),
+            desk_lead=desk_lead or description,
+            eyebrow=eyebrow,
+            search_placeholder=search_placeholder,
+            catalog_scope=catalog_scope,
+            section_links=section_links if section_links is not None else desk_section_links(catalog_scope),
+            filter_counts=filter_counts if filter_counts is not None else desk_filter_counts(sorted_cards),
+            cards=sorted_cards,
+            count_label=study_count_label(len(sorted_cards)),
             asset_prefix="../",
             root_prefix="../",
             study_prefix="../",
@@ -2183,25 +2400,38 @@ def render_catalog_pages(
 ) -> None:
     CATEGORY_OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
     for category in category_cards(cards):
+        study_type = category["type"]
+        presentation = STUDY_TYPE_PRESENTATION[study_type]
         category_studies = [
-            card for card in cards if card["tipo"] == category["type"]
+            card for card in cards if card["tipo"] == study_type
         ]
+        eyebrow = f"Seção {presentation['roman']} · {presentation['kicker']}"
         for slug in (category["slug"], *category["legacy_slugs"]):
             render_catalog_page(
                 category_studies,
                 templates,
                 title=category["title"],
                 description=category["description"],
+                desk_lead=presentation["desk_lead"],
+                eyebrow=eyebrow,
+                search_placeholder=presentation["search_placeholder"],
+                catalog_scope=study_type,
                 output_path=CATEGORY_OUTPUT_ROOT / f"{slug}.html",
                 asset_versions=asset_versions,
+                template_name="desk-catalog.html.j2",
             )
     render_catalog_page(
         cards,
         templates,
-        title="Todas as leituras",
-        description="Veja todos os estudos, devocionais, leituras temáticas e pregações em um só lugar.",
+        title="Todo o acervo",
+        description="Todos os devocionais, estudos expositivos, estudos temáticos e pregações em uma só mesa de leitura.",
+        desk_lead="Devocionais, estudos expositivos, temáticos e pregações reunidos.",
+        eyebrow="Acervo completo",
+        search_placeholder="Buscar por título ou passagem...",
+        catalog_scope="all",
         output_path=CATEGORY_OUTPUT_ROOT / "todas.html",
         asset_versions=asset_versions,
+        template_name="desk-catalog.html.j2",
     )
 
 
@@ -2316,6 +2546,8 @@ def cli() -> int:
     parser.add_argument("study", nargs="?", help="id ou pasta de um estudo específico")
     parser.add_argument(
         "--skip-pdf",
+        "--no-pdf",
+        dest="skip_pdf",
         action="store_true",
         help="gera HTML e índice sem executar o gerador de PDF",
     )

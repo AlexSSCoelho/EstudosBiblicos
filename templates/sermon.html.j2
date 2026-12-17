@@ -63,7 +63,7 @@
 
         {% if hero_image %}
         <figure class="sermon-figure">
-          <img src="{{ hero_image.get('src') }}" alt="{{ hero_image.get('alt') or 'Imagem de apoio à pregação' }}" decoding="async">
+          <img src="{{ hero_image.get('src') }}" alt="{{ hero_image.get('alt') or 'Imagem de apoio à pregação' }}" decoding="sync" fetchpriority="high">
           {% if hero_image.get('legenda') %}<figcaption>{{ hero_image.get('legenda') }}</figcaption>{% endif %}
         </figure>
         {% endif %}
@@ -92,19 +92,21 @@
 
   <script type="application/json" id="sermon-editor-data">{{ sermon_editor_json|safe }}</script>
 
-  <footer class="site-footer">
+  <footer class="site-footer" aria-label="Créditos e navegação final">
     <div class="footer-inner">
-      <div class="footer-meta-primary">
-        <strong class="footer-study-title">{{ metadata.titulo }}</strong>
-        <span class="footer-study-meta">Pregação · {{ metadata.revisao }}{% if metadata.passagem %} · {{ metadata.passagem }}{% endif %}{% if metadata.traducao %} · {{ metadata.traducao }}{% endif %}{% if metadata.igreja %} · {{ metadata.igreja }}{% endif %}{% if metadata.data_formatada %}<span class="footer-meta-date"> · {{ metadata.data_formatada }}</span>{% endif %}</span>
-      </div>
       {% if credits.textual or credits.lexicons or credits.images %}
-      {% include "components/credits.html.j2" %}
-      {% else %}
-      <div class="footer-credit">
-        <div>Esboço e manuscrito de púlpito · {{ metadata.revisao }}</div>
+      <div class="footer-colophon">
+        <p class="footer-colophon-label">Créditos e fontes</p>
+        {% include "components/credits.html.j2" %}
       </div>
       {% endif %}
+      <nav class="footer-nav" aria-label="Voltar ao acervo">
+        {% if section_nav is defined and section_nav %}
+        <a class="footer-nav-link" href="{{ section_nav.href }}"><span aria-hidden="true">←</span> Voltar para {{ section_nav.title }}</a>
+        <span class="footer-nav-sep" aria-hidden="true">·</span>
+        {% endif %}
+        <a class="footer-nav-link footer-nav-link--muted" href="{{ asset_prefix }}">Biblioteca</a>
+      </nav>
     </div>
   </footer>
 </main>

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#20372a">
-  <meta name="description" content="Leituras bíblicas para aprofundar passagens, meditar, estudar temas da fé e consultar pregações.">
-  <title>Leituras Bíblicas | Estudos, Devocionais e Pregações</title>
+  <meta name="description" content="Acervo organizado de estudos bíblicos, reflexões devocionais e manuscritos de pregação.">
+  <title>Estudos Bíblicos | Acervo Bíblico</title>
   <script>
     (function () {
       try {
@@ -23,55 +23,58 @@
   <link rel="stylesheet" href="{{ asset_prefix }}assets/print.css{% if asset_versions is defined and asset_versions.get('print.css') %}?v={{ asset_versions['print.css'] }}{% endif %}" media="print">
   <script defer src="{{ asset_prefix }}assets/study.js{% if asset_versions is defined and asset_versions.get('study.js') %}?v={{ asset_versions['study.js'] }}{% endif %}"></script>
 </head>
-<body class="library-page">
-  <main id="conteudo" class="library-shell">
-    <header class="library-header">
-      <div class="library-header-top">
-        <p class="eyebrow">Biblioteca de leituras</p>
-        <button
-          type="button"
-          class="theme-toggle-btn"
-          id="theme-toggle-btn"
-          aria-label="Ativar modo escuro"
-          aria-pressed="false"
-          title="Alternar modo claro/escuro"
-        >
-          <svg class="theme-icon theme-icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-          <svg class="theme-icon theme-icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-          </svg>
-        </button>
-      </div>
-      <h1>Estudos Bíblicos</h1>
-      <p>Escolha entre uma reflexão breve, o estudo de uma passagem, uma investigação temática ou suas pregações.</p>
-    </header>
+<body class="library-page home-editorial-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <main id="conteudo" class="home-shell">
+    <div class="home-grid">
+      <header class="home-intro">
+        <div class="home-eyebrow-row">
+          <p class="home-eyebrow">Acervo bíblico</p>
+        </div>
+        <h1>Estudos <br class="home-title-break">Bíblicos</h1>
+        <p class="home-lead">Acervo organizado de estudos bíblicos, reflexões devocionais e manuscritos de pregação.</p>
+        <hr class="home-intro-divider">
+        <p class="library-all-link"><a href="tipos/todas.html">Explorar todo o acervo <span aria-hidden="true">→</span></a></p>
+      </header>
 
-    <section class="library-list" aria-labelledby="library-title">
-      <div class="library-list-heading">
-        <h2 id="library-title">Encontre o formato certo</h2>
-        <span>{{ total_count }} {% if total_count == 1 %}leitura disponível{% else %}leituras disponíveis{% endif %}</span>
-      </div>
+      <section class="home-index" aria-labelledby="library-title">
+        <div class="home-index-header">
+          <h2 id="library-title">Seções do acervo</h2>
+          <div class="home-index-actions">
+            <span class="home-total-count">{{ total_count }} {% if total_count == 1 %}estudo{% else %}estudos{% endif %}</span>
+            <button
+              type="button"
+              class="theme-toggle-btn home-theme-toggle"
+              id="theme-toggle-btn"
+              aria-label="Ativar modo escuro"
+              aria-pressed="false"
+              title="Alternar modo claro/escuro"
+            >
+              <svg class="theme-icon theme-icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+              <svg class="theme-icon theme-icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            </button>
+          </div>
+        </div>
 
-      <div class="category-cards">
-        {% for category in categories %}
-        <a class="category-card category-card--{{ category.type }}" href="{{ category.href }}">
-          <span class="category-card-kicker">{{ category.kicker }}</span>
-          <h3>{{ category.title }}</h3>
-          <p>{{ category.description }}</p>
-          <span class="category-card-footer">{{ category.count_label }}</span>
-        </a>
-        {% endfor %}
-      </div>
-
-      <p class="library-all-link"><a href="tipos/todas.html">Todas as leituras <span aria-hidden="true">→</span></a></p>
-    </section>
-
-    <footer class="library-footer">
-      <p>Cada estudo pode ser lido no navegador e também está disponível em PDF.</p>
-    </footer>
+        <div class="category-rows">
+          {% for category in categories %}
+          <a class="category-card category-card--{{ category.type }}" href="{{ category.href }}">
+            <span class="category-card-kicker">{{ category.roman }}</span>
+            <div class="category-row-body">
+              <h3>{{ category.title }}</h3>
+              <p>{{ category.description }}</p>
+            </div>
+            <span class="category-card-footer">{{ category.short_count_label }} <span class="category-row-arrow" aria-hidden="true">→</span></span>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
   </main>
 </body>
 </html>

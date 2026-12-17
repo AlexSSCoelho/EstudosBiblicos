@@ -5,11 +5,17 @@
     size: A4 portrait;
     margin: 14mm 16mm 14mm;
   }
+  :root,
+  html,
   html[data-theme="dark"] {
     color-scheme: light;
     --bg: #ffffff;
+    --desk-stage: #ffffff;
+    --desk-stage-bg: #ffffff;
     --paper: #ffffff;
     --paper-2: #f7f6f1;
+    --surface: #ffffff;
+    --paper-warm: #ffffff;
     --ink: #16201c;
     --muted: #47544d;
     --forest: #30493a;
@@ -18,9 +24,19 @@
     --rust-dark: #8c3b20;
     --line: #c9c8bd;
     --soft-line: #deddd4;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+  }
+  body,
+  .study-page,
+  .study-shell,
+  .study-content,
+  .pdf-appendices,
+  .pdf-appendix {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
   }
   body {
-    background: #fff !important;
     color: #16201c !important;
     font-size: 10pt;
     line-height: 1.5;
@@ -30,6 +46,9 @@
   .topbar, .toc, .mobile-toc-wrap, .mobile-toc-backdrop, .skip-link, .print-action, .hero-placeholder,
   .study-rail, .review-backdrop, .review-drawer, .lex-tooltip, .theme-toggle-btn,
   .reading-progress, .back-to-top-btn,
+  .desk-topbar, .desk-mobile-sheet-bar, .desk-search-wrap, .desk-filter-bar, .desk-sheet-pager,
+  .desk-edge-nav,
+  .paper-curl-rig, .paper-curl-cast-shadow, .paper-curl-under-sheet, .paper-mobile-outgoing,
   .sermon-auth-btn, .sermon-author-bar, .sermon-revisions-bar, .sermon-note-anchor,
   .sermon-general-note-slot, .sermon-modal-backdrop, .sermon-modal, .sermon-notes-drawer,
   .sermon-origin-link, .related-sermons-bar, .sermon-meta-bar--screen-only {
@@ -104,11 +123,15 @@
     border-top: 0.5pt solid #deddd4;
   }
   .sermon-rev-pill {
-    border: 0.5pt solid #6b4f3a !important;
-    background: #f7f6f1 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
     color: #6b4f3a !important;
     font-size: 7.5pt;
-    padding: 1.5pt 6pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0 !important;
   }
   
   /* Hero e cabeçalho de estudo */
@@ -146,34 +169,58 @@
   .thematic-question-label { font-size: 7pt; }
   .thematic-question p { font-size: 11pt; }
   .hero-meta,
+  .hero--thematic .hero-meta,
+  .hero--devotional.hero--no-media .hero-meta,
   html[data-theme="dark"] .hero-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 4pt 8pt;
-    font-size: 8pt;
-    margin-top: 6pt;
+    align-items: baseline;
+    gap: 2pt 0;
+    font-size: 8.5pt;
+    line-height: 1.4;
+    margin-top: 8pt;
     background: transparent !important;
   }
   .hero-meta span,
   .hero-meta strong,
+  .hero--thematic .hero-meta span,
+  .hero--devotional.hero--no-media .hero-meta span,
   html[data-theme="dark"] .hero-meta span,
   html[data-theme="dark"] .hero-meta strong {
-    border: 0.5pt solid #c9c8bd !important;
-    background: #faf9f5 !important;
-    padding: 2pt 6pt;
-    border-radius: 3pt;
-    color: #20372a !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    color: #36453d !important;
+    font-size: 8.5pt;
     font-weight: 600;
+  }
+  .hero-meta span + span::before,
+  .hero--thematic .hero-meta span + span::before,
+  .hero--devotional.hero--no-media .hero-meta span + span::before,
+  .hero-meta span:not(:last-child)::after {
+    content: none;
+  }
+  .hero-meta span:not(.hero-meta-date) ~ span:not(.hero-meta-date)::before {
+    content: "·";
+    margin: 0 7pt;
+    color: #8c3b20 !important;
+    font-weight: 700;
   }
   .hero-figure {
     max-width: 64%;
     margin: 10pt auto 0 !important;
-    box-shadow: none;
+    padding: 6pt !important;
+    border: 0.5pt solid #deddd4 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
     break-inside: avoid;
   }
   .hero-figure img {
     max-height: 200pt;
     margin: 0 auto;
+    box-shadow: none !important;
   }
   .hero-figure figcaption,
   .study-figure figcaption,
@@ -197,7 +244,11 @@
   .hero--thematic .hero-figure {
     width: 100%;
     max-width: none;
-    margin-top: 10pt;
+    margin: 10pt 0 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
   }
   .hero--thematic .hero-figure img {
     width: 100%;
@@ -431,7 +482,7 @@
     padding: 16pt 20pt 18pt;
     background: #f9f8f3 !important;
     border: 0.6pt solid #c9c8bd !important;
-    border-top: 2.5pt solid #30493a !important;
+    border-top: 2pt solid #30493a !important;
     border-radius: 3pt;
     break-before: page;
     page-break-before: always;
@@ -439,6 +490,16 @@
     page-break-after: always;
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+  /* Devocional: Sumário harmonioso na própria Página 1 (sem vão em branco) */
+  .pdf-toc--inline-first-page,
+  body.devotional-document .pdf-toc {
+    margin: 14pt 0 0;
+    padding: 14pt 18pt 16pt;
+    break-before: auto;
+    page-break-before: auto;
+    break-after: page;
+    page-break-after: always;
   }
   .pdf-toc-title-anchor {
     color: inherit !important;
@@ -673,7 +734,8 @@
     font-size: 9pt !important;
     line-height: 1.48;
     color: #16201c !important;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    word-break: normal;
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -690,7 +752,8 @@
     color: #2c4a38 !important;
     font-weight: 400;
     text-decoration: none !important;
-    word-break: break-all;
+    word-break: normal;
+    overflow-wrap: break-word;
   }
 
   /* Suprime o rodapé web redundante no PDF (fontes já consolidadas em Referências Bibliográficas) */
@@ -743,4 +806,11 @@
   .library-page .library-shell { padding: 0; }
   .library-page .study-cards { display: block; }
   .library-page .study-card { margin-bottom: 12pt; break-inside: avoid; }
+  .reading-desk-page .desk-grid { display: block; min-height: 0; }
+  .reading-desk-page .desk-sidebar { position: static; max-height: none; border: 0; padding: 0 0 12pt; }
+  .reading-desk-page .desk-stage { position: static; opacity: 1; visibility: visible; transform: none; background: #fff !important; box-shadow: none !important; padding: 0; }
+  .reading-desk-page .desk-sheet-stack::before,
+  .reading-desk-page .desk-sheet-stack::after,
+  .reading-desk-page .desk-preview-sheet::before { display: none !important; }
+  .reading-desk-page .desk-preview-sheet { box-shadow: none !important; border: 0.5pt solid #c9c8bd !important; background: #fff !important; }
 }
