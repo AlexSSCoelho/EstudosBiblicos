@@ -10,7 +10,7 @@ Repositório pessoal para elaboração, leitura e arquivamento de estudos bíbli
 ## Mapa de Skills
 
 - **Construção Teológica e Exegética:** `estudos-teologicos` (método histórico-gramatical e arquitetura de estudos exegéticos, temáticos e devocionais).
-- **Padrão de Escrita e Revisão:** `humanizer-ptbr` (naturalidade, fluidez, eliminação de vícios mecânicos e preservação de voz).
+- **Padrão de Escrita e Revisão:** `humanizer-ptbr` (passagem obrigatória de revisão final para naturalidade, fluidez, eliminação de vícios de IA e preservação da voz editorial definida em `CONTEXT.md`).
 - **Apresentação Editorial Bíblica:** `apresentacao-estudos-biblicos` (apresentação visual em HTML/PDF, quadros lexicais, mapas e créditos).
 - **Design System e UI/UX:** `design-system-architect` (manutenção do `DESIGN.md`) e `ui-ux-craft` (desenho, refinamento e auditoria visual de telas, ergonomia de estudo, acessibilidade e estados).
 
